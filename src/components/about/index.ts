@@ -1,7 +1,11 @@
 export { AboutCapabilitiesIndustriesCta } from "./about-capabilities-industries";
 export { AboutCompanyIntro } from "./about-company-intro";
 export { AboutDivisions } from "./about-divisions";
+export { AboutEngineeringGallery } from "./about-engineering-gallery";
+export { AboutExecutiveLeadership } from "./about-executive-leadership";
 export { AboutHero } from "./about-hero";
+export { AboutOfficeWorkspace } from "./about-office-workspace";
 export { AboutPhilosophyAndInnovation } from "./about-philosophy-innovation";
 export { AboutProcessAndWhy } from "./about-process-why";
 export { AboutPurposeAndMission } from "./about-purpose-mission";
+export { AboutTeamSection } from "./about-team-section";

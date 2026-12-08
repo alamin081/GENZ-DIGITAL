@@ -144,7 +144,7 @@ export const homepageContent = {
     title:
       "Built for organizations that need software precision and physical infrastructure reliability.",
     paragraphs: [
-      "Modern organizations rarely face purely digital or purely physical challenges. A manufacturing plant, corporate headquarters, hospital, or financial institution depends on custom software and AI workflows running on top of resilient networks, servers, sensors, and physical security systems.",
+      "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions. Modern organizations rarely face purely digital or purely physical challenges — they depend on custom software and AI workflows running on resilient networks, servers, sensors, and security systems.",
       "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings six specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, infrastructure architects, and physical security integrators.",
     ],
     pillars: [

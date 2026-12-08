@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { navigationConfig } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandLogo, Container, Separator } from "@/components/ui";
@@ -22,36 +31,57 @@ export function SiteFooter() {
             </Link>
 
             <p className="max-w-sm text-body-sm text-surface-dark-muted">
-              {siteConfig.description}
+              {siteConfig.companyProfile.background}
             </p>
 
-            {/* Social Media Placeholders (No invented external accounts) */}
+            {/* Verified Official Social Channels */}
             <div className="space-y-2.5 pt-2">
               <p className="text-eyebrow text-surface-dark-foreground">
-                Social Channels
+                Official Channels
               </p>
               <ul
-                aria-label="Official social media placeholders"
+                aria-label="Official social media profiles"
                 className="flex flex-wrap gap-2"
               >
-                {siteConfig.socialPlaceholders.map((social) => (
+                {siteConfig.socialLinks.map((social) => (
                   <li key={social.platform}>
-                    <span
-                      title={`${social.label} — official profile placeholder`}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/4 px-2.5 py-1 text-xs text-surface-dark-muted"
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-cyan-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Globe
-                        className="size-3 text-accent-cyan-bright"
+                        className="size-3.5 text-accent-cyan-bright"
                         aria-hidden="true"
                       />
                       <span>{social.label}</span>
-                    </span>
+                      <ExternalLink
+                        className="size-3 opacity-70"
+                        aria-hidden="true"
+                      />
+                    </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={siteConfig.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-emerald-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <MessageCircle
+                      className="size-3.5 text-accent-emerald-bright"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp</span>
+                    <ExternalLink
+                      className="size-3 opacity-70"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
               </ul>
-              <p className="font-mono text-[11px] text-surface-dark-muted/80">
-                Official social profile links will be added upon publication.
-              </p>
             </div>
           </div>
 
@@ -99,7 +129,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          {/* Column 4: Contact Information Placeholders */}
+          {/* Column 4: Verified Contact Information */}
           <div className="space-y-4 lg:col-span-3">
             <h2 className="text-eyebrow text-surface-dark-foreground">
               Contact Information
@@ -111,21 +141,52 @@ export function SiteFooter() {
                   className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
                   aria-hidden="true"
                 />
-                <span>{siteConfig.contactPlaceholders.officePlaceholder}</span>
+                <span>{siteConfig.address.formatted}</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <Mail
                   className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
                   aria-hidden="true"
                 />
-                <span>{siteConfig.contactPlaceholders.emailPlaceholder}</span>
+                <a
+                  href={siteConfig.contact.emailHref}
+                  className="break-all transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {siteConfig.contact.email}
+                </a>
               </p>
               <p className="flex items-start gap-2.5">
                 <Phone
                   className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
                   aria-hidden="true"
                 />
-                <span>{siteConfig.contactPlaceholders.phonePlaceholder}</span>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <MessageCircle
+                  className="mt-0.5 size-4 shrink-0 text-accent-emerald-bright"
+                  aria-hidden="true"
+                />
+                <a
+                  href={siteConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  WhatsApp: {siteConfig.contact.whatsappDisplay}
+                </a>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <Clock
+                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  aria-hidden="true"
+                />
+                <span>{siteConfig.contact.businessHours} (BST, UTC+6)</span>
               </p>
             </address>
 

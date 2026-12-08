@@ -10,8 +10,8 @@ export interface JsonLdDocument {
 
 /**
  * Builds the primary Organization JSON-LD entity per Google Search Central.
- * LocalBusiness is intentionally omitted until a verified physical street
- * address and operating hours are published (never fabricate an address).
+ * Only verified contact, leadership, address, and social profile data from
+ * `siteConfig` are emitted. Unverified future founding dates or ratings are omitted.
  */
 export function buildOrganizationSchema(): JsonLdDocument {
   return {
@@ -26,6 +26,34 @@ export function buildOrganizationSchema(): JsonLdDocument {
       url: getAbsoluteUrl("/images/brand/genz-digital-logo.png"),
     },
     description: siteConfig.description,
+    email: siteConfig.contact.email,
+    telephone: siteConfig.contact.phoneE164,
+    founder: {
+      "@type": "Person",
+      name: siteConfig.companyProfile.founderName,
+      jobTitle: siteConfig.companyProfile.founderDesignation,
+      image: getAbsoluteUrl("/images/team/md-al-amin-founder-ceo.jpg"),
+    },
+    numberOfEmployees: {
+      "@type": "QuantitativeValue",
+      value: siteConfig.companyProfile.teamSize,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.streetAddress,
+      addressCountry: siteConfig.address.countryCode,
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: siteConfig.contact.phoneE164,
+        email: siteConfig.contact.email,
+        contactType: "customer service",
+        areaServed: [siteConfig.address.countryCode, "Worldwide"],
+        availableLanguage: ["en", "bn"],
+      },
+    ],
+    sameAs: siteConfig.socialLinks.map((social) => social.href),
     areaServed: [
       {
         "@type": "Country",
@@ -45,6 +73,36 @@ export function buildOrganizationSchema(): JsonLdDocument {
       "IoT & Smart Automation",
       "Cybersecurity & IT Consultancy",
     ],
+  };
+}
+
+/**
+ * Builds a factual LocalBusiness (ProfessionalService) JSON-LD entity using
+ * strictly verified address, phone, email, and social link fields.
+ * Opening days of week, geo coordinates, and ratings are omitted because they
+ * have not been verified.
+ */
+export function buildLocalBusinessSchema(): JsonLdDocument {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteConfig.url}/#local-business`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    image: getAbsoluteUrl(siteConfig.ogImage.url),
+    logo: getAbsoluteUrl("/images/brand/genz-digital-logo.png"),
+    description: siteConfig.description,
+    telephone: siteConfig.contact.phoneE164,
+    email: siteConfig.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.streetAddress,
+      addressCountry: siteConfig.address.countryCode,
+    },
+    sameAs: siteConfig.socialLinks.map((social) => social.href),
+    parentOrganization: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
   };
 }
 

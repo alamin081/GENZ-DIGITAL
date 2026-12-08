@@ -127,12 +127,13 @@ export default function TermsPage() {
             />
             <p className="text-xs leading-relaxed text-foreground/90">
               <strong className="font-semibold text-foreground">
-                Editable Legal Notice:
+                Legal Review Status — Pending Verification:
               </strong>{" "}
-              Effective Date: [Placeholder — Insert Official Effective Date].
-              Legal Entity: {siteConfig.legalName} ({siteConfig.address.countryName}).
-              Have qualified legal counsel review and finalize these terms prior
-              to commercial production launch.
+              Effective Date: Pending Verification. Legal Entity:{" "}
+              {siteConfig.legalName} ({siteConfig.address.countryName};
+              Registration Status: {siteConfig.companyProfile.registrationStatus}
+              ). These draft terms have not yet been formally reviewed by legal
+              counsel and should be finalized prior to commercial launch.
             </p>
           </Panel>
 

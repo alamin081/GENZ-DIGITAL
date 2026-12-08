@@ -1,19 +1,39 @@
 export interface OrganizationAddress {
-  readonly placeholderLabel: string;
+  readonly streetAddress: string;
   readonly countryCode: string;
   readonly countryName: string;
+  readonly formatted: string;
 }
 
-export interface OrganizationContactPlaceholders {
-  readonly emailPlaceholder: string;
-  readonly phonePlaceholder: string;
-  readonly officePlaceholder: string;
+export interface OrganizationContact {
+  readonly email: string;
+  readonly emailHref: string;
+  readonly phoneDisplay: string;
+  readonly phoneE164: string;
+  readonly phoneHref: string;
+  readonly whatsappDisplay: string;
+  readonly whatsappHref: string;
+  readonly businessHours: string;
+  readonly businessHoursTimezone: string;
 }
 
-export interface SocialPlaceholder {
+export interface SocialProfile {
   readonly platform: string;
   readonly label: string;
-  readonly statusLabel: string;
+  readonly href: string;
+}
+
+export interface CompanyProfileSummary {
+  readonly founderName: string;
+  readonly founderDesignation: string;
+  readonly teamSize: number;
+  readonly foundingYearProvided: number;
+  readonly foundingYearStatus: "pending-verification";
+  readonly registrationStatus: string;
+  readonly background: string;
+  readonly mission: string;
+  readonly vision: string;
+  readonly coreValues: readonly string[];
 }
 
 export interface SiteConfig {
@@ -26,8 +46,9 @@ export interface SiteConfig {
   readonly language: string;
   readonly keywords: readonly string[];
   readonly address: OrganizationAddress;
-  readonly contactPlaceholders: OrganizationContactPlaceholders;
-  readonly socialPlaceholders: readonly SocialPlaceholder[];
+  readonly contact: OrganizationContact;
+  readonly socialLinks: readonly SocialProfile[];
+  readonly companyProfile: CompanyProfileSummary;
   readonly ogImage: {
     readonly url: string;
     readonly width: number;

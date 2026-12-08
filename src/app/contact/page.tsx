@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  ExternalLink,
   Globe,
-  Info,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from "lucide-react";
 import { ProjectInquiryForm } from "@/components/contact";
@@ -25,10 +27,12 @@ import {
   getContactDeliveryConfig,
 } from "@/config/contact";
 import { siteConfig } from "@/config/site";
+import { companyPhotographyContent } from "@/content/company-photography";
 import { createPageMetadata } from "@/lib/seo";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildLocalBusinessSchema,
 } from "@/lib/structured-data";
 import { getAbsoluteUrl } from "@/lib/utils";
 
@@ -39,10 +43,11 @@ export const metadata: Metadata = createPageMetadata({
   keywords: contactPageContent.seo.keywords,
 });
 
-const placeholderIconMap = {
+const channelIconMap = {
   office: MapPin,
   email: Mail,
   phone: Phone,
+  whatsapp: MessageCircle,
   hours: Clock,
 } as const;
 
@@ -65,6 +70,7 @@ export default function ContactPage() {
         "@id": `${siteConfig.url}/#organization`,
       },
     },
+    buildLocalBusinessSchema(),
     buildFaqSchema(contactPageContent.faqs),
   ];
 
@@ -121,7 +127,7 @@ export default function ContactPage() {
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-2.5 lg:col-span-7">
-            <p className="eyebrow-label">
+            <p className="text-eyebrow text-brand">
               {contactPageContent.companyIntro.eyebrow}
             </p>
             <h2
@@ -152,7 +158,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      {/* 3–11. Project Inquiry Form & Editable Contact Placeholders */}
+      {/* 3–11. Project Inquiry Form & Verified Direct Contact Channels */}
       <Section
         surface="canvas"
         spacing="default"
@@ -165,60 +171,70 @@ export default function ContactPage() {
             <ProjectInquiryForm deliveryConfig={deliveryConfig} />
           </div>
 
-          {/* Contact Information Placeholders Sidebar */}
+          {/* Verified Contact Information Sidebar */}
           <aside
             aria-labelledby="contact-details-heading"
             className="space-y-6 lg:col-span-4"
           >
             <Panel variant="subtle" className="space-y-5 p-6">
               <div className="space-y-2 border-b border-border pb-4">
-                <Badge variant="tech">Editable Placeholders</Badge>
+                <Badge variant="brand">Official Channels</Badge>
                 <h2
                   id="contact-details-heading"
                   className="text-lg font-semibold text-foreground"
                 >
                   Direct Contact Details
                 </h2>
-                <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                  <Info
-                    aria-hidden="true"
-                    className="mt-0.5 size-3.5 shrink-0 text-brand"
-                  />
-                  <span>
-                    Official contact details are shown as editable placeholders
-                    until finalized and published by GENZ DIGITAL.
-                  </span>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Reach {siteConfig.name} directly by email, phone, or WhatsApp
+                  during business hours.
                 </p>
               </div>
 
               <ul className="space-y-4">
-                {contactPageContent.contactPlaceholders.map((item) => {
-                  const Icon = placeholderIconMap[item.id];
-                  const isConfiguredEmail =
-                    item.id === "email" && deliveryConfig.mailtoAddress;
+                {contactPageContent.directChannels.map((item) => {
+                  const Icon = channelIconMap[item.id];
+                  const isWhatsApp = item.id === "whatsapp";
 
                   return (
                     <li key={item.id} className="flex items-start gap-3">
-                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-brand">
+                      <span
+                        className={
+                          isWhatsApp
+                            ? "inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-accent-emerald"
+                            : "inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-brand"
+                        }
+                      >
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
-                      <div className="space-y-0.5">
+                      <div className="min-w-0 space-y-0.5">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                           {item.label}
                         </p>
-                        <p className="text-sm font-medium text-foreground">
-                          {isConfiguredEmail ? (
-                            <a
-                              href={`mailto:${deliveryConfig.mailtoAddress}`}
-                              className="text-brand hover:underline"
-                            >
-                              {deliveryConfig.mailtoAddress}
-                            </a>
-                          ) : (
-                            <span className="italic text-muted-foreground">
-                              {item.value}
-                            </span>
-                          )}
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target={item.external ? "_blank" : undefined}
+                            rel={
+                              item.external ? "noopener noreferrer" : undefined
+                            }
+                            className="inline-flex items-center gap-1.5 break-all text-sm font-medium text-brand hover:underline"
+                          >
+                            <span>{item.value}</span>
+                            {item.external ? (
+                              <ExternalLink
+                                className="size-3 shrink-0"
+                                aria-hidden="true"
+                              />
+                            ) : null}
+                          </a>
+                        ) : (
+                          <p className="text-sm font-medium text-foreground">
+                            {item.value}
+                          </p>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                          {item.sublabel}
                         </p>
                       </div>
                     </li>
@@ -229,18 +245,58 @@ export default function ContactPage() {
               <div className="border-t border-border pt-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-foreground">
                   <Globe className="size-4 text-brand" aria-hidden="true" />
-                  <span>Social Channels (Placeholders)</span>
+                  <span>Official Social Profile</span>
                 </div>
-                <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                  {siteConfig.socialPlaceholders.map((social) => (
+                <ul className="mt-2.5 flex flex-wrap gap-2">
+                  {siteConfig.socialLinks.map((social) => (
                     <li key={social.platform}>
-                      <Badge variant="outline">
-                        {social.label} — {social.statusLabel}
-                      </Badge>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-enterprise hover:border-brand/50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span>{social.label}</span>
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
                     </li>
                   ))}
                 </ul>
               </div>
+            </Panel>
+
+            <Panel variant="default" className="space-y-4 p-6">
+              <div className="flex items-center gap-3.5">
+                {companyPhotographyContent.executive.photo ? (
+                  <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-dark">
+                    <Image
+                      src={companyPhotographyContent.executive.photo.src}
+                      alt={companyPhotographyContent.executive.photo.alt}
+                      fill
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : null}
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-brand">
+                    Executive Leadership
+                  </p>
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {companyPhotographyContent.executive.name}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {companyPhotographyContent.executive.designation}
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Meet GENZ DIGITAL&apos;s leadership, team structure, and
+                Bangladesh operating base before your consultation.
+              </p>
+              <ActionLink href="/about#about-executive-heading" withArrow size="sm">
+                View leadership &amp; workspace
+              </ActionLink>
             </Panel>
 
             <Panel variant="default" className="space-y-3 p-6">

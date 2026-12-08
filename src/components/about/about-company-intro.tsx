@@ -93,7 +93,7 @@ export function AboutCompanyIntro() {
                     </p>
                     {fact.isPlaceholder ? (
                       <Badge variant="outline" className="text-[10px]">
-                        Editable Placeholder
+                        Pending Verification
                       </Badge>
                     ) : (
                       <Badge variant="brand" className="text-[10px]">

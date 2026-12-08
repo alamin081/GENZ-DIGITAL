@@ -1,6 +1,7 @@
 export {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildLocalBusinessSchema,
   buildOrganizationSchema,
   buildServiceCatalogSchema,
   buildServiceSchema,

@@ -154,6 +154,34 @@ export function AboutPurposeAndMission() {
             </CardContent>
           </Panel>
         </div>
+
+        {/* Core Values Grid */}
+        <div className="mt-10 rounded-xl border border-border bg-surface-subtle p-6 sm:p-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-eyebrow text-brand">Core Values</p>
+              <h3 className="mt-1 text-heading-sm text-foreground">
+                Principles That Guide GENZ DIGITAL
+              </h3>
+            </div>
+            <Badge variant="tech">
+              {missionVision.coreValues.length} Core Values
+            </Badge>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {missionVision.coreValues.map((value, index) => (
+              <li
+                key={value}
+                className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-enterprise-xs"
+              >
+                <span className="font-mono text-xs font-semibold text-brand">
+                  0{index + 1}
+                </span>
+                <span>{value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
     </>
   );

@@ -138,13 +138,18 @@ export default function PrivacyPolicyPage() {
             />
             <p className="text-xs leading-relaxed text-foreground/90">
               <strong className="font-semibold text-foreground">
-                Editable Legal Notice:
+                Legal Review Status — Pending Verification:
               </strong>{" "}
-              Effective Date: [Placeholder — Insert Official Effective Date].
-              Corporate Privacy Contact:{" "}
-              {siteConfig.contactPlaceholders.emailPlaceholder}. Have qualified
-              legal counsel review and finalize this policy before relying on it
-              for regulated commercial operations.
+              Effective Date: Pending Verification. Official Privacy Contact:{" "}
+              <a
+                href={siteConfig.contact.emailHref}
+                className="font-medium text-brand hover:underline"
+              >
+                {siteConfig.contact.email}
+              </a>
+              . This draft policy has not yet been formally reviewed by legal
+              counsel and should be approved before relying on it for regulated
+              commercial operations.
             </p>
           </Panel>
 

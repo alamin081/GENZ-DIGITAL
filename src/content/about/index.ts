@@ -38,66 +38,73 @@ export interface CapabilityDomainBlock {
 }
 
 /**
- * Editable Corporate Profile Fields
- * ---------------------------------
- * Replace placeholder values below once verified company facts are finalized.
- * Unprovided details (founding year, headcount, office address, leadership,
- * registration, and company milestones) are intentionally marked as placeholders.
+ * Corporate Profile Facts
+ * -----------------------
+ * Powered centrally by `siteConfig`. Verified company facts are labeled
+ * "Verified"; unverified items (registration status, future founding year,
+ * and accreditations) are explicitly marked "Pending Verification".
  */
 export const editableCompanyProfileFacts: readonly EditableCompanyFact[] = [
   {
     id: "company-name",
-    label: "Company Name",
-    value: siteConfig.name,
+    label: "Company & Legal Name",
+    value: siteConfig.legalName,
     isPlaceholder: false,
-    guidance: "Approved brand name.",
+    guidance: "Verified official company and legal name.",
   },
   {
-    id: "base-region",
-    label: "Primary Operating Base",
-    value: "Bangladesh (On-Site Engineering & Global Remote Software Delivery)",
+    id: "founder-leadership",
+    label: "Founder & Leadership",
+    value: `${siteConfig.companyProfile.founderName} — ${siteConfig.companyProfile.founderDesignation}`,
     isPlaceholder: false,
-    guidance: "Approved geographic positioning.",
-  },
-  {
-    id: "founding-year",
-    label: "Founded",
-    value: "[Placeholder — Insert Verified Founding Year]",
-    isPlaceholder: true,
-    guidance: "Update with official incorporation or founding year.",
+    guidance: "Verified founder and executive designation.",
   },
   {
     id: "team-size",
-    label: "Engineering & Operations Team",
-    value: "[Placeholder — Insert Verified Team Size / Structure]",
-    isPlaceholder: true,
-    guidance: "Update with verified employee or specialist count.",
+    label: "Team Size",
+    value: `${siteConfig.companyProfile.teamSize} Team Members`,
+    isPlaceholder: false,
+    guidance: "Verified total team member count.",
   },
   {
     id: "office-locations",
-    label: "Office Location(s)",
-    value: siteConfig.contactPlaceholders.officePlaceholder,
-    isPlaceholder: true,
-    guidance: "Update with verified office street address(es) in Bangladesh.",
+    label: "Office Address",
+    value: siteConfig.address.formatted,
+    isPlaceholder: false,
+    guidance: "Verified business address in Bangladesh.",
   },
   {
-    id: "leadership-governance",
-    label: "Leadership & Legal Profile",
-    value: "[Placeholder — Insert Leadership Bios & Registration Info]",
-    isPlaceholder: true,
-    guidance: "Update with verified executive leadership and trade registration.",
+    id: "official-website",
+    label: "Official Website",
+    value: siteConfig.url,
+    isPlaceholder: false,
+    guidance: "Verified primary production domain.",
   },
   {
-    id: "company-milestones",
-    label: "Company History & Milestones",
-    value: "[Placeholder — Insert Verified Key Milestones]",
+    id: "business-hours",
+    label: "Business Hours",
+    value: `${siteConfig.contact.businessHours} (${siteConfig.contact.businessHoursTimezone})`,
+    isPlaceholder: false,
+    guidance: "Verified daily consultation window.",
+  },
+  {
+    id: "registration-status",
+    label: "Company Registration Status",
+    value: "Pending Verification",
     isPlaceholder: true,
-    guidance: "Add dated company milestones only when verified.",
+    guidance: "Trade license / formal registration status awaits verification.",
+  },
+  {
+    id: "founding-year",
+    label: "Founding Year",
+    value: `${siteConfig.companyProfile.foundingYearProvided} (Pending Verification — Future Date)`,
+    isPlaceholder: true,
+    guidance: "Provided year is a future date relative to current date and awaits confirmation.",
   },
   {
     id: "credentials",
-    label: "Verified Accreditations",
-    value: "[Placeholder — Add Official Accreditations or Memberships Only]",
+    label: "Accreditations & Certifications",
+    value: "Not Provided / Pending Verification",
     isPlaceholder: true,
     guidance: "Do not display unverified certifications or partner tiers.",
   },
@@ -149,11 +156,11 @@ export const aboutPageContent = {
   introduction: {
     eyebrow: "Company Introduction",
     title:
-      "One Engineering Organization Bridging Software Code and Physical Infrastructure",
+      "One Engineering Organization Bridging Digital Solutions and Physical Infrastructure",
     paragraphs: [
+      siteConfig.companyProfile.background,
       "Modern organizations rarely struggle because of a single isolated tool. They struggle because their business software, AI workflows, network backbones, server rooms, surveillance systems, and facility sensors are planned and delivered by disconnected vendors who never speak the same technical language.",
-      "GENZ DIGITAL was structured to solve that divide. Based in Bangladesh, we bring software engineers, applied AI specialists, network and data center architects, physical security integrators, IoT engineers, and cybersecurity advisors together under unified architectural standards.",
-      "Whether a startup needs a resilient web platform, an industrial group needs factory-floor IoT and fiber connectivity, a healthcare campus needs controlled facility access and high-availability servers, or an international business needs custom software engineering and technical consultancy — we design every system around real operational constraints.",
+      "Based in Bangladesh and led by Founder & CEO MD AL AMIN, GENZ DIGITAL brings software, applied AI, IT infrastructure, data centers, physical security, IoT, and cybersecurity disciplines together under unified architectural standards — serving both local on-site operations and global remote clients.",
     ],
     visual: {
       src: "/images/services/infra-enterprise.jpg",
@@ -162,10 +169,10 @@ export const aboutPageContent = {
         "Disciplined engineering spans both production codebases and physical infrastructure layers.",
     },
     profileCard: {
-      badge: "Editable Corporate Profile",
-      title: "Verified Positioning & Editable Company Facts",
+      badge: "Official Corporate Profile",
+      title: "Verified Company Facts & Governance Status",
       notice:
-        "Fields marked as placeholders have not yet been supplied and can be updated centrally in src/content/about/index.ts without changing page layout.",
+        "Verified identity, leadership, team size, and contact details are maintained centrally in src/config/site.ts. Items awaiting formal verification are transparently labeled.",
     },
   },
 
@@ -197,14 +204,13 @@ export const aboutPageContent = {
   },
 
   missionVision: {
-    eyebrow: "Direction & Commitment",
-    title: "Mission & Vision",
+    eyebrow: "Direction & Core Values",
+    title: "Mission, Vision & Core Values",
     description:
-      "Clear engineering priorities guiding how we architect systems, advise leadership teams, and deliver across every engagement.",
+      "Clear corporate direction and principles guiding how GENZ DIGITAL designs digital solutions, advises teams, and delivers value across every engagement.",
     mission: {
       badge: "Our Mission",
-      title:
-        "Deliver practical, security-minded technology engineering that directly strengthens how organizations operate.",
+      title: siteConfig.companyProfile.mission,
       description:
         "We partner with startups, SMEs, enterprises, industrial operators, institutions, and international organizations to design, build, integrate, and govern software, AI, infrastructure, physical security, and IoT systems that solve real business bottlenecks without unnecessary complexity.",
       commitments: [
@@ -215,8 +221,7 @@ export const aboutPageContent = {
     },
     vision: {
       badge: "Our Vision",
-      title:
-        "To be recognized as a benchmark Bangladesh-based engineering partner for unified digital and physical technology systems.",
+      title: siteConfig.companyProfile.vision,
       description:
         "We envision an enterprise and industrial landscape where organizations in Bangladesh and abroad operate on resilient infrastructure, responsible applied AI, transparent software platforms, and intelligent, privacy-respecting facilities engineered to international quality standards.",
       commitments: [
@@ -225,6 +230,7 @@ export const aboutPageContent = {
         "Cultivate enduring technical partnerships anchored in transparency, craft, and measurable utility.",
       ],
     },
+    coreValues: siteConfig.companyProfile.coreValues,
   },
 
   divisionsIntro: {

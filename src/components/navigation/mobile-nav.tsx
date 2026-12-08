@@ -3,9 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { navigationConfig } from "@/config/navigation";
 import { servicesConfig } from "@/config/services";
+import { siteConfig } from "@/config/site";
 import { BrandLogo, Button, Separator, ServiceIcon } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
@@ -79,7 +80,7 @@ export function MobileNav() {
         inert={!open}
         onClick={() => closeDrawer(true)}
         className={cn(
-          "fixed inset-0 z-50 flex justify-end bg-surface-dark/55 backdrop-blur-xs transition-opacity duration-200",
+          "fixed inset-0 z-50 flex justify-end overflow-hidden bg-surface-dark/55 backdrop-blur-xs transition-opacity duration-200",
           open
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0",
@@ -242,21 +243,57 @@ export function MobileNav() {
 
             <Separator className="my-5" />
 
-            <div className="space-y-1.5 px-3 text-xs text-muted-foreground">
-              <p className="font-mono uppercase tracking-wider text-foreground">
-                Quick Access
-              </p>
-              <div className="flex flex-wrap gap-4 pt-1">
-                {navigationConfig.legal.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => closeDrawer(false)}
-                    className="hover:text-foreground"
+            <div className="space-y-3 px-3 text-xs text-muted-foreground">
+              <div className="space-y-2">
+                <p className="font-mono uppercase tracking-wider text-foreground">
+                  Direct Contact
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="inline-flex items-center gap-2 text-foreground/90 hover:text-brand"
                   >
-                    {item.title}
-                  </Link>
-                ))}
+                    <Phone className="size-3.5 text-brand" aria-hidden="true" />
+                    <span>{siteConfig.contact.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-foreground/90 hover:text-brand"
+                  >
+                    <MessageCircle
+                      className="size-3.5 text-accent-emerald"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp: {siteConfig.contact.whatsappDisplay}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.emailHref}
+                    className="inline-flex items-center gap-2 break-all text-foreground/90 hover:text-brand"
+                  >
+                    <Mail className="size-3.5 text-brand" aria-hidden="true" />
+                    <span>{siteConfig.contact.email}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 pt-1">
+                <p className="font-mono uppercase tracking-wider text-foreground">
+                  Quick Access
+                </p>
+                <div className="flex flex-wrap gap-4 pt-0.5">
+                  {navigationConfig.legal.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => closeDrawer(false)}
+                      className="hover:text-foreground"
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </nav>

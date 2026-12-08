@@ -3,10 +3,14 @@ import {
   AboutCapabilitiesIndustriesCta,
   AboutCompanyIntro,
   AboutDivisions,
+  AboutEngineeringGallery,
+  AboutExecutiveLeadership,
   AboutHero,
+  AboutOfficeWorkspace,
   AboutPhilosophyAndInnovation,
   AboutProcessAndWhy,
   AboutPurposeAndMission,
+  AboutTeamSection,
 } from "@/components/about";
 import { JsonLd } from "@/components/seo";
 import { siteConfig } from "@/config/site";
@@ -55,10 +59,22 @@ export default function AboutPage() {
       {/* 2. Company Introduction + Editable Corporate Placeholders */}
       <AboutCompanyIntro />
 
-      {/* 3. Our Purpose & 4. Mission and Vision */}
+      {/* 3. Our Purpose & 4. Mission, Vision and Core Values */}
       <AboutPurposeAndMission />
 
-      {/* 5. Our Six Technology Divisions */}
+      {/* 5. Founder / CEO Executive Leadership Profile */}
+      <AboutExecutiveLeadership />
+
+      {/* 6. Engineering & Operations Team Grid */}
+      <AboutTeamSection />
+
+      {/* 7. Office, Workspace & Consultation Environment */}
+      <AboutOfficeWorkspace />
+
+      {/* 8. Engineering Environment Gallery Across Six Practices */}
+      <AboutEngineeringGallery />
+
+      {/* 9. Our Six Technology Divisions */}
       <AboutDivisions />
 
       {/* 6. Our Engineering Philosophy & 7. Our Approach to Innovation */}
