@@ -1,0 +1,67 @@
+---
+slug: ai-video-analytics-on-enterprise-cctv
+title: Practical Computer Vision — Adding AI Video Analytics to Commercial & Industrial CCTV Networks
+excerpt: Evaluating camera placement, overhead versus oblique angles, edge versus server inference, RTSP sub-streams, and privacy masking before deploying video analytics.
+category: video-analytics
+secondaryCategories: [computer-vision, cctv-surveillance]
+tags: [Video Analytics, Computer Vision, ONVIF, Edge Inference, Privacy by Design]
+authorId: ai-vision-team
+publishedAt: 2026-11-24
+updatedAt: 2026-12-04
+imageSrc: /images/services/security-control-room.jpg
+imageAlt: Enterprise video analytics and surveillance control room console displaying structured camera feeds
+imageCaption: Reliable video analytics starts with camera geometry, lighting consistency, and disciplined RTSP stream budgeting.
+seoTitle: Adding AI Video Analytics to Enterprise CCTV Networks
+seoDescription: A practical engineering guide to deploying AI video analytics on IP CCTV networks — covering camera geometry, edge inference, RTSP bandwidth, and privacy masking.
+keywords: [AI video analytics CCTV Bangladesh, computer vision camera placement, ONVIF RTSP edge inference, people counting queue analytics]
+relatedServices:
+  - ai-intelligent-automation/intelligent-video-analytics
+  - ai-intelligent-automation/computer-vision
+  - physical-security-surveillance/customized-cctv-solutions
+---
+
+Many commercial showrooms, warehouses, and industrial campuses already operate dozens of IP cameras — yet those streams remain passive recordings reviewed only after an incident occurs. Adding AI video analytics promises live footfall counts, queue alerts, or safety-zone notifications, but projects quickly disappoint when software is bolted onto poorly positioned cameras.
+
+Computer vision models do not overcome bad optics. Getting dependable operational signals requires treating camera geometry, lighting, network capacity, and inference hardware as one engineering problem.
+
+## Why Existing Security Cameras Often Fail Analytics Tasks
+
+Security cameras are typically installed wide and high in room corners to maximize general situational awareness. That perspective is rarely optimal for automated counting or visual inspection.
+
+- **Occlusion in oblique views**: When people walk side by side through a doorway viewed from a low or shallow angle, one person blocks another from the camera, causing systematic under-counting.
+- **Backlight glare at glass entrances**: Bright exterior daylight behind a shaded entrance turns silhouettes completely dark unless Wide Dynamic Range (WDR) is properly tuned.
+- **Unstable frame rates and bitrate drops**: Over-compressed H.265 streams with aggressive motion blur degrade object-detection confidence sharply during brisk movement.
+
+<Callout variant="note" title="Pilot Before Scaling">
+Always validate any computer vision or video analytics workflow on two to four representative cameras under real morning, afternoon, and night lighting before committing to a multi-site rollout.
+</Callout>
+
+## Choosing Between Edge and Central Server Inference
+
+One of the most consequential architectural choices is where inference actually executes.
+
+| Architecture Option | Best Suited For | Key Trade-Offs |
+| --- | --- | --- |
+| Local Branch Edge Node (ONNX Runtime on Linux) | Multi-branch retail, gates, remote depots | Zero raw video over WAN; minimal bandwidth; compact hardware per site |
+| On-Premise Central GPU/Inference Server | Single large factory, hospital, or corporate campus | Centralized updates and power/cooling inside existing server room; needs clean LAN capacity |
+| Cloud Video Upload | Rarely recommended for continuous CCTV | High recurring internet costs, latency, and privacy/residency exposure |
+
+### Using RTSP Sub-Streams Cleanly
+
+Modern ONVIF-compliant IP cameras expose both a high-resolution main stream (intended for RAID NVR archival recording) and a configurable secondary sub-stream. Running inference on a calibrated 720p or 1080p sub-stream at 10–15 FPS typically yields strong detection accuracy while preserving main-stream recording bandwidth and avoiding unnecessary CPU/GPU load.
+
+## Designing Privacy-Conscious Operational Analytics
+
+Operational analytics should never default to invasive surveillance. Responsible deployments separate aggregate operational intelligence from personal identification:
+
+1. **Anonymous counting by default**: Entrance footfall, zone occupancy, and checkout queue length require bounding-box tracking across frames — not facial recognition or persistent individual profiles.
+2. **Static privacy masks at ingestion**: Cashier screens, PIN pads, neighboring sidewalks, or private workstations are masked before frames ever reach the inference model.
+3. **Discard raw frames after counting**: When edge nodes emit only timestamped JSON count intervals (`entered`, `exited`, `queue_depth`), zero personally identifiable imagery leaves the facility.
+
+## Commissioning & Calibration Checklist
+
+- Verify physical mounting angles (near-overhead for entrance counting; clear side/top views for queue lines and vehicle gates).
+- Isolate all cameras and inference nodes on a dedicated Surveillance VLAN with no direct internet exposure.
+- Run timed manual verification counts during peak and off-peak hours to establish realistic accuracy baselines.
+
+Explore our [Intelligent Video Analytics](/services/video-analytics), [Computer Vision](/services/computer-vision), and [Customized CCTV Solutions](/services/custom-cctv-solutions) practices for tailored site scoping.

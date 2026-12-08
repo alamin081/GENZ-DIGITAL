@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+ * GENZ DIGITAL — Enterprise Design System Tokens
+ * Aesthetic: Precision Infrastructure x Applied Intelligence
+ * Light-first architectural canvas with deep obsidian-navy showcase bands.
+ * ============================================================================ */
+
+:root {
+  /* Brand Palette — Core Identity (Harmonized with Official GENZ DIGITAL Logo) */
+  --brand-navy-950: oklch(0.145 0.04 258);   /* #04152E — Obsidian Command */
+  --brand-navy-900: oklch(0.215 0.068 258);  /* #062750 — Official GENZ Deep Navy */
+  --brand-navy-800: oklch(0.27 0.064 258);   /* #0F3466 — Elevated Navy */
+  --brand-cobalt-700: oklch(0.45 0.175 258); /* #1D4ED8 — Deep Cobalt Hover */
+  --brand-cobalt-600: oklch(0.51 0.195 258); /* #2563EB — Precision Cobalt */
+  --brand-cobalt-500: oklch(0.6 0.18 256);   /* #3B82F6 — Luminous Cobalt (Dark Surface) */
+  --brand-cobalt-100: oklch(0.94 0.028 252); /* #E7EFFD — Cobalt Tint */
+  --brand-cobalt-50: oklch(0.975 0.012 252); /* #F4F8FE — Subtle Brand Wash */
+
+  /* Domain Accents — Official Logo Emerald & Telemetry Cyan */
+  --accent-cyan-600: oklch(0.56 0.135 232);    /* #0284C7 — AI / Telemetry / Fiber */
+  --accent-cyan-400: oklch(0.76 0.125 228);    /* #38BDF8 — Dark-band Signal Cyan */
+  --accent-emerald-600: oklch(0.46 0.145 153);  /* Deep Emerald — >= 5.4:1 WCAG AA on light & tint surfaces */
+  --accent-emerald-400: oklch(0.73 0.155 152);  /* #22C572 — Dark-band Emerald */
+  --brand-crimson: oklch(0.54 0.22 27);         /* #E21713 — Logo Heritage Dot Accent */
+
+  /* Semantic Status Colors (Calibrated for >= 4.5:1 WCAG AA Contrast) */
+  --status-success: var(--accent-emerald-600);
+  --status-success-subtle: oklch(0.955 0.032 153);
+  --status-warning: oklch(0.49 0.14 66);
+  --status-warning-subtle: oklch(0.96 0.035 80);
+  --status-info: oklch(0.48 0.14 236);
+  --status-info-subtle: oklch(0.95 0.025 232);
+
+  /* Light Surface Semantic Tokens (shadcn/ui compatible) */
+  --background: oklch(0.992 0.002 250);       /* #FAFBFD — Architectural Porcelain */
+  --foreground: oklch(0.17 0.028 258);        /* #0F172A — Primary Ink */
+  --surface-subtle: oklch(0.964 0.006 252);   /* #F2F5FA — Mineral Alternating Band */
+  --surface-dark: var(--brand-navy-950);      /* #09101E — Obsidian Band */
+  --surface-dark-elevated: var(--brand-navy-900);
+  --surface-dark-foreground: oklch(0.975 0.004 250);
+  --surface-dark-muted: oklch(0.73 0.018 252);
+  --surface-dark-border: oklch(0.32 0.025 256 / 0.55);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.028 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.028 258);
+
+  --primary: var(--brand-navy-900);
+  --primary-foreground: oklch(0.99 0.002 250);
+  --brand: var(--brand-cobalt-600);
+  --brand-foreground: oklch(0.99 0.002 250);
+
+  --secondary: oklch(0.952 0.008 252);
+  --secondary-foreground: oklch(0.2 0.03 258);
+  --muted: oklch(0.958 0.007 252);
+  --muted-foreground: oklch(0.45 0.024 256);
+  --accent: var(--brand-cobalt-50);
+  --accent-foreground: var(--brand-cobalt-700);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.9 0.01 252);
+  --border-strong: oklch(0.82 0.014 254);
+  --input: oklch(0.87 0.012 252);
+  --ring: var(--brand-cobalt-600);
+
+  /* Radii — Sharp-Refined Enterprise Geometry */
+  --radius: 0.5rem; /* 8px default */
+
+  /* Elevation — Layered Subtle Enterprise Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 8px 20px -4px rgb(15 23 42 / 0.07), 0 2px 6px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 20px 40px -12px rgb(15 23 42 / 0.12), 0 4px 12px -4px rgb(15 23 42 / 0.05);
+  --shadow-mega: 0 24px 48px -12px rgb(9 16 30 / 0.18), 0 0 0 1px rgb(15 23 42 / 0.06);
+
+  /* Motion — Precision Engineering Curves */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+}
+
+.dark {
+  --background: var(--brand-navy-950);
+  --foreground: oklch(0.975 0.005 250);
+  --surface-subtle: var(--brand-navy-900);
+  --card: oklch(0.185 0.032 258);
+  --card-foreground: oklch(0.975 0.005 250);
+  --popover: oklch(0.185 0.032 258);
+  --popover-foreground: oklch(0.975 0.005 250);
+  --primary: oklch(0.975 0.005 250);
+  --primary-foreground: var(--brand-navy-950);
+  --brand: var(--brand-cobalt-500);
+  --brand-foreground: oklch(0.99 0.002 250);
+  --secondary: oklch(0.24 0.032 258);
+  --secondary-foreground: oklch(0.975 0.005 250);
+  --muted: oklch(0.23 0.03 258);
+  --muted-foreground: oklch(0.72 0.018 252);
+  --accent: oklch(0.26 0.045 258);
+  --accent-foreground: var(--accent-cyan-400);
+  --destructive: oklch(0.64 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.3 0.028 256);
+  --border-strong: oklch(0.38 0.03 256);
+  --input: oklch(0.3 0.028 256);
+  --ring: var(--brand-cobalt-500);
+}
+
+@theme inline {
+  /* Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-surface-dark-foreground: var(--surface-dark-foreground);
+  --color-surface-dark-muted: var(--surface-dark-muted);
+  --color-surface-dark-border: var(--surface-dark-border);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-navy: var(--brand-navy-900);
+  --color-brand-cobalt: var(--brand-cobalt-600);
+  --color-brand-cobalt-hover: var(--brand-cobalt-700);
+  --color-brand-tint: var(--brand-cobalt-50);
+  --color-accent-cyan: var(--accent-cyan-600);
+  --color-accent-cyan-bright: var(--accent-cyan-400);
+  --color-accent-emerald: var(--accent-emerald-600);
+  --color-accent-emerald-bright: var(--accent-emerald-400);
+
+  --color-status-success: var(--status-success);
+  --color-status-success-subtle: var(--status-success-subtle);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-subtle: var(--status-warning-subtle);
+  --color-status-info: var(--status-info);
+  --color-status-info-subtle: var(--status-info-subtle);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Radii */
+  --radius-xs: 0.25rem;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* Elevation Shadows */
+  --shadow-enterprise-xs: var(--shadow-xs);
+  --shadow-enterprise-sm: var(--shadow-sm);
+  --shadow-enterprise-md: var(--shadow-md);
+  --shadow-enterprise-lg: var(--shadow-lg);
+  --shadow-enterprise-mega: var(--shadow-mega);
+
+  /* Typography Families */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-brand/15 selection:text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* ============================================================================
+ * Typography Scale Utilities (Fluid Mobile-First Enterprise Hierarchy)
+ * ============================================================================ */
+@layer utilities {
+  .text-display-2xl {
+    font-family: var(--font-heading);
+    font-size: clamp(2.375rem, 4.2vw + 1rem, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+
+  .text-display-xl {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw + 0.75rem, 3.375rem);
+    line-height: 1.09;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .text-heading-lg {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.2vw + 0.75rem, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  .text-heading-md {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 1.5vw + 0.65rem, 2rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .text-heading-sm {
+    font-family: var(--font-heading);
+    font-size: clamp(1.125rem, 0.5vw + 0.95rem, 1.375rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .text-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.68;
+  }
+
+  .text-body-md {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .text-body-sm {
+    font-size: 0.875rem;
+    line-height: 1.58;
+  }
+
+  /* Architectural Surface Background Patterns */
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-radial-brand-light {
+    background-image: radial-gradient(
+      60% 50% at 50% 0%,
+      rgb(37 99 235 / 0.07) 0%,
+      transparent 75%
+    );
+  }
+
+  .bg-radial-brand-dark {
+    background-image: radial-gradient(
+      65% 55% at 50% 0%,
+      rgb(37 99 235 / 0.22) 0%,
+      rgb(2 132 199 / 0.08) 42%,
+      transparent 75%
+    );
+  }
+
+  /* Precision Motion Primitives */
+  .transition-enterprise {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .hover-lift {
+    transition: transform var(--duration-base) var(--ease-decelerate),
+      box-shadow var(--duration-base) var(--ease-decelerate),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .animate-fade-up {
+    animation: genz-fade-up var(--duration-slow) var(--ease-decelerate) both;
+  }
+}
+
+@keyframes genz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+}

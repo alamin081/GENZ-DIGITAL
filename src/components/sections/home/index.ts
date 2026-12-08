@@ -1,0 +1,13 @@
+export { CompanyIntroSection } from "./company-intro-section";
+export { DivisionsSection } from "./divisions-section";
+export { FaqSection } from "./faq-section";
+export { FeaturedProjectsSection } from "./featured-projects-section";
+export { FeaturedSolutionsSection } from "./featured-solutions-section";
+export { FinalCtaSection } from "./final-cta-section";
+export { HeroSection } from "./hero-section";
+export { IndustriesSection } from "./industries-section";
+export { InsightsSection } from "./insights-section";
+export { IntegratedApproachSection } from "./integrated-approach-section";
+export { ProcessSection } from "./process-section";
+export { TechnologyStackSection } from "./technology-stack-section";
+export { WhyChooseSection } from "./why-choose-section";

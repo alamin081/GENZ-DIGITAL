@@ -1,0 +1,191 @@
+import type { NextConfig } from "next";
+
+/**
+ * Content Security Policy engineered for Next.js App Router static/SSG sites.
+ * - Fonts are self-hosted via next/font/google ('self').
+ * - Zero third-party analytics/ad scripts are loaded.
+ * - connect-src allows https: strictly for an explicitly configured external
+ *   contact form endpoint on /contact when enabled.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https:",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+];
+
+/**
+ * Permanent canonical redirects consolidating nested service aliases and
+ * common shortcut paths to their single authoritative URLs.
+ */
+const canonicalRedirects = [
+  {
+    source: "/services/software-engineering/custom-software-development",
+    destination: "/services/software-development",
+    permanent: true,
+  },
+  {
+    source: "/services/software-engineering/web-development",
+    destination: "/services/web-development",
+    permanent: true,
+  },
+  {
+    source: "/services/software-engineering/mobile-app-development",
+    destination: "/services/mobile-app-development",
+    permanent: true,
+  },
+  {
+    source: "/services/ai-intelligent-automation/ai-solutions",
+    destination: "/services/ai-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/ai-intelligent-automation/ai-automation",
+    destination: "/services/ai-automation",
+    permanent: true,
+  },
+  {
+    source: "/services/ai-intelligent-automation/computer-vision",
+    destination: "/services/computer-vision",
+    permanent: true,
+  },
+  {
+    source: "/services/ai-intelligent-automation/intelligent-video-analytics",
+    destination: "/services/video-analytics",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/it-infrastructure-solutions",
+    destination: "/services/it-infrastructure",
+    permanent: true,
+  },
+  {
+    source:
+      "/services/it-infrastructure-data-center/data-center-design-implementation",
+    destination: "/services/data-center-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/network-infrastructure",
+    destination: "/services/network-infrastructure",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/cloud-infrastructure",
+    destination: "/services/cloud-infrastructure",
+    permanent: true,
+  },
+  {
+    source: "/services/physical-security-surveillance/cctv-camera-solutions",
+    destination: "/services/cctv-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/physical-security-surveillance/customized-cctv-solutions",
+    destination: "/services/custom-cctv-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/physical-security-surveillance/access-control-systems",
+    destination: "/services/access-control-systems",
+    permanent: true,
+  },
+  {
+    source: "/services/physical-security-surveillance/biometric-access-control",
+    destination: "/services/biometric-access-control",
+    permanent: true,
+  },
+  {
+    source: "/services/iot-smart-automation/iot-solutions",
+    destination: "/services/iot-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/iot-smart-automation/smart-building-automation",
+    destination: "/services/smart-automation",
+    permanent: true,
+  },
+  {
+    source: "/services/cybersecurity-it-consultancy/cybersecurity-solutions",
+    destination: "/services/cybersecurity",
+    permanent: true,
+  },
+  {
+    source: "/services/cybersecurity-it-consultancy/it-consultancy",
+    destination: "/services/it-consultancy",
+    permanent: true,
+  },
+  {
+    source: "/privacy",
+    destination: "/privacy-policy",
+    permanent: true,
+  },
+  {
+    source: "/terms-and-conditions",
+    destination: "/terms",
+    permanent: true,
+  },
+];
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
+  trailingSlash: false,
+  turbopack: {
+    root: process.cwd(),
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  },
+  async redirects() {
+    return canonicalRedirects;
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;
