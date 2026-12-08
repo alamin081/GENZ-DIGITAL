@@ -61,7 +61,7 @@ export function BrandLogo({
       alt={asset.alt}
       width={asset.width}
       height={asset.height}
-      priority={priority}
+      loading={priority ? "eager" : "lazy"}
       sizes={
         layout === "full"
           ? "(max-width: 640px) 150px, 225px"

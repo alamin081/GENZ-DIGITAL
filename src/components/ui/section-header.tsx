@@ -52,6 +52,7 @@ export function SectionHeader({
           id={titleId}
           className={cn(
             Heading === "h1" ? "text-display-xl" : "text-heading-lg",
+            "text-balance",
             inverted ? "text-surface-dark-foreground" : "text-foreground",
           )}
         >
@@ -61,7 +62,7 @@ export function SectionHeader({
         {description ? (
           <p
             className={cn(
-              "text-body-lg",
+              "text-body-lg text-pretty",
               inverted ? "text-surface-dark-muted" : "text-muted-foreground",
             )}
           >

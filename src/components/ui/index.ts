@@ -32,6 +32,7 @@ export {
 export { FormField, type FormFieldProps } from "./form-field";
 export { Input, type InputProps } from "./input";
 export { Label, type LabelProps } from "./label";
+export { RevealOnScroll, type RevealOnScrollProps } from "./reveal";
 export { Section, sectionVariants, type SectionProps } from "./section";
 export { SectionHeader, type SectionHeaderProps } from "./section-header";
 export { Select, type SelectProps } from "./select";

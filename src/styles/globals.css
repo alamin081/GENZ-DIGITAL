@@ -333,6 +333,37 @@
   .animate-fade-up {
     animation: genz-fade-up var(--duration-slow) var(--ease-decelerate) both;
   }
+
+  /* CSS-First Architectural Telemetry & Reveal Utilities (GPU-Composited Only) */
+  .animate-signal-flow {
+    animation: genz-signal-flow 18s linear infinite;
+  }
+
+  .animate-signal-flow-slow {
+    animation: genz-signal-flow 28s linear infinite;
+  }
+
+  .animate-pulse-subtle {
+    animation: genz-pulse-subtle 3.2s ease-in-out infinite;
+  }
+
+  .genz-reveal {
+    transition-property: opacity, transform;
+    transition-duration: 520ms;
+    transition-timing-function: var(--ease-decelerate);
+    will-change: opacity, transform;
+  }
+
+  .genz-reveal[data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .genz-reveal[data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
 }
 
 @keyframes genz-fade-up {
@@ -343,6 +374,25 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes genz-signal-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes genz-pulse-subtle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
@@ -362,5 +412,12 @@
 
   .hover-lift:hover {
     transform: none;
+  }
+
+  .genz-reveal,
+  .genz-reveal[data-reveal-state="pending"] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
   }
 }
