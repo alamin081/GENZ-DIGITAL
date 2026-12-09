@@ -86,6 +86,147 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
+      {/* 00. Multi-Variant Smart Adaptive Brand Logo System */}
+      <Section surface="subtle" spacing="default" bordered="bottom">
+        <SectionHeader
+          eyebrow="00 — Brand Logo System"
+          title="Smart Background-Adaptive Logo Visibility Matrix"
+          description="Every tile below renders BrandLogo in automatic detection mode. The component inspects its parent surface luminance, chroma, and gradient stops at runtime to switch PNG variants and apply subtle adaptive contrast, soft blink, glow pulse, and silhouette-masked light sweep."
+          className="mb-10"
+        />
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-logo-bg-test="pure-white"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-border bg-[#FFFFFF] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              01 &bull; Pure White (#FFFFFF) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="light-grey"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-slate-300 bg-[#E2E8F0] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-700">
+              02 &bull; Light Grey (#E2E8F0) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="pure-black"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-surface-dark-border bg-[#000000] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-surface-dark-muted">
+              03 &bull; Pure Black (#000000) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="deep-navy"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-surface-dark-border bg-[#04152E] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-surface-dark-muted">
+              04 &bull; Deep Navy Blue (#04152E) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="dark-green"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-emerald-700/40 bg-[#006B35] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/90">
+              05 &bull; Dark Green (#006B35) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="light-green"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-emerald-300 bg-[#BBF7D0] p-6"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-950">
+              06 &bull; Light Green (#BBF7D0) &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="blue-gradient"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-blue-500/30 p-6"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, #04152E 0%, #1D4ED8 52%, #38BDF8 100%)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/90">
+              07 &bull; Blue Gradient &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="green-gradient"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-emerald-400/30 p-6"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, #064E3B 0%, #059669 52%, #10B981 100%)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/90">
+              08 &bull; Green Gradient &bull; Auto
+            </p>
+          </div>
+
+          <div
+            data-logo-bg-test="mixed-gradient"
+            className="flex flex-col justify-between gap-6 rounded-xl border border-white/20 p-6"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, #0F172A 0%, #1D4ED8 35%, #006B35 70%, #E21713 100%)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <BrandLogo variant="auto" size="default" />
+              <BrandLogo variant="auto" layout="mark" size="default" />
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/90">
+              09 &bull; Mixed Color Gradient &bull; Auto
+            </p>
+          </div>
+        </div>
+      </Section>
+
       {/* 1 & 2. Color System */}
       <Section surface="canvas" spacing="default" bordered="bottom">
         <SectionHeader

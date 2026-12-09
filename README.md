@@ -185,11 +185,12 @@ Every item below is verified directly against `src/config/site.ts`, `src/styles/
 | **Company Name** | `GENZ DIGITAL` | `VERIFIED` |
 | **Official Domain** | `https://genzdigital.me` | `VERIFIED` |
 | **Tagline** | `Engineering Resilient Digital & Physical Systems` (`src/config/site.ts`) | `EXISTING` |
-| **Primary Horizontal Logo** | `public/images/brand/genz-digital-logo.png` (`1017 × 217`, `143.3 KB`) | `EXISTING` |
-| **Square Brand Emblem** | `public/images/brand/genz-digital-mark.png` (`1024 × 1024`, `385.2 KB`) | `EXISTING` |
+| **Primary Horizontal Logo (Light)** | `public/images/brand/genz-digital-logo.png` (`1017 × 217`) & `.svg` | `VERIFIED` |
+| **Dark Background Horizontal Logo** | `public/images/brand/genz-digital-logo-dark.png` (`1017 × 217`) & `.svg` *(navy → crisp white; original green & red preserved)* | `EXISTING` |
+| **Square Brand Icon (Light / Dark / Universal)** | `genz-digital-mark.png/.svg`, `genz-digital-mark-dark.png/.svg`, `genz-digital-mark-universal.png/.svg` (`1024 × 1024`) | `VERIFIED` / `EXISTING` |
 | **Default Open Graph Banner** | `public/images/brand/genz-digital-og.png` (`1200 × 630`, `126.8 KB`) | `EXISTING` |
 | **Favicon & Apple Touch Icon** | `src/app/icon.png` (`512 × 512`) & `src/app/apple-icon.png` (`180 × 180`) | `EXISTING` |
-| **Vector SVG Master / Reversed Dark Logo** | Not Provided *(current `BrandLogo variant="dark"` mounts full-color PNG on a crisp porcelain plate for contrast)* | `NOT PROVIDED` |
+| **Background-Adaptive Logo Component** | `src/components/ui/brand-logo.tsx` (`variant="light" \| "dark" \| "auto" \| "universal"`, transparent background, `object-contain`) | `EXISTING` |
 | **Brand Colors (Verified from `src/styles/globals.css`)** | Obsidian Command `#04152E` (`--brand-navy-950`), Deep Navy `#062750` (`--brand-navy-900`), Precision Cobalt `#2563EB` (`--brand-cobalt-600`), Luminous Cobalt `#3B82F6` (`--brand-cobalt-500`), Signal Cyan `#0284C7` / `#38BDF8`, DIGITAL Emerald `#006B35` / `#22C572`, Heritage Crimson `#E21713`, Porcelain Canvas `#FAFBFD`, Subtle Mineral `#F2F5FA` | `EXISTING` |
 | **Brand Typography (Verified from `src/app/layout.tsx`)** | Headings: `Plus Jakarta Sans` (`--font-heading`) • Body: `Inter` (`--font-sans`) • Technical / Eyebrows: `JetBrains Mono` (`--font-mono`) | `EXISTING` |
 | **Real Company Photography (Office / Team / Projects)** | Not Provided *(all `13` imagery files in `public/images/homepage/` and `public/images/services/` are conceptual technical visuals — never captioned as real GENZ DIGITAL staff or offices)* | `NOT PROVIDED` |

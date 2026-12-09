@@ -364,6 +364,224 @@
     transform: translate3d(0, 0, 0);
     will-change: auto;
   }
+
+  /* ==========================================================================
+   * GENZ DIGITAL Smart Adaptive Logo & Brand Text Visibility Animations
+   * Strictly scoped to <BrandLogo /> only. Never drops opacity to 0.
+   * ========================================================================== */
+  .genz-brand-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    transition: filter 2.4s var(--ease-standard), opacity 300ms var(--ease-standard);
+    animation: genz-logo-fade-in 1.2s var(--ease-decelerate) both;
+  }
+
+  .genz-brand-logo-img {
+    display: block;
+    flex-shrink: 0;
+    object-fit: contain;
+    user-select: none;
+    will-change: opacity, filter;
+    transition: filter 2.4s var(--ease-standard), opacity 350ms var(--ease-standard);
+  }
+
+  /* Surface-adaptive subtle contrast + staggered soft blink & glow pulse */
+  .genz-brand-logo[data-logo-surface="light"] .genz-brand-logo-img {
+    animation:
+      genz-logo-soft-blink 4.4s ease-in-out 1.4s infinite,
+      genz-logo-glow-light 2.5s ease-in-out 0.6s infinite;
+  }
+
+  .genz-brand-logo[data-logo-surface="dark"] .genz-brand-logo-img {
+    animation:
+      genz-logo-soft-blink 4.4s ease-in-out 1.4s infinite,
+      genz-logo-glow-dark 2.5s ease-in-out 0.6s infinite;
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-dark"] .genz-brand-logo-img {
+    animation:
+      genz-logo-soft-blink 4.6s ease-in-out 1.4s infinite,
+      genz-logo-glow-colored-dark 2.5s ease-in-out 0.6s infinite;
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-light"] .genz-brand-logo-img {
+    animation:
+      genz-logo-soft-blink 4.6s ease-in-out 1.4s infinite,
+      genz-logo-glow-colored-light 2.5s ease-in-out 0.6s infinite;
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-mixed"] .genz-brand-logo-img {
+    animation:
+      genz-logo-soft-blink 4.6s ease-in-out 1.4s infinite,
+      genz-logo-glow-colored-mixed 2.5s ease-in-out 0.6s infinite;
+  }
+
+  /* Silhouette-masked diagonal left-to-right light sweep (3.6s sweep + rest) */
+  .genz-brand-logo-sweep {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .genz-brand-logo-sweep::before {
+    content: "";
+    position: absolute;
+    inset: -15% 0;
+    width: 48%;
+    background: linear-gradient(
+      108deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.08) 32%,
+      rgb(255 255 255 / 0.42) 50%,
+      rgb(255 255 255 / 0.08) 68%,
+      transparent 100%
+    );
+    transform: translate3d(-160%, 0, 0);
+    animation: genz-logo-light-sweep 7.6s var(--ease-standard) 1.8s infinite;
+    will-change: transform, opacity;
+  }
+
+  .genz-brand-logo[data-logo-surface="light"] .genz-brand-logo-sweep::before,
+  .genz-brand-logo[data-logo-surface="colored-light"] .genz-brand-logo-sweep::before {
+    background: linear-gradient(
+      108deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.14) 32%,
+      rgb(255 255 255 / 0.56) 50%,
+      rgb(255 255 255 / 0.14) 68%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes genz-logo-fade-in {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Soft blink & gentle brightness variation — NEVER drops opacity below 0.88 */
+@keyframes genz-logo-soft-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.96;
+  }
+  52% {
+    opacity: 0.88;
+  }
+  64% {
+    opacity: 1;
+  }
+}
+
+/* Light surfaces: crisp contrast + subtle executive glow */
+@keyframes genz-logo-glow-light {
+  0%,
+  100% {
+    filter: brightness(1) contrast(1.02)
+      drop-shadow(0 0 1px rgb(6 39 80 / 0.12));
+  }
+  50% {
+    filter: brightness(1.06) contrast(1.06)
+      drop-shadow(0 0 4px rgb(37 99 235 / 0.18));
+  }
+}
+
+/* Dark surfaces (black / obsidian navy): crisp luminous lift + soft glow */
+@keyframes genz-logo-glow-dark {
+  0%,
+  100% {
+    filter: brightness(1.02) contrast(1.03)
+      drop-shadow(0 0 3px rgb(255 255 255 / 0.14));
+  }
+  50% {
+    filter: brightness(1.1) contrast(1.06)
+      drop-shadow(0 0 8px rgb(56 189 248 / 0.28));
+  }
+}
+
+/* Saturated dark colors / dark green / dark blue gradients: crisp halo separation */
+@keyframes genz-logo-glow-colored-dark {
+  0%,
+  100% {
+    filter: brightness(1.05) contrast(1.08)
+      drop-shadow(0 1px 2px rgb(4 21 46 / 0.55))
+      drop-shadow(0 0 7px rgb(255 255 255 / 0.3));
+  }
+  50% {
+    filter: brightness(1.13) contrast(1.1)
+      drop-shadow(0 1px 3px rgb(4 21 46 / 0.6))
+      drop-shadow(0 0 11px rgb(255 255 255 / 0.44));
+  }
+}
+
+/* Light green / light colored gradients: soft porcelain separation halo */
+@keyframes genz-logo-glow-colored-light {
+  0%,
+  100% {
+    filter: brightness(0.99) contrast(1.08)
+      drop-shadow(0 0 5px rgb(255 255 255 / 0.78))
+      drop-shadow(0 1px 2px rgb(4 21 46 / 0.22));
+  }
+  50% {
+    filter: brightness(1.04) contrast(1.12)
+      drop-shadow(0 0 9px rgb(255 255 255 / 0.92))
+      drop-shadow(0 1px 3px rgb(4 21 46 / 0.26));
+  }
+}
+
+/* Mixed / mid-tone grey & multi-color gradients: dual dark/light edge separation */
+@keyframes genz-logo-glow-colored-mixed {
+  0%,
+  100% {
+    filter: brightness(1.05) contrast(1.08)
+      drop-shadow(0 1px 3px rgb(4 21 46 / 0.65))
+      drop-shadow(0 0 6px rgb(255 255 255 / 0.26));
+  }
+  50% {
+    filter: brightness(1.12) contrast(1.12)
+      drop-shadow(0 1px 4px rgb(4 21 46 / 0.72))
+      drop-shadow(0 0 10px rgb(255 255 255 / 0.4));
+  }
+}
+
+/* 3.6s left-to-right light sweep within 7.6s cycle (47% active sweep + calm rest) */
+@keyframes genz-logo-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-160%, 0, 0);
+  }
+  6% {
+    opacity: 0.95;
+  }
+  42% {
+    opacity: 0.95;
+  }
+  48% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0);
+  }
 }
 
 @keyframes genz-fade-up {
@@ -419,5 +637,45 @@
     opacity: 1 !important;
     transform: none !important;
     will-change: auto !important;
+  }
+
+  .genz-brand-logo,
+  .genz-brand-logo-img {
+    animation: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+
+  .genz-brand-logo-sweep,
+  .genz-brand-logo-sweep::before {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .genz-brand-logo[data-logo-surface="light"] .genz-brand-logo-img {
+    filter: contrast(1.03) drop-shadow(0 0 1px rgb(6 39 80 / 0.12));
+  }
+
+  .genz-brand-logo[data-logo-surface="dark"] .genz-brand-logo-img {
+    filter: brightness(1.04) contrast(1.04)
+      drop-shadow(0 0 3px rgb(255 255 255 / 0.16));
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-dark"] .genz-brand-logo-img {
+    filter: brightness(1.06) contrast(1.08)
+      drop-shadow(0 1px 2px rgb(4 21 46 / 0.55))
+      drop-shadow(0 0 7px rgb(255 255 255 / 0.3));
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-light"] .genz-brand-logo-img {
+    filter: brightness(1) contrast(1.08)
+      drop-shadow(0 0 5px rgb(255 255 255 / 0.8))
+      drop-shadow(0 1px 2px rgb(4 21 46 / 0.22));
+  }
+
+  .genz-brand-logo[data-logo-surface="colored-mixed"] .genz-brand-logo-img {
+    filter: brightness(1.06) contrast(1.08)
+      drop-shadow(0 1px 3px rgb(4 21 46 / 0.65))
+      drop-shadow(0 0 6px rgb(255 255 255 / 0.28));
   }
 }

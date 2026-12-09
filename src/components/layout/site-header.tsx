@@ -23,7 +23,7 @@ export function SiteHeader() {
           aria-label="GENZ DIGITAL — Home"
           className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <BrandLogo priority />
+          <BrandLogo variant="auto" priority />
         </Link>
 
         <nav

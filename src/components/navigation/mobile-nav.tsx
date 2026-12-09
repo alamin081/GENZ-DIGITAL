@@ -100,7 +100,7 @@ export function MobileNav() {
               onClick={() => closeDrawer(false)}
               className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <BrandLogo size="sm" />
+              <BrandLogo variant="auto" size="sm" />
             </Link>
             <Button
               ref={closeBtnRef}

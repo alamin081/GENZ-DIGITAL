@@ -1,15 +1,22 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
 /**
- * Content Security Policy engineered for Next.js App Router static/SSG sites.
+ * Content Security Policy engineered for Next.js 16 App Router static/SSG sites.
  * - Fonts are self-hosted via next/font/google ('self').
  * - Zero third-party analytics/ad scripts are loaded.
  * - connect-src allows https: strictly for an explicitly configured external
  *   contact form endpoint on /contact when enabled.
+ * - Per Next.js 16 official CSP documentation, 'unsafe-eval' is enabled ONLY in
+ *   development mode (NODE_ENV === "development") so React 19 dev callstack
+ *   reconstruction works cleanly; production strictly omits 'unsafe-eval'.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  isDev
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
@@ -18,15 +25,19 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self' https:",
   "frame-ancestors 'self'",
-  "upgrade-insecure-requests",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
+  ...(isDev
+    ? []
+    : [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
+      ]),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -162,6 +173,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 82, 85],
     minimumCacheTTL: 2592000,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
