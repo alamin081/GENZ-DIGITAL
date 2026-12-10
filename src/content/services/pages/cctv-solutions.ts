@@ -345,7 +345,7 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
           "Integrate camera health, incident logs, or authorized live views into custom web portals engineered by our Software division.",
       },
       {
-        target: "Cybersecurity",
+        target: "Network Infrastructure",
         title: "Network Hardening & Audits",
         description:
           "Eliminate common IP-camera vulnerabilities through firewall rules, credential rotation, and segmented management subnets.",
@@ -520,11 +520,7 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "network-infrastructure",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Surveillance Architecture Review",

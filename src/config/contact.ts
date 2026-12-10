@@ -9,7 +9,6 @@ export const contactServiceOptions = [
   "Access Control",
   "Video Analytics",
   "IoT Solutions",
-  "Cybersecurity",
   "IT Consultancy",
   "Other",
 ] as const;
@@ -88,13 +87,13 @@ export const contactPageContent = {
   seo: {
     title: "Contact Us — Request a Free Technical Consultation",
     description:
-      "Contact GENZ DIGITAL in Bangladesh via email, phone, or WhatsApp for software engineering, AI automation, IT infrastructure, data centers, CCTV, access control, IoT, or cybersecurity.",
+      "Contact GENZ DIGITAL in Bangladesh via email, phone, or WhatsApp for software engineering, AI automation, IT infrastructure, data centers, CCTV, access control, IoT, or IT consultancy.",
     keywords: [
       "Contact GENZ DIGITAL",
       "free IT consultation Bangladesh",
       "software and infrastructure inquiry Bangladesh",
       "data center and CCTV consultation",
-      "cybersecurity and AI engineering inquiry",
+      "IT consultancy and AI engineering inquiry",
     ],
   },
   hero: {
@@ -107,7 +106,7 @@ export const contactPageContent = {
     eyebrow: "Who You Are Speaking With",
     title: "Digital Solutions & Multidisciplinary Engineering in Bangladesh",
     description:
-      "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions — spanning custom software, AI automation, IT infrastructure, data centers, physical security, IoT, and cybersecurity.",
+      "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions — spanning custom software, AI automation, IT infrastructure, data centers, physical security, IoT, and IT consultancy.",
     highlights: [
       "Single-service engagements or unified multi-division architecture roadmaps",
       "On-site physical infrastructure, security, and IoT engineering across Bangladesh",
@@ -167,7 +166,7 @@ export const contactPageContent = {
       question:
         "Can we engage GENZ DIGITAL for a single service instead of a full multi-division project?",
       answer:
-        "Yes. Many organizations contact us for a focused initiative — such as a corporate web platform, a server room upgrade, an access control deployment, or an independent cybersecurity assessment — while others combine multiple divisions under one architecture.",
+        "Yes. Many organizations contact us for a focused initiative — such as a corporate web platform, a server room upgrade, an access control deployment, or an IT architecture consultancy — while others combine multiple divisions under one architecture.",
     },
     {
       question:

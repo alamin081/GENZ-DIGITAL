@@ -389,11 +389,7 @@ export const softwareDevelopmentContent: ServiceLandingPageContent = {
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "cloud-infrastructure",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "security-assessment",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Software Architecture Consultation",

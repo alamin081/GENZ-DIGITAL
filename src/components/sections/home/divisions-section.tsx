@@ -1,116 +1,130 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   ActionLink,
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+  RevealOnScroll,
   Section,
-  SectionHeader,
-  ServiceIcon,
 } from "@/components/ui";
 import { servicesConfig } from "@/config/services";
 import { divisionVisualAssets } from "@/content/homepage";
+import type { ServiceDefinition } from "@/types";
+import { DivisionPremiumIcon } from "./division-premium-icon";
 
-const DIVISION_LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
+type CheckerboardCell =
+  | { readonly kind: "text"; readonly service: ServiceDefinition }
+  | { readonly kind: "photo"; readonly service: ServiceDefinition };
 
 export function DivisionsSection() {
+  // Exact 3x3 checkerboard (5 capability cards + 4 crisp photos = 9 cells)
+  // Row 1: [Software] | [Photo: Software]    | [AI & Automation]
+  // Row 2: [Photo: DC] | [IT Infra & DC]     | [Photo: Security]
+  // Row 3: [Security]  | [Photo: IoT]        | [IoT & Automation]
+  const [software, ai, infra, security, iot] = servicesConfig;
+  const cells: CheckerboardCell[] = [
+    ...(software ? [{ kind: "text" as const, service: software }] : []),
+    ...(software ? [{ kind: "photo" as const, service: software }] : []),
+    ...(ai ? [{ kind: "text" as const, service: ai }] : []),
+    ...(infra ? [{ kind: "photo" as const, service: infra }] : []),
+    ...(infra ? [{ kind: "text" as const, service: infra }] : []),
+    ...(security ? [{ kind: "photo" as const, service: security }] : []),
+    ...(security ? [{ kind: "text" as const, service: security }] : []),
+    ...(iot ? [{ kind: "photo" as const, service: iot }] : []),
+    ...(iot ? [{ kind: "text" as const, service: iot }] : []),
+  ];
+
   return (
     <Section
       id="core-divisions"
-      surface="subtle"
+      surface="canvas"
       spacing="default"
-      bordered="bottom"
       aria-labelledby="core-divisions-heading"
+      className="bg-[#F8F8FC]"
     >
-      <SectionHeader
-        eyebrow="Six Core Business Divisions"
-        title="Multidisciplinary Engineering Built for Enterprise Scale"
-        description="Each division operates with dedicated domain specialists while adhering to shared architectural, security, and documentation standards."
-        titleId="core-divisions-heading"
-        action={
-          <ActionLink href="/services" withArrow>
-            Explore all services
-          </ActionLink>
-        }
-        className="mb-12"
-      />
+      {/* Header Row: Left Larger Regular-Weight Title + Right Action Link */}
+      <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2
+          id="core-divisions-heading"
+          className="text-section-display text-foreground"
+        >
+          Drive Growth with Our Core
+          <br />
+          Capabilities
+        </h2>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {servicesConfig.map((service, index) => {
-          const visual = divisionVisualAssets[service.slug];
-          const letter = DIVISION_LETTERS[index] ?? String(index + 1);
+        <ActionLink
+          href="/services"
+          variant="brand"
+          withArrow
+          size="lg"
+          className="text-base font-normal hover:text-brand-deep sm:text-lg"
+        >
+          Explore all Services
+        </ActionLink>
+      </div>
+
+      {/* Exact 3x3 Alternating Checkerboard Grid */}
+      <div className="grid grid-cols-1 items-center gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-11">
+        {cells.map((cell, index) => {
+          const { service } = cell;
+
+          if (cell.kind === "photo") {
+            const visual = divisionVisualAssets[service.slug];
+            return (
+              <RevealOnScroll
+                key={`photo-${service.slug}`}
+                delayMs={(index % 3) * 60}
+              >
+                <Link
+                  href={`/services/${service.slug}`}
+                  aria-label={`Explore ${service.title}`}
+                  className="hover-tilt group block overflow-hidden rounded-2xl border border-border bg-surface-subtle shadow-enterprise-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={visual.src}
+                      alt={visual.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </Link>
+              </RevealOnScroll>
+            );
+          }
 
           return (
-            <Card
-              key={service.slug}
-              variant="interactive"
-              className="group flex flex-col overflow-hidden"
+            <RevealOnScroll
+              key={`text-${service.slug}`}
+              delayMs={(index % 3) * 60}
             >
-              <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface-dark">
-                <Image
-                  src={visual.src}
-                  alt={visual.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              <Link
+                href={`/services/${service.slug}`}
+                className="hover-tilt group block rounded-xl py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <DivisionPremiumIcon
+                  slug={service.slug}
+                  className="size-12"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/65 via-surface-dark/10 to-transparent"
-                />
-                <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <Badge variant="dark-tech">Division {letter}</Badge>
-                </div>
-                <div className="absolute bottom-3 left-3">
-                  <span className="inline-flex size-9 items-center justify-center rounded-md border border-white/15 bg-surface-dark/80 text-accent-cyan-bright backdrop-blur-xs">
-                    <ServiceIcon name={service.icon} className="size-4" />
-                  </span>
-                </div>
-              </div>
 
-              <CardHeader className="pb-4">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="tech">{service.category}</Badge>
-                </div>
-                <CardTitle className="pt-1">{service.title}</CardTitle>
-                <CardDescription>{service.summary}</CardDescription>
-              </CardHeader>
+                <h3 className="text-capability-title mt-5 text-foreground">
+                  {service.title}
+                </h3>
 
-              <CardContent className="flex-1 pb-5">
-                <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Key Capabilities
+                <p className="text-capability-desc mt-5 w-full text-muted-foreground">
+                  {service.summary}
                 </p>
-                <ul className="space-y-1.5">
-                  {service.subServices.map((sub) => (
-                    <li
-                      key={sub.slug}
-                      className="flex items-start gap-2 text-xs text-foreground/85"
-                    >
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 size-3.5 shrink-0 text-accent-emerald"
-                      />
-                      <span>{sub.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
 
-              <CardFooter className="border-t border-border/70 pt-4">
-                <ActionLink
-                  href={`/services/${service.slug}`}
-                  withArrow
-                  size="sm"
-                >
-                  Explore {service.shortTitle}
-                </ActionLink>
-              </CardFooter>
-            </Card>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-base font-normal text-brand-deep">
+                  <span>Explore capability</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                  />
+                </span>
+              </Link>
+            </RevealOnScroll>
           );
         })}
       </div>

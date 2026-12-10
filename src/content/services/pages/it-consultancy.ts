@@ -3,8 +3,8 @@ import type { AdvisoryPageContent } from "@/components/services/advisory";
 export const itConsultancyContent: AdvisoryPageContent = {
   slug: "it-consultancy",
   canonicalPath: "/services/it-consultancy",
-  divisionSlug: "cybersecurity-it-consultancy",
-  divisionTitle: "Cybersecurity & IT Consultancy",
+  divisionSlug: "it-infrastructure-data-center",
+  divisionTitle: "IT Infrastructure & Data Center",
   breadcrumbLabel: "IT Consultancy",
   frameworkVariant: "strategy-blueprint",
   seo: {
@@ -20,7 +20,7 @@ export const itConsultancyContent: AdvisoryPageContent = {
     ],
   },
   hero: {
-    eyebrow: "Cybersecurity & IT Consultancy • Executive Technology Advisory",
+    eyebrow: "IT Consultancy & Architecture • Executive Technology Advisory",
     h1: "Objective IT Strategy, Architecture Reviews & Phased Digital Transformation Planning.",
     subtitle:
       "Make confident technology investments before committing capital. GENZ DIGITAL advises founders, CIOs, and operations leaders on IT strategy, infrastructure readiness, software architecture, and multi-system integration planning.",
@@ -344,14 +344,10 @@ export const itConsultancyContent: AdvisoryPageContent = {
     eyebrow: "Related Advisory & Engineering Services",
     title: "Move Seamlessly From Strategy to Execution",
     description:
-      "Connect IT consultancy with cybersecurity, enterprise infrastructure, custom software, or AI engineering.",
+      "Connect IT consultancy with enterprise infrastructure, custom software, or AI engineering.",
     refs: [
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
+        divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "digital-transformation",
       },
       {
@@ -378,7 +374,7 @@ export const itConsultancyContent: AdvisoryPageContent = {
     description:
       "Schedule a focused advisory discussion with GENZ DIGITAL's senior architects to review your strategy, infrastructure, or integration roadmap.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore Cybersecurity",
-    secondaryHref: "/services/cybersecurity",
+    secondaryLabel: "Explore IT Infrastructure",
+    secondaryHref: "/services/it-infrastructure",
   },
 };

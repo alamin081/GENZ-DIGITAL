@@ -12,7 +12,6 @@ export type BlogCategorySlug =
   | "cctv-surveillance"
   | "access-control"
   | "iot-smart-automation"
-  | "cybersecurity"
   | "technology-trends";
 
 export interface BlogCategory {

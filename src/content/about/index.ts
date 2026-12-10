@@ -114,14 +114,14 @@ export const aboutPageContent = {
   seo: {
     title: "About Us — Multidisciplinary Technology Engineering in Bangladesh",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company uniting software, AI automation, IT infrastructure, data centers, security, IoT, and cybersecurity.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company uniting software, AI automation, IT infrastructure, data centers, security, IoT, and IT consultancy.",
     keywords: [
       "About GENZ DIGITAL",
       "Bangladesh technology engineering company",
       "enterprise software and infrastructure engineering Bangladesh",
       "AI automation and computer vision company Bangladesh",
       "data center and physical security integration Bangladesh",
-      "IoT and cybersecurity consultancy Bangladesh",
+      "IoT and IT consultancy consultancy Bangladesh",
     ],
   },
 
@@ -129,7 +129,7 @@ export const aboutPageContent = {
     eyebrow: "About GENZ DIGITAL • Bangladesh Technology Engineering",
     h1: "Multidisciplinary Technology Engineering Built for Organizations That Cannot Afford Fragmented Systems.",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company working across custom software, AI and intelligent automation, IT infrastructure, data center solutions, intelligent physical security, IoT, and cybersecurity.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company working across custom software, AI and intelligent automation, IT infrastructure, data center solutions, intelligent physical security, IoT, and IT consultancy.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -143,7 +143,7 @@ export const aboutPageContent = {
       alt: "Abstract architectural visualization of GENZ DIGITAL integrated software, AI, infrastructure, and security engineering layers",
       captionTitle: "Integrated Digital & Physical Systems Architecture",
       captionSubtitle:
-        "Software • AI • Infrastructure • Security • IoT • Cybersecurity",
+        "Software • AI • Infrastructure • Security • IoT • IT Consultancy",
     },
     structuralHighlights: [
       { label: "Core Divisions", value: "06" },
@@ -160,7 +160,7 @@ export const aboutPageContent = {
     paragraphs: [
       siteConfig.companyProfile.background,
       "Modern organizations rarely struggle because of a single isolated tool. They struggle because their business software, AI workflows, network backbones, server rooms, surveillance systems, and facility sensors are planned and delivered by disconnected vendors who never speak the same technical language.",
-      "Based in Bangladesh and led by Founder & CEO MD AL AMIN, GENZ DIGITAL brings software, applied AI, IT infrastructure, data centers, physical security, IoT, and cybersecurity disciplines together under unified architectural standards — serving both local on-site operations and global remote clients.",
+      "Based in Bangladesh and led by Founder & CEO MD AL AMIN, GENZ DIGITAL brings software, applied AI, IT infrastructure, data centers, physical security, IoT, and IT consultancy disciplines together under unified architectural standards — serving both local on-site operations and global remote clients.",
     ],
     visual: {
       src: "/images/services/infra-enterprise.jpg",
@@ -528,12 +528,12 @@ export const aboutPageContent = {
         ],
       },
       {
-        id: "iot-cybersecurity",
-        title: "IoT, Smart Automation & Cybersecurity",
+        id: "iot-IT consultancy",
+        title: "IoT, Smart Automation & IT Consultancy",
         subtitle:
           "Industrial telemetry, smart building controls, security architecture, and vendor-neutral IT consultancy.",
         href: "/services/iot-solutions",
-        linkLabel: "Explore IoT & Cybersecurity",
+        linkLabel: "Explore IoT & IT Consultancy",
         items: [
           ...approvedCompanyCapabilities.iotAndSmartAutomation.protocolsAndStandards.slice(
             0,
@@ -541,11 +541,10 @@ export const aboutPageContent = {
           ),
           "Linux-Based Industrial Edge Gateways",
           "OT / IT VLAN & Firewall Segmentation",
-          ...approvedCompanyCapabilities.cybersecurityAndConsultancy.cybersecurityFocus.slice(
+          ...approvedCompanyCapabilities.itConsultancy.consultancyFocus.slice(
             0,
             4,
           ),
-          "Vendor-Neutral Technology Planning",
         ],
       },
     ] satisfies readonly CapabilityDomainBlock[],

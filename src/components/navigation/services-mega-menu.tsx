@@ -132,10 +132,10 @@ export function ServicesMegaMenu() {
           onKeyDown={handleTriggerKeyDown}
           onClick={() => setOpen(false)}
           className={cn(
-            "inline-flex items-center whitespace-nowrap rounded-l-md py-2 pr-1 pl-2.5 text-sm font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "text-nav-item inline-flex items-center whitespace-nowrap rounded-l-md py-2 pr-1 pl-3 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             open || isServicesActive
               ? "text-foreground"
-              : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
+              : "text-foreground/80 hover:bg-black/[0.04] hover:text-foreground",
           )}
         >
           Services
@@ -151,8 +151,8 @@ export function ServicesMegaMenu() {
           onClick={() => setOpen((prev) => !prev)}
           onKeyDown={handleTriggerKeyDown}
           className={cn(
-            "inline-flex cursor-pointer items-center rounded-r-md py-2 pr-2 pl-0.5 text-muted-foreground transition-enterprise hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            open && "text-brand",
+            "inline-flex cursor-pointer items-center rounded-r-md py-2 pr-2 pl-0.5 text-foreground/75 transition-enterprise hover:bg-black/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            open && "text-brand-deep",
           )}
         >
           <ChevronDown
@@ -191,16 +191,16 @@ export function ServicesMegaMenu() {
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-enterprise-mega">
             <div className="flex items-center justify-between border-b border-border/80 bg-surface-subtle/60 px-6 py-3.5">
               <div>
-                <p className="text-eyebrow text-brand">Six Business Divisions</p>
+                <p className="text-eyebrow text-brand-deep">Five Business Divisions</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   Integrated software, AI, infrastructure, physical security,
-                  IoT, and cybersecurity practices.
+                  and IoT engineering practices.
                 </p>
               </div>
               <Link
                 href="/services"
                 onClick={() => setOpen(false)}
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-enterprise hover:text-brand-cobalt-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-deep transition-enterprise hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Explore all services</span>
                 <ArrowRight

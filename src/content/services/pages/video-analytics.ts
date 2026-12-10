@@ -226,7 +226,7 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
           "Enterprise IT Infrastructure & Data Centers",
           "Biometric, RFID & Smart Attendance Systems",
           "IoT, MQTT & Hardware Middleware",
-          "Cybersecurity Hardening & Security Assessments",
+          "IT Consultancy Hardening & Security Assessments",
         ],
       },
     ],
@@ -500,11 +500,7 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
         divisionSlug: "physical-security-surveillance",
         serviceSlug: "integrated-security-management",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Video Analytics Site & Feasibility Review",

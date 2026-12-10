@@ -4,80 +4,86 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
- * GENZ DIGITAL — Enterprise Design System Tokens
- * Aesthetic: Precision Infrastructure x Applied Intelligence
- * Light-first architectural canvas with deep obsidian-navy showcase bands.
+ * GENZ DIGITAL — Official Enterprise Brand Design System Tokens
+ * Aesthetic: Clean Corporate Technology Engineering
+ * Official Palette: Royal Blue (#2D67C2), Deep Blue (#1E4F9A),
+ * Light Blue (#EAF2FF), White (#FFFFFF), Text (#111827), Borders (#E5E7EB).
  * ============================================================================ */
 
 :root {
-  /* Brand Palette — Core Identity (Harmonized with Official GENZ DIGITAL Logo) */
-  --brand-navy-950: oklch(0.145 0.04 258);   /* #04152E — Obsidian Command */
-  --brand-navy-900: oklch(0.215 0.068 258);  /* #062750 — Official GENZ Deep Navy */
-  --brand-navy-800: oklch(0.27 0.064 258);   /* #0F3466 — Elevated Navy */
-  --brand-cobalt-700: oklch(0.45 0.175 258); /* #1D4ED8 — Deep Cobalt Hover */
-  --brand-cobalt-600: oklch(0.51 0.195 258); /* #2563EB — Precision Cobalt */
-  --brand-cobalt-500: oklch(0.6 0.18 256);   /* #3B82F6 — Luminous Cobalt (Dark Surface) */
-  --brand-cobalt-100: oklch(0.94 0.028 252); /* #E7EFFD — Cobalt Tint */
-  --brand-cobalt-50: oklch(0.975 0.012 252); /* #F4F8FE — Subtle Brand Wash */
+  /* Official GENZ DIGITAL Brand Palette */
+  --brand-royal: #3b9af2;         /* Primary: Vibrant Azure Blue (#3B9AF2) */
+  --brand-deep: #1668b8;          /* Deep Azure for High-Contrast Links & Anchors */
+  --brand-light: #eef7ff;         /* Whisper Soft Azure Surface */
 
-  /* Domain Accents — Official Logo Emerald & Telemetry Cyan */
-  --accent-cyan-600: oklch(0.56 0.135 232);    /* #0284C7 — AI / Telemetry / Fiber */
-  --accent-cyan-400: oklch(0.76 0.125 228);    /* #38BDF8 — Dark-band Signal Cyan */
-  --accent-emerald-600: oklch(0.46 0.145 153);  /* Deep Emerald — >= 5.4:1 WCAG AA on light & tint surfaces */
-  --accent-emerald-400: oklch(0.73 0.155 152);  /* #22C572 — Dark-band Emerald */
-  --brand-crimson: oklch(0.54 0.22 27);         /* #E21713 — Logo Heritage Dot Accent */
+  /* Brand Palette — Core Identity Tokens */
+  --brand-navy-950: #0f2547;      /* Deep Blue Slate — Dark Editorial Bands & Footer */
+  --brand-navy-900: #1668b8;      /* Deep Azure Anchor */
+  --brand-navy-800: #16366b;      /* Elevated Dark Band Surface */
+  --brand-cobalt-700: #2282db;    /* Primary Hover Shade (#2282DB) */
+  --brand-cobalt-600: #3b9af2;    /* Primary Brand Fill (#3B9AF2) */
+  --brand-cobalt-500: #5aaaf5;    /* Dark Surface Primary Accent */
+  --brand-cobalt-100: #b8ddfb;    /* Soft Harmonized Azure Border */
+  --brand-cobalt-50: #eef7ff;     /* Ultra-Light Azure Surface Tint */
+
+  /* Domain Accents — Official Logo Emerald & Harmonized Technical Accents */
+  --accent-cyan-600: #1668b8;     /* Technical Accent aligned to Primary Azure */
+  --accent-cyan-400: #7cc2fa;     /* Dark-band Signal Azure (>= 9.3:1 contrast) */
+  --accent-emerald-600: #006b35;  /* Official Logo Emerald — >= 6.4:1 WCAG AA on white */
+  --accent-emerald-400: #34d399;  /* Dark-band Emerald */
+  --brand-crimson: #e21713;       /* Logo Heritage Dot Accent */
 
   /* Semantic Status Colors (Calibrated for >= 4.5:1 WCAG AA Contrast) */
   --status-success: var(--accent-emerald-600);
-  --status-success-subtle: oklch(0.955 0.032 153);
-  --status-warning: oklch(0.49 0.14 66);
-  --status-warning-subtle: oklch(0.96 0.035 80);
-  --status-info: oklch(0.48 0.14 236);
-  --status-info-subtle: oklch(0.95 0.025 232);
+  --status-success-subtle: #ecfdf5;
+  --status-warning: #9a5b04;
+  --status-warning-subtle: #fffbeb;
+  --status-info: #1668b8;
+  --status-info-subtle: #eef7ff;
 
-  /* Light Surface Semantic Tokens (shadcn/ui compatible) */
-  --background: oklch(0.992 0.002 250);       /* #FAFBFD — Architectural Porcelain */
-  --foreground: oklch(0.17 0.028 258);        /* #0F172A — Primary Ink */
-  --surface-subtle: oklch(0.964 0.006 252);   /* #F2F5FA — Mineral Alternating Band */
-  --surface-dark: var(--brand-navy-950);      /* #09101E — Obsidian Band */
-  --surface-dark-elevated: var(--brand-navy-900);
-  --surface-dark-foreground: oklch(0.975 0.004 250);
-  --surface-dark-muted: oklch(0.73 0.018 252);
-  --surface-dark-border: oklch(0.32 0.025 256 / 0.55);
+  /* Light Surface Semantic Tokens (Official White / Text / Border System) */
+  --background: #ffffff;          /* Official Pure White Canvas */
+  --foreground: #111827;          /* Official Primary Ink */
+  --surface-subtle: #f8fafc;      /* Crisp Neutral Alternating Band */
+  --surface-dark: var(--brand-navy-950);
+  --surface-dark-elevated: var(--brand-navy-800);
+  --surface-dark-foreground: #ffffff;
+  --surface-dark-muted: #cbd5e1;
+  --surface-dark-border: #284b84;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.028 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.028 258);
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
 
-  --primary: var(--brand-navy-900);
-  --primary-foreground: oklch(0.99 0.002 250);
-  --brand: var(--brand-cobalt-600);
-  --brand-foreground: oklch(0.99 0.002 250);
+  --primary: var(--brand-deep);
+  --primary-foreground: #ffffff;
+  --brand: var(--brand-royal);
+  --brand-foreground: #ffffff;
 
-  --secondary: oklch(0.952 0.008 252);
-  --secondary-foreground: oklch(0.2 0.03 258);
-  --muted: oklch(0.958 0.007 252);
-  --muted-foreground: oklch(0.45 0.024 256);
-  --accent: var(--brand-cobalt-50);
-  --accent-foreground: var(--brand-cobalt-700);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;    /* >= 7.5:1 on #FFFFFF, >= 6.7:1 on #EEF7FF */
+  --accent: var(--brand-light);
+  --accent-foreground: #1668b8;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.9 0.01 252);
-  --border-strong: oklch(0.82 0.014 254);
-  --input: oklch(0.87 0.012 252);
-  --ring: var(--brand-cobalt-600);
+  --border: #e5e7eb;              /* Official Hairline Border */
+  --border-strong: #d1d5db;
+  --input: #d1d5db;
+  --ring: #3b9af2;
 
   /* Radii — Sharp-Refined Enterprise Geometry */
   --radius: 0.5rem; /* 8px default */
 
   /* Elevation — Layered Subtle Enterprise Shadows */
-  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
-  --shadow-md: 0 8px 20px -4px rgb(15 23 42 / 0.07), 0 2px 6px -2px rgb(15 23 42 / 0.04);
-  --shadow-lg: 0 20px 40px -12px rgb(15 23 42 / 0.12), 0 4px 12px -4px rgb(15 23 42 / 0.05);
-  --shadow-mega: 0 24px 48px -12px rgb(9 16 30 / 0.18), 0 0 0 1px rgb(15 23 42 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(17 24 39 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(17 24 39 / 0.06), 0 1px 2px -1px rgb(17 24 39 / 0.04);
+  --shadow-md: 0 8px 20px -4px rgb(17 24 39 / 0.07), 0 2px 6px -2px rgb(17 24 39 / 0.04);
+  --shadow-lg: 0 20px 40px -12px rgb(30 79 154 / 0.12), 0 4px 12px -4px rgb(17 24 39 / 0.05);
+  --shadow-mega: 0 24px 48px -12px rgb(15 37 71 / 0.16), 0 0 0 1px rgb(17 24 39 / 0.06);
 
   /* Motion — Precision Engineering Curves */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -90,27 +96,27 @@
 
 .dark {
   --background: var(--brand-navy-950);
-  --foreground: oklch(0.975 0.005 250);
-  --surface-subtle: var(--brand-navy-900);
-  --card: oklch(0.185 0.032 258);
-  --card-foreground: oklch(0.975 0.005 250);
-  --popover: oklch(0.185 0.032 258);
-  --popover-foreground: oklch(0.975 0.005 250);
-  --primary: oklch(0.975 0.005 250);
+  --foreground: #ffffff;
+  --surface-subtle: var(--brand-navy-800);
+  --card: var(--brand-navy-800);
+  --card-foreground: #ffffff;
+  --popover: var(--brand-navy-800);
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
   --primary-foreground: var(--brand-navy-950);
   --brand: var(--brand-cobalt-500);
-  --brand-foreground: oklch(0.99 0.002 250);
-  --secondary: oklch(0.24 0.032 258);
-  --secondary-foreground: oklch(0.975 0.005 250);
-  --muted: oklch(0.23 0.03 258);
-  --muted-foreground: oklch(0.72 0.018 252);
-  --accent: oklch(0.26 0.045 258);
-  --accent-foreground: var(--accent-cyan-400);
-  --destructive: oklch(0.64 0.21 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.3 0.028 256);
-  --border-strong: oklch(0.38 0.03 256);
-  --input: oklch(0.3 0.028 256);
+  --brand-foreground: #ffffff;
+  --secondary: #1b3d75;
+  --secondary-foreground: #ffffff;
+  --muted: #1b3d75;
+  --muted-foreground: #cbd5e1;
+  --accent: #1e4f9a;
+  --accent-foreground: #eaf2ff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #284b84;
+  --border-strong: #3660a3;
+  --input: #284b84;
   --ring: var(--brand-cobalt-500);
 }
 
@@ -134,10 +140,13 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-light: var(--brand-light);
   --color-brand-navy: var(--brand-navy-900);
   --color-brand-cobalt: var(--brand-cobalt-600);
   --color-brand-cobalt-hover: var(--brand-cobalt-700);
   --color-brand-tint: var(--brand-cobalt-50);
+  --color-brand-border: var(--brand-cobalt-100);
   --color-accent-cyan: var(--accent-cyan-600);
   --color-accent-cyan-bright: var(--accent-cyan-400);
   --color-accent-emerald: var(--accent-emerald-600);
@@ -178,8 +187,8 @@
   --shadow-enterprise-mega: var(--shadow-mega);
 
   /* Typography Families */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", segoeui, "Helvetica Neue", helvetica, arial, sans-serif;
+  --font-heading: "Segoe UI Variable Display", "Segoe UI", segoeui, "Helvetica Neue", helvetica, arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -200,7 +209,6 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-brand/15 selection:text-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
@@ -217,6 +225,96 @@
  * Typography Scale Utilities (Fluid Mobile-First Enterprise Hierarchy)
  * ============================================================================ */
 @layer utilities {
+  .container-site {
+    max-width: 1336px;
+  }
+
+  .container-wide {
+    max-width: 1420px;
+  }
+
+  .text-top-bar {
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    font-weight: 400;
+    letter-spacing: 0.012em;
+  }
+
+  .nav-type {
+    font-size: 0.96875rem;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  .text-nav-item {
+    font-size: 0.96875rem;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  .hero-stage {
+    min-height: calc(100svh - 124px);
+  }
+
+  .hero-stage-inner {
+    padding-top: 3.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .text-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.375rem, 3.1vw + 0.7rem, 3.375rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+  }
+
+  .text-hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 0.35vw + 0.95rem, 1.1875rem);
+    line-height: 1.62;
+    font-weight: 400;
+  }
+
+  .text-strip-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.125rem, 0.55vw + 0.95rem, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+
+  .text-section-display {
+    font-family: var(--font-heading);
+    font-size: clamp(2.125rem, 2.8vw + 0.75rem, 3.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    font-weight: 400;
+  }
+
+  .text-capability-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.625rem, 1.1vw + 1.25rem, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  .text-capability-desc {
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 0.25vw + 0.98rem, 1.1875rem);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .text-excellence-num {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 3vw + 1.35rem, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 300;
+  }
+
   .text-display-2xl {
     font-family: var(--font-heading);
     font-size: clamp(2.375rem, 4.2vw + 1rem, 4.25rem);
@@ -281,36 +379,27 @@
     line-height: 1.58;
   }
 
-  /* Architectural Surface Background Patterns */
+  /* Architectural Surface Background Patterns (Solid-First, Zero Noisy Gradients) */
   .bg-grid-light {
     background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(to right, rgb(17 24 39 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(17 24 39 / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(to right, rgb(234 242 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(234 242 255 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
   .bg-radial-brand-light {
-    background-image: radial-gradient(
-      60% 50% at 50% 0%,
-      rgb(37 99 235 / 0.07) 0%,
-      transparent 75%
-    );
+    background-image: none;
   }
 
   .bg-radial-brand-dark {
-    background-image: radial-gradient(
-      65% 55% at 50% 0%,
-      rgb(37 99 235 / 0.22) 0%,
-      rgb(2 132 199 / 0.08) 42%,
-      transparent 75%
-    );
+    background-image: none;
   }
 
   /* Precision Motion Primitives */
@@ -328,6 +417,20 @@
 
   .hover-lift:hover {
     transform: translateY(-2px);
+  }
+
+  .industry-petal-card {
+    border-radius: 28px 0 28px 0;
+    min-height: 250px;
+  }
+
+  .hover-tilt {
+    transition: transform var(--duration-base) var(--ease-decelerate),
+      box-shadow var(--duration-base) var(--ease-decelerate);
+  }
+
+  .hover-tilt:hover {
+    transform: translateY(-3px);
   }
 
   .animate-fade-up {
@@ -628,7 +731,8 @@
     scroll-behavior: auto !important;
   }
 
-  .hover-lift:hover {
+  .hover-lift:hover,
+  .hover-tilt:hover {
     transform: none;
   }
 

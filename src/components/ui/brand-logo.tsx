@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 export const BRAND_LOGO_ASSETS = {
   full: {
     light: {
-      src: "/images/brand/genz-digital-logo.png",
-      width: 1017,
-      height: 217,
+      src: "/images/brand/genz-digital-logo.webp",
+      width: 1024,
+      height: 177,
       alt: "GENZ DIGITAL",
     },
     dark: {

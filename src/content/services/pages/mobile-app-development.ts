@@ -378,11 +378,7 @@ export const mobileAppDevelopmentContent: ServiceLandingPageContent = {
         divisionSlug: "iot-smart-automation",
         serviceSlug: "smart-monitoring-systems",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Mobile Engineering Consultation",

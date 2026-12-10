@@ -430,14 +430,14 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
     ],
   },
   related: {
-    eyebrow: "Related Infrastructure & Security Services",
-    title: "Build End-to-End Connectivity & Protection",
+    eyebrow: "Related Infrastructure & Integration Services",
+    title: "Build End-to-End Connectivity & Reliability",
     description:
-      "Pair enterprise networking with network security, data centers, cloud interconnects, or IP surveillance.",
+      "Pair enterprise networking with IT consultancy, data centers, cloud interconnects, or IP surveillance.",
     refs: [
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-data-center",
+        serviceSlug: "it-consultancy",
       },
       {
         divisionSlug: "it-infrastructure-data-center",
@@ -467,7 +467,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
     description:
       "Schedule a technical discussion or site assessment with GENZ DIGITAL's network engineering team.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore Network Security",
-    secondaryHref: "/services/cybersecurity-it-consultancy/network-security",
+    secondaryLabel: "Explore IT Infrastructure",
+    secondaryHref: "/services/it-infrastructure",
   },
 };

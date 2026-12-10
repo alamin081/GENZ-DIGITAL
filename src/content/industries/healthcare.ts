@@ -162,11 +162,7 @@ export const healthcareIndustry: IndustryDetailContent = {
         serviceSlug: "biometric-access-control",
       },
       { divisionSlug: "iot-smart-automation", serviceSlug: "iot-solutions" },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-      {
+            {
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "data-center-design-implementation",
       },
@@ -204,7 +200,7 @@ export const healthcareIndustry: IndustryDetailContent = {
         context:
           "A multi-floor diagnostic hospital isolates patient/guest Wi-Fi completely from clinical portals and local servers while replicating encrypted daily backups off site.",
         integratedStack:
-          "Network Infrastructure + Server Room + Cybersecurity Hardening",
+          "Network Infrastructure + Server Room + IT Consultancy Hardening",
         operationalValue:
           "Reliable 24-hour clinical connectivity and protected operational data",
       },

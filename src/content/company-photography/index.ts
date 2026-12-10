@@ -331,23 +331,6 @@ export const companyPhotographyContent = {
           recommendedSize: "1600 × 900 px (16:9 Landscape)",
         },
       },
-      {
-        id: "env-cybersecurity",
-        code: "SEC 06",
-        domain: "Cybersecurity",
-        title: "Network Segmentation, Hardening & Posture Audits",
-        summary:
-          "Firewall rule verification, OT/IT VLAN isolation, Linux server hardening, and access-control security reviews.",
-        scopeTag: "Hardening & Assurance",
-        icon: "lock",
-        serviceHref: "/services/cybersecurity",
-        accent: "emerald",
-        photo: null,
-        uploadSpec: {
-          targetPath: "public/images/engineering/env-cybersecurity.jpg",
-          recommendedSize: "1600 × 900 px (16:9 Landscape)",
-        },
-      },
     ] satisfies readonly EngineeringEnvironmentItem[],
   },
 } as const;

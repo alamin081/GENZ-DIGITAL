@@ -41,7 +41,7 @@ export function SectionHeader({
           <p
             className={cn(
               "text-eyebrow",
-              inverted ? "text-accent-cyan-bright" : "text-brand",
+              inverted ? "text-brand" : "text-brand-deep",
             )}
           >
             {eyebrow}

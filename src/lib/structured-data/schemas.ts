@@ -71,7 +71,7 @@ export function buildOrganizationSchema(): JsonLdDocument {
       "IT Infrastructure & Data Center Solutions",
       "Physical Security, CCTV & Access Control",
       "IoT & Smart Automation",
-      "Cybersecurity & IT Consultancy",
+      "IT Consultancy",
     ],
   };
 }

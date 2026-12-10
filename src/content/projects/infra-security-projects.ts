@@ -19,7 +19,6 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
       "Reference enterprise networking architecture uniting single-mode optical fiber rings, structured Cat6A floor distribution, high-density enterprise Wi-Fi, and strict VLAN segmentation.",
     services: [
       "it-infrastructure-data-center",
-      "cybersecurity-it-consultancy",
     ],
     year: "Reference Demo",
     thumbnail: {
@@ -109,8 +108,8 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
         serviceSlug: "infrastructure-monitoring",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-data-center",
+        serviceSlug: "it-consultancy",
       },
     ],
   },
@@ -548,119 +547,6 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
       {
         divisionSlug: "iot-smart-automation",
         serviceSlug: "hardware-software-integration",
-      },
-    ],
-  },
-  {
-    slug: "enterprise-network-segmentation-and-security-hardening-blueprint",
-    canonicalPath:
-      "/portfolio/enterprise-network-segmentation-and-security-hardening-blueprint",
-    isDemonstration: true,
-    demonstrationLabel: "Demonstration Project",
-    category: "cybersecurity",
-    categoryLabel: "Cybersecurity",
-    title:
-      "Enterprise VLAN/DMZ Segmentation & Infrastructure Security Hardening",
-    clientSector: "Banking, Finance & Regulated Enterprises",
-    representativeEnvironment:
-      "Demonstration Scenario — Multi-Branch Enterprise IT & Physical Security Network",
-    relatedIndustrySlug: "banking-finance",
-    summary:
-      "Reference defense-in-depth security architecture separating corporate IT, servers, physical security cameras, IoT devices, and guest Wi-Fi alongside hardened Linux baselines and centralized log visibility.",
-    services: [
-      "cybersecurity-it-consultancy",
-      "it-infrastructure-data-center",
-    ],
-    year: "Reference Demo",
-    thumbnail: {
-      src: "/images/homepage/division-cybersecurity.jpg",
-      alt: "Defense-in-depth enterprise network segmentation and infrastructure security architecture visual",
-      caption:
-        "Reference defense-in-depth blueprint isolating high-risk zones and centralizing security telemetry.",
-    },
-    seo: {
-      title:
-        "Enterprise Network Segmentation & Hardening (Demo Architecture) | Portfolio",
-      description:
-        "GENZ DIGITAL demonstration project outlining defense-in-depth VLAN/DMZ segmentation, Linux server hardening, least-privilege administration, and centralized security log integration.",
-      keywords: [
-        "enterprise network security demonstration Bangladesh",
-        "VLAN DMZ segmentation architecture",
-        "infrastructure security hardening blueprint",
-        "cybersecurity architecture reference project",
-      ],
-    },
-    technologyTags: [
-      "Network Security & VLAN / DMZ Segmentation",
-      "Infrastructure & Server Hardening",
-      "Defense-in-Depth Security Architecture",
-      "Structured Security & Configuration Assessments",
-      "Security Monitoring & Log Integration",
-      "Practical Risk Assessment & Remediation Planning",
-    ],
-    overview: [
-      "Flat corporate networks where staff workstations, public-facing web servers, IP cameras, and biometric controllers share the same subnet dramatically increase lateral movement risk if any single endpoint is compromised.",
-      "This demonstration blueprint outlines how GENZ DIGITAL restructures enterprise network boundaries, hardens server configurations, removes default credentials across physical security/IoT hardware, and aggregates security logs for timely incident visibility.",
-    ],
-    objectives: [
-      "Partition corporate users, DMZ web services, core servers, management interfaces, CCTV/access hardware, and guest Wi-Fi into strictly firewalled zones.",
-      "Enforce least-privilege access, encrypted administrative tunnels, and MFA-ready remote VPN policies.",
-      "Harden Linux server baselines, disable unused ports/services, and eliminate shared default device passwords.",
-      "Centralize firewall, authentication, and critical server logs into a structured monitoring and alerting pipeline.",
-    ],
-    solutionDescription: {
-      headline: "Least-Privilege Zones, Hardened Hosts & Auditable Telemetry",
-      paragraphs: [
-        "Starting with an asset and traffic-flow inventory, the reference design maps explicit east-west and north-south firewall rules allowing only documented application ports between zones. Out-of-band server management (BMC/IPMI) and surveillance/IoT subnets are blocked entirely from direct internet egress.",
-        "Servers are provisioned from repeatable hardened Linux baselines with strict SSH key policies, automated security patching workflows, and forwarded syslog/auditd streams feeding centralized security dashboards for anomaly review.",
-      ],
-      architectureLayers: [
-        {
-          layer: "Perimeter & Zone Layer",
-          title: "VLAN / DMZ Segmentation & Explicit Firewall Policies",
-          detail:
-            "Default-deny inter-VLAN rules isolating corporate users, DMZ apps, core databases, management ports, and CCTV/IoT hardware.",
-        },
-        {
-          layer: "Host & Identity Layer",
-          title: "Hardened Linux Baselines & Least-Privilege Admin Access",
-          detail:
-            "Key-only SSH, role-separated administrative accounts, encrypted VPN access, and credential rotation standards.",
-        },
-        {
-          layer: "Visibility & Recovery Layer",
-          title: "Centralized Log Aggregation & Offline Backup Testing",
-          detail:
-            "Structured authentication and firewall alerting paired with immutable recovery verification.",
-        },
-      ],
-    },
-    keyDeliverables: [
-      "Current-state configuration & risk assessment report with prioritized remediation",
-      "Target VLAN/DMZ segmentation blueprint and firewall rule matrix",
-      "Server and network device hardening checklists",
-      "Centralized log forwarding architecture and incident escalation runbook",
-    ],
-    deploymentConsiderations: [
-      "Responsible security notice: strong architecture significantly reduces operational risk but no security control can guarantee absolute immunity from all threats.",
-      "Demonstration blueprint only — does not claim formal third-party compliance certification or unapproved offensive testing services.",
-    ],
-    relatedServices: [
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "infrastructure-security",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "security-assessment",
       },
     ],
   },

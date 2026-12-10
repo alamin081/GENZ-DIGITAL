@@ -166,11 +166,7 @@ export const educationIndustry: IndustryDetailContent = {
         divisionSlug: "physical-security-surveillance",
         serviceSlug: "smart-attendance-systems",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-    ],
+          ],
   },
   scenarios: {
     eyebrow: "Application Scenarios",

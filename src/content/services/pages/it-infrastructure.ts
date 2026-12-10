@@ -402,7 +402,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
         question:
           "Can you coordinate our IT infrastructure with our software applications and CCTV/access systems?",
         answer:
-          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure, physical security, and cybersecurity, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
+          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure, physical security, and IT consultancy, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
       },
       {
         question:
@@ -421,7 +421,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
     eyebrow: "Related Infrastructure & Security Services",
     title: "Complete Your Enterprise Infrastructure Stack",
     description:
-      "Explore specialized data center, networking, cloud, and cybersecurity capabilities.",
+      "Explore specialized data center, networking, cloud, and IT consultancy capabilities.",
     refs: [
       {
         divisionSlug: "it-infrastructure-data-center",
@@ -439,12 +439,8 @@ export const itInfrastructureContent: InfrastructurePageContent = {
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "server-storage-solutions",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "infrastructure-security",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
+            {
+        divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "it-consultancy",
       },
     ],

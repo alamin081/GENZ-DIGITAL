@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   legalName: "GENZ DIGITAL",
   tagline: "Engineering Resilient Digital & Physical Systems",
   description:
-    "GENZ DIGITAL is a digital-focused technology engineering company in Bangladesh delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and cybersecurity solutions.",
+    "GENZ DIGITAL is a digital-focused technology engineering company in Bangladesh delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and IT consultancy.",
   url: resolveSiteUrl(),
   locale: "en_US",
   language: "en",
@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
     "IT infrastructure and data center solutions",
     "physical security and intelligent surveillance",
     "IoT and smart automation",
-    "cybersecurity and IT consultancy Bangladesh",
+    "IT consultancy Bangladesh",
   ],
   address: {
     streetAddress: "Kuril Moishan Bari Road, Home 01",

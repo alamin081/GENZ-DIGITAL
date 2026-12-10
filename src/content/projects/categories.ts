@@ -81,12 +81,4 @@ export const portfolioCategories: readonly PortfolioCategory[] = [
       "Industrial telemetry, smart building BMS integration, electrical sub-metering, and live sensor dashboards.",
     divisionSlug: "iot-smart-automation",
   },
-  {
-    slug: "cybersecurity",
-    label: "Cybersecurity",
-    shortLabel: "Cybersecurity",
-    description:
-      "Network segmentation, infrastructure hardening, security architecture reviews, and centralized log visibility.",
-    divisionSlug: "cybersecurity-it-consultancy",
-  },
 ] as const;
