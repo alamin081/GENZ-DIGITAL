@@ -330,6 +330,39 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
           "NOC observability solutions",
         ],
       },
+      {
+        slug: "it-consultancy",
+        dedicatedHref: "/services/it-consultancy",
+        title: "IT Consultancy",
+        shortSummary:
+          "Vendor-neutral IT strategy, technology planning, infrastructure and software architecture reviews, and phased digital transformation advisory.",
+        focusTag: "Technical Advisory",
+        deliverables: [
+          "IT strategy & multi-year technology planning",
+          "Infrastructure & software architecture assessments",
+          "Digital transformation & system integration roadmaps",
+        ],
+        keywords: [
+          "IT consultancy Bangladesh",
+          "enterprise technology advisory",
+        ],
+      },
+      {
+        slug: "digital-transformation",
+        title: "Digital Transformation",
+        shortSummary:
+          "Phased modernization roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facility infrastructure.",
+        focusTag: "Modernization Roadmap",
+        deliverables: [
+          "Current-state operational & systems diagnostic",
+          "Phased digital + infrastructure transformation plan",
+          "Cross-division execution governance & change support",
+        ],
+        keywords: [
+          "digital transformation consultancy Bangladesh",
+          "enterprise modernization roadmap",
+        ],
+      },
     ],
   },
 
@@ -608,116 +641,6 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         keywords: [
           "hardware software integration Bangladesh",
           "custom edge protocol middleware",
-        ],
-      },
-    ],
-  },
-
-  "cybersecurity-it-consultancy": {
-    divisionNumber: "06",
-    visual: {
-      src: "/images/homepage/division-cybersecurity.jpg",
-      alt: "GENZ DIGITAL Cybersecurity and IT Consultancy architecture visual",
-    },
-    overview:
-      "Pragmatic security engineering, network hardening, risk assessments, and strategic IT advisory helping enterprises protect critical assets and modernize with discipline.",
-    services: [
-      {
-        slug: "cybersecurity-solutions",
-        dedicatedHref: "/services/cybersecurity",
-        title: "Cybersecurity Solutions",
-        shortSummary:
-          "Defense-in-depth security controls, identity governance, network segmentation, infrastructure hardening, and monitoring integration for enterprise operations.",
-        focusTag: "Security Engineering",
-        deliverables: [
-          "Network segmentation & least-privilege access architecture",
-          "Server, application & device hardening baselines",
-          "Centralized security logging & risk remediation planning",
-        ],
-        keywords: [
-          "cybersecurity solutions Bangladesh",
-          "enterprise security engineering",
-        ],
-      },
-      {
-        slug: "network-security",
-        title: "Network Security",
-        shortSummary:
-          "Next-generation firewall architecture, VLAN/DMZ segmentation, encrypted VPN connectivity, and intrusion prevention across corporate networks.",
-        focusTag: "Perimeter & Segmentation",
-        deliverables: [
-          "Firewall rule-set hardening & DMZ design",
-          "IT/OT/CCTV/IoT network micro-segmentation",
-          "Secure remote access & branch-to-HQ VPN tunnels",
-        ],
-        keywords: [
-          "network security Bangladesh",
-          "enterprise firewall and VLAN segmentation",
-        ],
-      },
-      {
-        slug: "infrastructure-security",
-        title: "Infrastructure Security",
-        shortSummary:
-          "Hardening servers, virtualization hosts, databases, cloud accounts, and physical security devices against unauthorized access.",
-        focusTag: "System Hardening",
-        deliverables: [
-          "OS, hypervisor & cloud IAM configuration baselines",
-          "Secrets management & encrypted backup isolation",
-          "Hardening for IP cameras, NVRs & IoT gateways",
-        ],
-        keywords: [
-          "infrastructure security services",
-          "server and cloud hardening Bangladesh",
-        ],
-      },
-      {
-        slug: "security-assessment",
-        title: "Security Assessment",
-        shortSummary:
-          "Structured vulnerability assessments, web/API security testing, architecture reviews, and prioritized remediation roadmaps.",
-        focusTag: "Audit & Assurance",
-        deliverables: [
-          "Vulnerability scanning & manual security review",
-          "Risk-prioritized technical remediation reports",
-          "Verification re-testing after control fixes",
-        ],
-        keywords: [
-          "security assessment Bangladesh",
-          "vulnerability assessment and security audit",
-        ],
-      },
-      {
-        slug: "it-consultancy",
-        dedicatedHref: "/services/it-consultancy",
-        title: "IT Consultancy",
-        shortSummary:
-          "Vendor-neutral IT strategy, technology planning, infrastructure and software architecture reviews, and phased digital transformation advisory.",
-        focusTag: "Technical Advisory",
-        deliverables: [
-          "IT strategy & multi-year technology planning",
-          "Infrastructure & software architecture assessments",
-          "Digital transformation & system integration roadmaps",
-        ],
-        keywords: [
-          "IT consultancy Bangladesh",
-          "enterprise technology advisory",
-        ],
-      },
-      {
-        slug: "digital-transformation",
-        title: "Digital Transformation",
-        shortSummary:
-          "Phased modernization roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facility infrastructure.",
-        focusTag: "Modernization Roadmap",
-        deliverables: [
-          "Current-state operational & systems diagnostic",
-          "Phased digital + infrastructure transformation plan",
-          "Cross-division execution governance & change support",
-        ],
-        keywords: [
-          "digital transformation consultancy Bangladesh",
-          "enterprise modernization roadmap",
         ],
       },
     ],

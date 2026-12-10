@@ -142,11 +142,6 @@ const canonicalRedirects = [
     permanent: true,
   },
   {
-    source: "/services/cybersecurity-it-consultancy/cybersecurity-solutions",
-    destination: "/services/cybersecurity",
-    permanent: true,
-  },
-  {
     source: "/services/cybersecurity-it-consultancy/it-consultancy",
     destination: "/services/it-consultancy",
     permanent: true,

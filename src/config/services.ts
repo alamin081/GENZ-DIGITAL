@@ -5,7 +5,7 @@ export const servicePillars = [
     id: "digital-intelligence",
     title: "Digital & Intelligent Systems",
     description:
-      "Custom software, applied AI, and strategic cybersecurity advisory.",
+      "Custom software, applied AI, and strategic IT consultancy.",
   },
   {
     id: "infrastructure-security",
@@ -138,6 +138,11 @@ export const servicesConfig: readonly ServiceDefinition[] = [
         slug: "cloud-infrastructure",
         href: "/services/cloud-infrastructure",
       },
+      {
+        title: "IT Consultancy",
+        slug: "it-consultancy",
+        href: "/services/it-consultancy",
+      },
     ],
     keywords: [
       "data center solutions Bangladesh",
@@ -229,49 +234,6 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       "industrial IoT Bangladesh",
       "smart building automation",
       "real-time telemetry systems",
-    ],
-  },
-  {
-    order: 6,
-    slug: "cybersecurity-it-consultancy",
-    pillar: "digital-intelligence",
-    title: "Cybersecurity & IT Consultancy",
-    shortTitle: "Cybersecurity & IT Consultancy",
-    category: "Advisory & Assurance",
-    icon: "lock",
-    summary:
-      "Security architecture reviews, compliance readiness, vulnerability assessments, and strategic IT advisory to protect critical enterprise assets.",
-    subServices: [
-      {
-        title: "Cybersecurity",
-        slug: "cybersecurity-solutions",
-        href: "/services/cybersecurity",
-      },
-      {
-        title: "Network Security",
-        slug: "network-security",
-        href: "/services/cybersecurity-it-consultancy/network-security",
-      },
-      {
-        title: "Infrastructure Security",
-        slug: "infrastructure-security",
-        href: "/services/cybersecurity-it-consultancy/infrastructure-security",
-      },
-      {
-        title: "Security Assessment",
-        slug: "security-assessment",
-        href: "/services/cybersecurity-it-consultancy/security-assessment",
-      },
-      {
-        title: "IT Consultancy",
-        slug: "it-consultancy",
-        href: "/services/it-consultancy",
-      },
-    ],
-    keywords: [
-      "cybersecurity consultancy Bangladesh",
-      "enterprise security audit",
-      "IT strategy advisory",
     ],
   },
 ] as const;

@@ -1,5 +1,17 @@
 import type { ServiceSlug } from "@/types";
 
+export interface HeroSlideItem {
+  readonly id: string;
+  readonly headline: string;
+  readonly description: string;
+  readonly ctaLabel: string;
+  readonly ctaHref: string;
+  readonly topLeftImage: { readonly src: string; readonly alt: string };
+  readonly bottomRightImage: { readonly src: string; readonly alt: string };
+  readonly topRightStat: { readonly value: string; readonly label: string };
+  readonly bottomLeftStat: { readonly value: string; readonly label: string };
+}
+
 export interface FeaturedSolutionItem {
   readonly id: string;
   readonly title: string;
@@ -106,10 +118,6 @@ export const divisionVisualAssets: Record<
     src: "/images/homepage/division-iot.jpg",
     alt: "Industrial IoT edge gateway and smart building telemetry hardware",
   },
-  "cybersecurity-it-consultancy": {
-    src: "/images/homepage/division-cybersecurity.jpg",
-    alt: "Enterprise network security architecture and encrypted fiber core hardware",
-  },
 };
 
 export const homepageContent = {
@@ -118,7 +126,7 @@ export const homepageContent = {
     headline:
       "Software, AI, and Mission-Critical Infrastructure Engineered as One System.",
     description:
-      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, data centers, intelligent surveillance, IoT, and cybersecurity.",
+      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, data centers, intelligent surveillance, IoT, and IT consultancy.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -134,9 +142,83 @@ export const homepageContent = {
     scopeHighlights: [
       "Custom Software & Applied AI",
       "Data Centers & Enterprise Networks",
-      "Intelligent Surveillance & IoT",
-      "Cybersecurity & IT Consultancy",
+      "Intelligent Surveillance & Access",
+      "IoT Automation & IT Consultancy",
     ],
+    slides: [
+      {
+        id: "software-ai",
+        headline: "Custom Software & Applied AI Built to Scale.",
+        description:
+          "Modern web platforms, mobile apps, and intelligent workflow automation engineered for startups, SMEs, and global enterprises.",
+        ctaLabel: "Get a Free Consultation",
+        ctaHref: "/contact",
+        topLeftImage: {
+          src: "/images/homepage/division-software.jpg",
+          alt: "GENZ DIGITAL custom software and enterprise web platform engineering",
+        },
+        bottomRightImage: {
+          src: "/images/homepage/division-ai.jpg",
+          alt: "GENZ DIGITAL applied AI and intelligent workflow automation visual",
+        },
+        topRightStat: {
+          value: "Full-Stack",
+          label: "Web, Mobile & APIs",
+        },
+        bottomLeftStat: {
+          value: "Applied AI",
+          label: "Automation & Vision",
+        },
+      },
+      {
+        id: "datacenter-infra",
+        headline: "Mission-Critical Data Centers & Networks.",
+        description:
+          "Resilient server rooms, structured fiber backbones, and hybrid cloud infrastructure built for continuous enterprise uptime.",
+        ctaLabel: "Get a Free Consultation",
+        ctaHref: "/contact",
+        topLeftImage: {
+          src: "/images/homepage/hero-systems.jpg",
+          alt: "GENZ DIGITAL high-availability enterprise data center architecture",
+        },
+        bottomRightImage: {
+          src: "/images/homepage/division-datacenter.jpg",
+          alt: "GENZ DIGITAL enterprise server racks and core network infrastructure",
+        },
+        topRightStat: {
+          value: "5",
+          label: "Specialized Divisions",
+        },
+        bottomLeftStat: {
+          value: "Turnkey",
+          label: "On-Site Bangladesh Delivery",
+        },
+      },
+      {
+        id: "security-iot",
+        headline: "Intelligent Surveillance, Access & IoT Systems.",
+        description:
+          "Site-engineered IP CCTV, biometric access control, and real-time industrial telemetry unified under one accountable team.",
+        ctaLabel: "Get a Free Consultation",
+        ctaHref: "/contact",
+        topLeftImage: {
+          src: "/images/homepage/division-security.jpg",
+          alt: "GENZ DIGITAL enterprise IP CCTV surveillance and biometric access systems",
+        },
+        bottomRightImage: {
+          src: "/images/homepage/division-iot.jpg",
+          alt: "GENZ DIGITAL industrial IoT telemetry and smart building automation",
+        },
+        topRightStat: {
+          value: "End-to-End",
+          label: "Digital & Physical Systems",
+        },
+        bottomLeftStat: {
+          value: "Unified",
+          label: "Bangladesh & Global Delivery",
+        },
+      },
+    ] satisfies readonly HeroSlideItem[],
   },
 
   introduction: {
@@ -145,7 +227,7 @@ export const homepageContent = {
       "Built for organizations that need software precision and physical infrastructure reliability.",
     paragraphs: [
       "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions. Modern organizations rarely face purely digital or purely physical challenges — they depend on custom software and AI workflows running on resilient networks, servers, sensors, and security systems.",
-      "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings six specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, infrastructure architects, and physical security integrators.",
+      "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings five specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, infrastructure architects, and physical security integrators.",
     ],
     pillars: [
       {
@@ -231,12 +313,12 @@ export const homepageContent = {
       icon: "cpu",
     },
     {
-      id: "cybersecurity",
-      title: "Cybersecurity",
+      id: "it-consultancy",
+      title: "IT Consultancy & Architecture",
       summary:
-        "Network segmentation, vulnerability assessments, security hardening, compliance advisory, and resilient access governance.",
-      focus: "Architecture Hardening & Advisory",
-      href: "/services/cybersecurity",
+        "Vendor-neutral IT strategy, infrastructure readiness reviews, software architecture planning, and phased digital transformation roadmaps.",
+      focus: "Strategy & Technical Advisory",
+      href: "/services/it-consultancy",
       icon: "shield-check",
     },
   ] satisfies readonly FeaturedSolutionItem[],
@@ -324,8 +406,8 @@ export const homepageContent = {
     {
       title: "Banking & Financial Services",
       summary:
-        "Hardened network architecture, security assessments, data center resilience, and vault-grade physical access integration.",
-      focusAreas: "Cybersecurity, Data Centers & Access",
+        "Hardened network architecture, data center resilience, structured infrastructure, and enterprise physical access integration.",
+      focusAreas: "Data Centers, Networks & Access",
       href: "/industries/banking-finance",
       icon: "landmark",
     },
@@ -395,8 +477,8 @@ export const homepageContent = {
       ],
     },
     {
-      category: "Security, IoT & Cybersecurity",
-      subtitle: "Physical security protocols, telemetry standards, and assurance tools",
+      category: "Physical Security, IoT & Edge Protocols",
+      subtitle: "Surveillance standards, access controllers, and building telemetry gateways",
       items: [
         "ONVIF IP Surveillance",
         "Enterprise VMS Platforms",
@@ -404,8 +486,8 @@ export const homepageContent = {
         "ANPR Gate Integration",
         "MQTT & Modbus",
         "BACnet / BMS Gateways",
-        "Zero-Trust Access Design",
-        "Vulnerability & Audit Tooling",
+        "VLAN & Network Segmentation",
+        "Edge Gateway Telemetry",
       ],
     },
   ] satisfies readonly TechnologyGroup[],
@@ -443,7 +525,7 @@ export const homepageContent = {
       divisions: [
         "Software Engineering",
         "AI & Intelligent Automation",
-        "Cybersecurity & IT Consultancy",
+        "IT Infrastructure & Data Center",
       ],
       href: "/portfolio/ai-document-extraction-and-approval-pipeline",
     },
@@ -452,16 +534,16 @@ export const homepageContent = {
       title: "High-Availability Corporate Data Center & Smart Building Core",
       sector: "Commercial Headquarters",
       summary:
-        "A reference infrastructure architecture pairing redundant server racks, structured fiber distribution, precision cooling telemetry, and smart HVAC/lighting automation under hardened network governance.",
+        "A reference infrastructure architecture pairing redundant server racks, structured fiber distribution, precision cooling telemetry, and smart HVAC/lighting automation under disciplined network governance.",
       architectureHighlights: [
         "Redundant power, cooling, and core switching architecture",
         "Continuous rack temperature, humidity, and energy telemetry",
-        "Hardened firewall policies and remote management isolation",
+        "Isolated management VLANs and structured failover controls",
       ],
       divisions: [
         "IT Infrastructure & Data Center",
         "IoT & Smart Automation",
-        "Cybersecurity & IT Consultancy",
+        "Software Engineering",
       ],
       href: "/portfolio/high-availability-corporate-server-room-and-datacenter-core",
     },
@@ -544,14 +626,14 @@ export const homepageContent = {
       },
       {
         code: "CROSS-CUTTING",
-        title: "Cybersecurity & IT Governance",
-        elements: "VLAN segmentation, encrypted transport, access control & audit readiness",
-        role: "Secures every digital endpoint, server rack, camera, and sensor across all layers.",
+        title: "Architecture & IT Consultancy",
+        elements: "Systems integration planning, VLAN segmentation, documentation & governance",
+        role: "Aligns every digital application, server rack, camera, and sensor under one maintainable blueprint.",
       },
     ] satisfies readonly IntegratedLayer[],
     scenarioTitle: "How It Works Together in Practice",
     scenarioDescription:
-      "Consider an enterprise headquarters or manufacturing campus: fiber networking and redundant servers (Infrastructure) carry isolated streams from IP cameras and biometric gates (Physical Security) alongside power and temperature sensors (IoT). AI analytics detect anomalies in real time and surface unified alerts inside a custom operations web portal (Software & AI) — all protected by segmented network policies (Cybersecurity).",
+      "Consider an enterprise headquarters or manufacturing campus: fiber networking and redundant servers (Infrastructure) carry isolated streams from IP cameras and biometric gates (Physical Security) alongside power and temperature sensors (IoT). AI analytics detect anomalies in real time and surface unified alerts inside a custom operations web portal (Software & AI) — all planned cleanly under unified architecture governance.",
   },
 
   insights: [
@@ -591,7 +673,7 @@ export const homepageContent = {
     {
       question: "What types of organizations does GENZ DIGITAL work with?",
       answer:
-        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure, physical security, IoT, or cybersecurity consultancy.",
+        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure, physical security, IoT, or IT consultancy.",
     },
     {
       question:
@@ -603,7 +685,7 @@ export const homepageContent = {
       question:
         "How does GENZ DIGITAL handle both Bangladesh-based and international projects?",
       answer:
-        "For software engineering, AI automation, cloud architecture, and cybersecurity consultancy, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
+        "For software engineering, AI automation, cloud architecture, and IT consultancy, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
     },
     {
       question:
@@ -613,9 +695,9 @@ export const homepageContent = {
     },
     {
       question:
-        "How do you approach cybersecurity and confidentiality during engagements?",
+        "How do you approach data protection and confidentiality during engagements?",
       answer:
-        "Security is embedded into architecture from the beginning — including network segmentation, least-privilege access design, encrypted data transport, and hardened configurations. Confidentiality agreements and controlled access protocols are followed throughout discovery and delivery.",
+        "Disciplined access control, encrypted data transport, segmented networking, and confidentiality agreements are built into every engagement from discovery through handover.",
     },
     {
       question:

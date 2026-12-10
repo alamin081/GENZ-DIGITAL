@@ -1,123 +1,106 @@
 /**
- * Restrained full-bleed inline SVG architectural grid and telemetry conduit
- * backdrop for the flagship homepage hero. Pure Server Component, zero JS,
- * GPU-composited stroke-dashoffset animation neutralized under reduced motion.
+ * High-density parametric silk-mesh wave SVG backdrop for the off-white hero.
+ * Combines a 22-strand primary sweeping ribbon and a 14-strand counter-weaving
+ * architectural mesh weighted toward the right side so the left headline stays
+ * effortlessly readable. Pure Server Component, zero heavy blobs, GPU-only
+ * subtle signal glides neutralized under prefers-reduced-motion.
  */
+const PRIMARY_STRANDS = Array.from({ length: 22 }, (_, i) => {
+  const t = i / 21;
+  const startY = 585 - i * 11.5;
+  const cp1x = 460 + i * 13;
+  const cp1y = 540 - i * 21;
+  const cp2x = 890 + i * 11;
+  const cp2y = 95 + i * 19;
+  const endY = 30 + i * 16.5;
+
+  return {
+    id: `p-${i}`,
+    d: `M 280 ${startY.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, 1520 ${endY.toFixed(1)}`,
+    stroke: i % 3 === 0 ? "#D8DC9D" : "#E5E8B3",
+    strokeWidth: i % 4 === 0 ? 1.25 : 0.9,
+    opacity: Number((0.38 + Math.sin(t * Math.PI) * 0.52).toFixed(3)),
+  };
+});
+
+const SECONDARY_STRANDS = Array.from({ length: 14 }, (_, i) => {
+  const t = i / 13;
+  const startX = 640 + i * 28;
+  const cp1x = 760 + i * 24;
+  const cp1y = 210 + i * 12;
+  const cp2x = 1120 + i * 15;
+  const cp2y = 395 - i * 16;
+  const endY = 540 - i * 24;
+
+  return {
+    id: `s-${i}`,
+    d: `M ${startX.toFixed(1)} -30 C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, 1520 ${endY.toFixed(1)}`,
+    stroke: i % 2 === 0 ? "#DFE3A8" : "#ECEEC1",
+    strokeWidth: i % 3 === 0 ? 1.1 : 0.85,
+    opacity: Number((0.32 + Math.sin(t * Math.PI) * 0.48).toFixed(3)),
+  };
+});
+
+const PRECISION_DOTS = Array.from({ length: 24 }, (_, i) => {
+  const col = i % 6;
+  const row = Math.floor(i / 6);
+  return {
+    id: `dot-${i}`,
+    cx: 1210 + col * 36,
+    cy: 42 + row * 34,
+    opacity: Number((0.18 + ((col + row) % 3) * 0.08).toFixed(2)),
+  };
+});
+
 export function HeroArchitectureBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Subtle architectural coordinate grid with soft radial vignette */}
-      <div className="bg-grid-dark absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_78%_72%_at_50%_38%,black_32%,transparent_100%)]" />
-
-      {/* Precision topology conduits — subtle, low-contrast technical framing */}
       <svg
-        viewBox="0 0 1440 720"
+        viewBox="0 0 1440 560"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full opacity-55"
+        className="absolute inset-0 h-full w-full"
       >
-        <defs>
-          <linearGradient
-            id="hero-conduit-cobalt"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="0%"
-          >
-            <stop offset="0%" stopColor="var(--brand-cobalt-500)" stopOpacity="0" />
-            <stop offset="42%" stopColor="var(--brand-cobalt-500)" stopOpacity="0.45" />
-            <stop offset="80%" stopColor="var(--accent-cyan-400)" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="var(--accent-cyan-400)" stopOpacity="0" />
-          </linearGradient>
+        {/* Subtle upper-right static precision dot field */}
+        <g fill="#B5BA78">
+          {PRECISION_DOTS.map((dot) => (
+            <circle
+              key={dot.id}
+              cx={dot.cx}
+              cy={dot.cy}
+              r="1.5"
+              opacity={dot.opacity}
+            />
+          ))}
+        </g>
 
-          <linearGradient
-            id="hero-conduit-emerald"
-            x1="0%"
-            y1="100%"
-            x2="100%"
-            y2="0%"
-          >
-            <stop offset="0%" stopColor="var(--accent-emerald-400)" stopOpacity="0" />
-            <stop offset="50%" stopColor="var(--accent-emerald-400)" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="var(--accent-cyan-400)" stopOpacity="0" />
-          </linearGradient>
+        {/* Secondary 14-strand static counter-weaving parametric ribbon */}
+        <g strokeLinecap="round">
+          {SECONDARY_STRANDS.map((strand) => (
+            <path
+              key={strand.id}
+              d={strand.d}
+              stroke={strand.stroke}
+              strokeWidth={strand.strokeWidth}
+              opacity={strand.opacity}
+            />
+          ))}
+        </g>
 
-          <radialGradient
-            id="hero-node-glow"
-            cx="50%"
-            cy="50%"
-            r="50%"
-          >
-            <stop offset="0%" stopColor="var(--brand-cobalt-500)" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="var(--brand-cobalt-500)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Soft ambient depth behind the right-hand command frame */}
-        <circle cx="1090" cy="340" r="340" fill="url(#hero-node-glow)" />
-
-        {/* Subtle orthogonal structural guide lines */}
-        <path
-          d="M0 120 H540 L600 180 H1440"
-          stroke="url(#hero-conduit-cobalt)"
-          strokeWidth="1"
-          opacity="0.5"
-        />
-        <path
-          d="M0 600 H720 L780 540 H1440"
-          stroke="url(#hero-conduit-emerald)"
-          strokeWidth="1"
-          opacity="0.45"
-        />
-        <path
-          d="M840 0 V180 L900 240 V720"
-          stroke="var(--surface-dark-border)"
-          strokeWidth="1"
-          opacity="0.45"
-        />
-
-        {/* Gentle CSS-animated dashed telemetry traces */}
-        <path
-          d="M0 120 H540 L600 180 H1440"
-          stroke="var(--accent-cyan-400)"
-          strokeWidth="1.25"
-          strokeDasharray="10 22"
-          opacity="0.42"
-          className="animate-signal-flow"
-        />
-        <path
-          d="M0 600 H720 L780 540 H1440"
-          stroke="var(--accent-emerald-400)"
-          strokeWidth="1.25"
-          strokeDasharray="8 24"
-          opacity="0.36"
-          className="animate-signal-flow-slow"
-        />
-
-        {/* Restrained architectural junction nodes */}
-        <g opacity="0.65">
-          <circle cx="600" cy="180" r="3" fill="var(--accent-cyan-400)" />
-          <circle
-            cx="600"
-            cy="180"
-            r="8"
-            stroke="var(--accent-cyan-400)"
-            strokeOpacity="0.28"
-            strokeWidth="1"
-          />
-          <circle cx="780" cy="540" r="3" fill="var(--accent-emerald-400)" />
-          <circle
-            cx="780"
-            cy="540"
-            r="8"
-            stroke="var(--accent-emerald-400)"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-          <circle cx="900" cy="240" r="2.5" fill="var(--brand-cobalt-500)" />
+        {/* Primary 22-strand static dense sweeping silk-mesh ribbon */}
+        <g strokeLinecap="round">
+          {PRIMARY_STRANDS.map((strand) => (
+            <path
+              key={strand.id}
+              d={strand.d}
+              stroke={strand.stroke}
+              strokeWidth={strand.strokeWidth}
+              opacity={strand.opacity}
+            />
+          ))}
         </g>
       </svg>
     </div>

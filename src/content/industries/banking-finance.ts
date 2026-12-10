@@ -121,13 +121,13 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
       },
       {
         code: "FIN 04",
-        title: "Cybersecurity",
+        title: "IT Consultancy & Architecture",
         summary:
-          "Defense-in-depth security architecture, configuration and risk assessments, server/network hardening, and centralized security log integration.",
+          "Vendor-neutral infrastructure readiness reviews, network segmentation planning, disaster-recovery roadmaps, and systems integration advisory.",
         capabilities: [
-          "Firewall policy & administrative privilege audits",
-          "Isolated backup vaults & verified restore drills",
-          "Centralized syslog & authentication anomaly alerting",
+          "Core infrastructure & network topology reviews",
+          "Isolated backup planning & verified restore drills",
+          "Multi-branch digital & hardware integration roadmaps",
         ],
       },
       {
@@ -147,11 +147,11 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
     eyebrow: "Connected GENZ DIGITAL Services",
     title: "Specialized Services Supporting Financial Institutions",
     description:
-      "Explore our cybersecurity, networking, access control, surveillance, and enterprise software practices.",
+      "Explore our IT consultancy, networking, access control, surveillance, and enterprise software practices.",
     refs: [
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "it-infrastructure-data-center",
+        serviceSlug: "it-consultancy",
       },
       {
         divisionSlug: "it-infrastructure-data-center",
@@ -277,17 +277,17 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
       {
         question: "Can GENZ DIGITAL support internal software reviews before deploying new portals?",
         answer:
-          "Yes. Our Cybersecurity and IT Consultancy practices conduct architecture, access-control, and configuration reviews alongside our Software Engineering team.",
+          "Yes. Our IT Consultancy practice conducts architecture, access-control, and configuration reviews alongside our Software Engineering team.",
       },
     ],
   },
   cta: {
     eyebrow: "Confidential Financial Advisory",
-    title: "Strengthening Your Financial Institution's Infrastructure & Security Posture?",
+    title: "Strengthening Your Financial Institution's Infrastructure & Operations?",
     description:
-      "Arrange a confidential discussion with GENZ DIGITAL's security and infrastructure architects.",
+      "Arrange a confidential discussion with GENZ DIGITAL's infrastructure and systems architects.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore Cybersecurity Solutions",
-    secondaryHref: "/services/cybersecurity",
+    secondaryLabel: "Explore IT Consultancy",
+    secondaryHref: "/services/it-consultancy",
   },
 };

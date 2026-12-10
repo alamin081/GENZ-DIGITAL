@@ -40,8 +40,8 @@ export const navigationConfig: NavigationConfig = {
         href: "/services/iot-smart-automation",
       },
       {
-        title: "Cybersecurity & IT Consultancy",
-        href: "/services/cybersecurity-it-consultancy",
+        title: "IT Consultancy",
+        href: "/services/it-consultancy",
       },
     ],
     company: [

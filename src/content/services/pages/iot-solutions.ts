@@ -454,7 +454,7 @@ export const iotSolutionsContent: IotServicePageContent = {
           "No. We specify and integrate proven, standards-compliant third-party industrial sensors, meters, and gateways, focusing our engineering on system architecture, protocol adapters, secure networking, and custom software platforms.",
       },
       {
-        question: "How do you prevent IoT devices from becoming a cybersecurity weakness?",
+        question: "How do you prevent IoT devices from becoming a IT consultancy weakness?",
         answer:
           "We isolate field devices onto dedicated OT/IoT VLANs with strict firewall rules, require encrypted authenticated uplinks from gateways, disable unnecessary ports, and govern operator consoles with Role-Based Access Control.",
       },
@@ -486,11 +486,7 @@ export const iotSolutionsContent: IotServicePageContent = {
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "data-center-design-implementation",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "IoT & Telemetry Feasibility Consultation",

@@ -163,11 +163,7 @@ export const manufacturingIndustry: IndustryDetailContent = {
         divisionSlug: "software-engineering",
         serviceSlug: "custom-software-development",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-    ],
+          ],
   },
   scenarios: {
     eyebrow: "Application Scenarios",

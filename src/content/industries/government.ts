@@ -147,12 +147,8 @@ export const governmentIndustry: IndustryDetailContent = {
         divisionSlug: "physical-security-surveillance",
         serviceSlug: "customized-cctv-solutions",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
-      },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
+            {
+        divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "it-consultancy",
       },
     ],

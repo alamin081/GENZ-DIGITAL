@@ -7,8 +7,8 @@ const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
     size: {
       prose: "max-w-3xl",
       narrow: "max-w-5xl",
-      default: "max-w-7xl",
-      wide: "max-w-[1440px]",
+      default: "container-site",
+      wide: "container-wide",
     },
   },
   defaultVariants: {

@@ -112,24 +112,13 @@ export const blogCategories: readonly BlogCategory[] = [
     primaryServiceLabel: "IoT Solutions",
   },
   {
-    slug: "cybersecurity",
-    label: "Cybersecurity",
-    description:
-      "Defense-in-depth architecture, VLAN/DMZ segmentation, Linux hardening, least-privilege administration, and practical risk assessments.",
-    seoDescription:
-      "Responsible cybersecurity engineering articles covering network segmentation, server hardening, OT/IT isolation, and security monitoring.",
-    divisionSlug: "cybersecurity-it-consultancy",
-    primaryServiceHref: "/services/cybersecurity",
-    primaryServiceLabel: "Cybersecurity Solutions",
-  },
-  {
     slug: "technology-trends",
     label: "Technology Trends",
     description:
       "Grounded architectural perspectives on enterprise modernization, edge compute, digital-physical convergence, and open-standards adoption.",
     seoDescription:
       "Grounded enterprise technology trend analyses from GENZ DIGITAL examining software-infrastructure convergence, edge AI, and digital transformation.",
-    divisionSlug: "cybersecurity-it-consultancy",
+    divisionSlug: "it-infrastructure-data-center",
     primaryServiceHref: "/services/it-consultancy",
     primaryServiceLabel: "IT Consultancy",
   },

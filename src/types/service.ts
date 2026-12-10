@@ -3,8 +3,7 @@ export type ServiceSlug =
   | "ai-intelligent-automation"
   | "it-infrastructure-data-center"
   | "physical-security-surveillance"
-  | "iot-smart-automation"
-  | "cybersecurity-it-consultancy";
+  | "iot-smart-automation";
 
 export type ServiceIconName =
   | "code-2"

@@ -442,11 +442,7 @@ export const cloudInfrastructureContent: InfrastructurePageContent = {
         divisionSlug: "software-engineering",
         serviceSlug: "web-development",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "infrastructure-security",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Cloud & Hybrid Architecture Review",

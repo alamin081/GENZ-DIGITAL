@@ -6,7 +6,6 @@ export { cctvSolutionsContent } from "./cctv-solutions";
 export { cloudInfrastructureContent } from "./cloud-infrastructure";
 export { computerVisionContent } from "./computer-vision";
 export { customCctvSolutionsContent } from "./custom-cctv-solutions";
-export { cybersecurityContent } from "./cybersecurity";
 export { dataCenterSolutionsContent } from "./data-center-solutions";
 export { iotSolutionsContent } from "./iot-solutions";
 export { itConsultancyContent } from "./it-consultancy";

@@ -3,9 +3,9 @@ import type { FaqItem } from "@/content/homepage";
 export const servicesPageContent = {
   hero: {
     eyebrow: "GENZ DIGITAL — Complete Service Catalog",
-    title: "Six Technology Engineering Divisions. Thirty-Eight Specialized Capabilities.",
+    title: "Five Technology Engineering Divisions. Specialized Enterprise Capabilities.",
     description:
-      "From custom software and applied AI to data centers, intelligent CCTV, biometric access control, IoT automation, and cybersecurity — explore every engineering service delivered by GENZ DIGITAL for organizations in Bangladesh and worldwide.",
+      "From custom software and applied AI to data centers, intelligent CCTV, biometric access control, IoT automation, and IT consultancy — explore every engineering service delivered by GENZ DIGITAL for organizations in Bangladesh and worldwide.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -21,14 +21,14 @@ export const servicesPageContent = {
     title: "Flexible Single-Division Delivery or Unified End-to-End Integration",
     paragraphs: [
       "Every organization enters technology modernization at a different point. You may need a dedicated software team to launch a core business platform, specialized engineers to design a resilient server room, or physical security integrators to deploy customized IP CCTV and biometric access control.",
-      "GENZ DIGITAL organizes its capabilities into six focused business divisions so you work directly with domain specialists — while retaining the ability to connect software, AI, infrastructure, IoT, and security under one coordinated architecture whenever your operations require it.",
+      "GENZ DIGITAL organizes its capabilities into five focused business divisions so you work directly with domain specialists — while retaining the ability to connect software, AI, infrastructure, IoT, and physical security under one coordinated architecture whenever your operations require it.",
     ],
     models: [
       {
         code: "MODEL 01",
         title: "Focused Division Engagement",
         description:
-          "Engage any single division or individual service — from Web Development or Security Assessment to Customized CCTV Solutions.",
+          "Engage any single division or individual service — from Web Development or Data Center Design to Customized CCTV Solutions.",
       },
       {
         code: "MODEL 02",
@@ -40,7 +40,7 @@ export const servicesPageContent = {
         code: "MODEL 03",
         title: "Advisory & Phased Modernization",
         description:
-          "Begin with IT Consultancy, Security Assessment, or Digital Transformation discovery before committing to phased implementation.",
+          "Begin with IT Consultancy or Digital Transformation discovery before committing to phased implementation.",
       },
     ],
   },
@@ -66,9 +66,9 @@ export const servicesPageContent = {
     },
     {
       question:
-        "How do international clients engage GENZ DIGITAL for Software, AI, or Cybersecurity services?",
+        "How do international clients engage GENZ DIGITAL for Software, AI, or IT Consultancy services?",
       answer:
-        "International businesses engage our Software Engineering, AI & Intelligent Automation, Cloud Infrastructure, and Cybersecurity & IT Consultancy divisions through structured remote engineering sprints, milestone reviews, documented architectures, and direct engineering communication.",
+        "International businesses engage our Software Engineering, AI & Intelligent Automation, Cloud Infrastructure, and IT Consultancy practices through structured remote engineering sprints, milestone reviews, documented architectures, and direct engineering communication.",
     },
     {
       question:

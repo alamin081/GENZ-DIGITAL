@@ -32,10 +32,10 @@ export function NavLink({
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "relative inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "text-nav-item relative inline-flex items-center whitespace-nowrap rounded-md px-3 py-2 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
           ? "text-foreground"
-          : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
+          : "text-foreground/80 hover:bg-black/[0.04] hover:text-foreground",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function NavLink({
       {isActive ? (
         <span
           aria-hidden="true"
-          className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-brand"
+          className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-brand-deep"
         />
       ) : null}
     </Link>

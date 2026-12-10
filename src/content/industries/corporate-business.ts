@@ -45,7 +45,7 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
       "Modern corporate headquarters require dependable daily IT, auditable approvals, and unobtrusive physical security.",
     paragraphs: [
       "As commercial enterprises expand across business units and regional offices, operational friction accumulates rapidly: manual procurement and HR approvals, inconsistent Wi-Fi across conference floors, overcrowded server closets, and disconnected badge and attendance systems.",
-      "GENZ DIGITAL helps corporate leadership consolidate software workflows, enterprise IT infrastructure, structured server rooms, physical access control, and AI document automation under consistent architectural and cybersecurity governance.",
+      "GENZ DIGITAL helps corporate leadership consolidate software workflows, enterprise IT infrastructure, structured server rooms, physical access control, and AI document automation under consistent architectural and IT consultancy governance.",
     ],
   },
   challenges: {
@@ -170,7 +170,7 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
         serviceSlug: "ai-automation",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
+        divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "it-consultancy",
       },
     ],

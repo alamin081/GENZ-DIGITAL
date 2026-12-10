@@ -9,20 +9,20 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-enterprise-xs hover:bg-primary/92 active:translate-y-px",
+          "bg-primary text-primary-foreground shadow-enterprise-xs hover:bg-primary/90 active:translate-y-px",
         brand:
           "bg-brand text-brand-foreground shadow-enterprise-xs hover:bg-brand-cobalt-hover active:translate-y-px",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-brand-tint text-brand-deep hover:bg-brand",
         outline:
-          "border border-border-strong bg-card text-foreground shadow-enterprise-xs hover:border-foreground/30 hover:bg-surface-subtle",
+          "border border-border bg-card text-foreground shadow-enterprise-xs hover:border-brand-border hover:bg-brand-tint hover:text-brand-deep",
         ghost: "text-foreground hover:bg-secondary/80",
         dark: "bg-surface-dark-foreground text-surface-dark shadow-enterprise-xs hover:bg-white/90 focus-visible:ring-offset-surface-dark",
         "outline-dark":
-          "border border-surface-dark-border bg-transparent text-surface-dark-foreground hover:border-white/35 hover:bg-white/6 focus-visible:ring-offset-surface-dark",
+          "border border-surface-dark-border bg-transparent text-surface-dark-foreground hover:border-brand hover:bg-white/6 focus-visible:ring-offset-surface-dark",
         destructive:
           "bg-destructive text-destructive-foreground shadow-enterprise-xs hover:bg-destructive/90",
-        link: "h-auto p-0 text-brand underline-offset-4 hover:underline",
+        link: "h-auto p-0 text-brand-deep underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-9 rounded-md px-3.5 text-xs",

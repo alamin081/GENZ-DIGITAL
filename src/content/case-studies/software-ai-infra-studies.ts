@@ -19,7 +19,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     summary:
       "Reference technical case study detailing how a multi-branch enterprise replaces manual email and spreadsheet workflows with a role-governed TypeScript, Next.js, and PostgreSQL operations platform.",
     publishedAt: "2026-12-01",
-    services: ["software-engineering", "cybersecurity-it-consultancy"],
+    services: ["software-engineering"],
     seo: {
       title:
         "Custom Multi-Branch Business Software Architecture (Demo Case Study)",
@@ -569,7 +569,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
           "Reference visual representing operator review queues and audit workflows.",
       },
       {
-        src: "/images/homepage/division-cybersecurity.jpg",
+        src: "/images/homepage/division-IT consultancy.jpg",
         alt: "Private deployment boundaries and encrypted enterprise data governance visual",
         title: "Data Confidentiality Boundaries",
         caption:
@@ -922,8 +922,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     publishedAt: "2026-12-01",
     services: [
       "it-infrastructure-data-center",
-      "cybersecurity-it-consultancy",
-    ],
+      ],
     seo: {
       title:
         "Enterprise Campus Network Infrastructure Architecture (Demo Case Study)",
@@ -1187,7 +1186,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
           "Reference visual representing redundant core distribution cabinets.",
       },
       {
-        src: "/images/homepage/division-cybersecurity.jpg",
+        src: "/images/homepage/division-IT consultancy.jpg",
         alt: "VLAN segmentation and perimeter firewall security boundaries visualization",
         title: "Segmented VLAN Policies",
         caption:
@@ -1203,10 +1202,6 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
         divisionSlug: "it-infrastructure-data-center",
         serviceSlug: "it-infrastructure-solutions",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-    ],
+          ],
   },
 ];

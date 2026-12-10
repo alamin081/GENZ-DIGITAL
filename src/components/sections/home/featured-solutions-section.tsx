@@ -1,87 +1,59 @@
-import {
-  Cctv,
-  Code2,
-  Cpu,
-  Fingerprint,
-  ScanEye,
-  Server,
-  ShieldCheck,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
-import {
-  ActionLink,
-  Badge,
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Section,
-  SectionHeader,
-} from "@/components/ui";
-import {
-  homepageContent,
-  type FeaturedSolutionItem,
-} from "@/content/homepage";
-
-const solutionIconMap: Record<FeaturedSolutionItem["icon"], LucideIcon> = {
-  "code-2": Code2,
-  workflow: Workflow,
-  server: Server,
-  cctv: Cctv,
-  "scan-eye": ScanEye,
-  fingerprint: Fingerprint,
-  cpu: Cpu,
-  "shield-check": ShieldCheck,
-};
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { RevealOnScroll, Section } from "@/components/ui";
+import { homepageContent } from "@/content/homepage";
 
 export function FeaturedSolutionsSection() {
   return (
     <Section
-      surface="canvas"
-      spacing="default"
-      bordered="bottom"
+      surface="dark"
+      spacing="spacious"
       aria-labelledby="featured-solutions-heading"
     >
-      <SectionHeader
-        eyebrow="Featured Solutions"
-        title="Targeted Engineering Solutions for Critical Operations"
-        description="Deploy focused digital or physical systems independently, or combine multiple capabilities into a unified enterprise architecture."
-        titleId="featured-solutions-heading"
-        className="mb-12"
-      />
+      {/* Centered Header (Exact Reference Rhythm) */}
+      <div className="mx-auto mb-14 max-w-2xl text-center">
+        <h2
+          id="featured-solutions-heading"
+          className="text-heading-lg font-semibold text-surface-dark-foreground"
+        >
+          Our Core Solutions
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-surface-dark-muted sm:text-[15px]">
+          Deploy focused digital or physical systems independently, or combine
+          capabilities into a unified enterprise architecture.
+        </p>
+      </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {homepageContent.featuredSolutions.map((solution) => {
-          const Icon = solutionIconMap[solution.icon];
-
-          return (
-            <Card
-              key={solution.id}
-              variant="interactive"
-              className="flex flex-col justify-between"
+      {/* 2-Column Clean Horizontal-Divided Editorial List */}
+      <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+        {homepageContent.featuredSolutions.map((solution, index) => (
+          <RevealOnScroll
+            key={solution.id}
+            delayMs={(index % 2) * 60}
+            className="border-t border-surface-dark-border py-7"
+          >
+            <Link
+              href={solution.href}
+              className="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface-dark"
             >
-              <CardHeader className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-brand-tint text-brand">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                </div>
-                <Badge variant="tech" className="w-fit">
-                  {solution.focus}
-                </Badge>
-                <CardTitle className="text-base">{solution.title}</CardTitle>
-                <CardDescription>{solution.summary}</CardDescription>
-              </CardHeader>
-              <CardFooter className="pt-0">
-                <ActionLink href={solution.href} withArrow size="sm">
-                  View solution scope
-                </ActionLink>
-              </CardFooter>
-            </Card>
-          );
-        })}
+              <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-surface-dark-foreground transition-enterprise group-hover:text-accent-cyan-bright sm:text-xl">
+                {solution.title}
+              </h3>
+
+              <p className="mt-2.5 text-sm leading-[1.65] text-surface-dark-muted">
+                {solution.summary}
+              </p>
+
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-cyan-bright transition-enterprise group-hover:text-white">
+                <span>Read More</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                />
+              </span>
+            </Link>
+          </RevealOnScroll>
+        ))}
       </div>
     </Section>
   );

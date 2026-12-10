@@ -510,11 +510,7 @@ export const accessControlSystemsContent: PhysicalSecurityPageContent = {
         divisionSlug: "software-engineering",
         serviceSlug: "api-system-integration",
       },
-      {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
-      },
-    ],
+          ],
   },
   cta: {
     eyebrow: "Access Control Engineering Review",

@@ -9,13 +9,13 @@ const actionLinkVariants = cva(
   {
     variants: {
       variant: {
-        brand: "text-brand hover:text-brand-cobalt-hover",
-        primary: "text-foreground hover:text-brand",
+        brand: "text-brand-deep hover:text-foreground",
+        primary: "text-foreground hover:text-brand-deep",
         muted: "text-muted-foreground hover:text-foreground",
         inverted:
-          "text-surface-dark-foreground hover:text-accent-cyan-bright focus-visible:ring-offset-surface-dark",
+          "text-surface-dark-foreground hover:text-brand focus-visible:ring-offset-surface-dark",
         inline:
-          "text-brand underline decoration-brand/35 underline-offset-4 hover:decoration-brand",
+          "text-brand-deep underline decoration-brand-deep/35 underline-offset-4 hover:decoration-brand-deep",
       },
       size: {
         sm: "text-xs",
