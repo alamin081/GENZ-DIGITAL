@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteFooter, SiteHeader } from "@/components/layout";
+import { FloatingActions, SiteFooter, SiteHeader } from "@/components/layout";
 import { siteConfig } from "@/config/site";
 import { rootMetadata } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -60,6 +60,7 @@ export default function RootLayout({
         </main>
 
         <SiteFooter />
+        <FloatingActions />
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ import {
   IndustriesSection,
   InsightsSection,
   IntegratedApproachSection,
+  MetricsCounterSection,
   ProcessSection,
   TechnologyStackSection,
   WhyChooseSection,
@@ -53,6 +54,7 @@ export default function HomePage() {
       <CompanyIntroSection />
       <DivisionsSection />
       <IndustriesSection />
+      <MetricsCounterSection />
       <WhyChooseSection />
       <FeaturedSolutionsSection />
       <TechnologyStackSection />

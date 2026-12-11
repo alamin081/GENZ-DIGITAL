@@ -2,14 +2,12 @@ import type { ServiceSlug } from "@/types";
 
 export interface HeroSlideItem {
   readonly id: string;
+  readonly eyebrow: string;
   readonly headline: string;
   readonly description: string;
   readonly ctaLabel: string;
   readonly ctaHref: string;
-  readonly topLeftImage: { readonly src: string; readonly alt: string };
-  readonly bottomRightImage: { readonly src: string; readonly alt: string };
-  readonly topRightStat: { readonly value: string; readonly label: string };
-  readonly bottomLeftStat: { readonly value: string; readonly label: string };
+  readonly video: { readonly src: string; readonly label: string };
 }
 
 export interface FeaturedSolutionItem {
@@ -147,75 +145,55 @@ export const homepageContent = {
     ],
     slides: [
       {
-        id: "software-ai",
-        headline: "Custom Software & Applied AI Built to Scale.",
+        id: "software-enterprise",
+        eyebrow: "Software Engineering",
+        headline: "Enterprise Software Engineered to Scale with Your Business.",
         description:
-          "Modern web platforms, mobile apps, and intelligent workflow automation engineered for startups, SMEs, and global enterprises.",
-        ctaLabel: "Get a Free Consultation",
-        ctaHref: "/contact",
-        topLeftImage: {
-          src: "/images/homepage/division-software.jpg",
-          alt: "GENZ DIGITAL custom software and enterprise web platform engineering",
-        },
-        bottomRightImage: {
-          src: "/images/homepage/division-ai.jpg",
-          alt: "GENZ DIGITAL applied AI and intelligent workflow automation visual",
-        },
-        topRightStat: {
-          value: "Full-Stack",
-          label: "Web, Mobile & APIs",
-        },
-        bottomLeftStat: {
-          value: "Applied AI",
-          label: "Automation & Vision",
+          "Custom web, mobile, and API platforms built with clean architecture, rigorous testing, and long-term maintainability.",
+        ctaLabel: "Explore Software Development",
+        ctaHref: "/services/software-development",
+        video: {
+          src: "/videos/software-engineering-enterprise.mp4",
+          label: "Enterprise software engineering team building scalable platforms",
         },
       },
       {
-        id: "datacenter-infra",
-        headline: "Mission-Critical Data Centers & Networks.",
+        id: "ai-automation",
+        eyebrow: "AI & Intelligent Automation",
+        headline: "Applied AI & Intelligent Automation for Real Operations.",
         description:
-          "Resilient server rooms, structured fiber backbones, and hybrid cloud infrastructure built for continuous enterprise uptime.",
-        ctaLabel: "Get a Free Consultation",
-        ctaHref: "/contact",
-        topLeftImage: {
-          src: "/images/homepage/hero-systems.jpg",
-          alt: "GENZ DIGITAL high-availability enterprise data center architecture",
-        },
-        bottomRightImage: {
-          src: "/images/homepage/division-datacenter.jpg",
-          alt: "GENZ DIGITAL enterprise server racks and core network infrastructure",
-        },
-        topRightStat: {
-          value: "5",
-          label: "Specialized Divisions",
-        },
-        bottomLeftStat: {
-          value: "Turnkey",
-          label: "On-Site Bangladesh Delivery",
+          "Production AI workflows, computer vision, and process automation engineered around verifiable business logic.",
+        ctaLabel: "Explore AI Solutions",
+        ctaHref: "/services/ai-solutions",
+        video: {
+          src: "/videos/ai-intelligent-automation.mp4",
+          label: "Applied AI and intelligent workflow automation in action",
         },
       },
       {
-        id: "security-iot",
-        headline: "Intelligent Surveillance, Access & IoT Systems.",
+        id: "it-infrastructure",
+        eyebrow: "IT Infrastructure & Data Center",
+        headline: "Enterprise IT Infrastructure Built for Continuous Uptime.",
         description:
-          "Site-engineered IP CCTV, biometric access control, and real-time industrial telemetry unified under one accountable team.",
-        ctaLabel: "Get a Free Consultation",
-        ctaHref: "/contact",
-        topLeftImage: {
-          src: "/images/homepage/division-security.jpg",
-          alt: "GENZ DIGITAL enterprise IP CCTV surveillance and biometric access systems",
+          "Structured networks, resilient server rooms, and hybrid cloud foundations designed, installed, and monitored end to end.",
+        ctaLabel: "Explore IT Infrastructure",
+        ctaHref: "/services/it-infrastructure",
+        video: {
+          src: "/videos/it-infrastructure.mp4",
+          label: "Building enterprise IT infrastructure and data center systems",
         },
-        bottomRightImage: {
-          src: "/images/homepage/division-iot.jpg",
-          alt: "GENZ DIGITAL industrial IoT telemetry and smart building automation",
-        },
-        topRightStat: {
-          value: "End-to-End",
-          label: "Digital & Physical Systems",
-        },
-        bottomLeftStat: {
-          value: "Unified",
-          label: "Bangladesh & Global Delivery",
+      },
+      {
+        id: "software-services",
+        eyebrow: "Software Engineering Services",
+        headline: "Full-Cycle Software Services, From Idea to Launch.",
+        description:
+          "Discovery, design, development, and deployment under one accountable team — for startups and global enterprises alike.",
+        ctaLabel: "Explore Our Services",
+        ctaHref: "/services/software-engineering",
+        video: {
+          src: "/videos/software-engineering-services.mp4",
+          label: "Full-cycle software engineering services from idea to launch",
         },
       },
     ] satisfies readonly HeroSlideItem[],

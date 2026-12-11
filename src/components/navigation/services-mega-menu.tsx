@@ -181,28 +181,30 @@ export function ServicesMegaMenu() {
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-full z-50 pt-2 transition-[opacity,transform,visibility] duration-150 ease-out",
+          "absolute inset-x-0 top-full z-50 pt-2 transition-[opacity,transform,visibility] duration-200 ease-out",
           open
             ? "visible translate-y-0 opacity-100"
-            : "pointer-events-none invisible -translate-y-1 opacity-0",
+            : "pointer-events-none invisible -translate-y-1.5 opacity-0",
         )}
       >
         <Container size="default">
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-enterprise-mega">
-            <div className="flex items-center justify-between border-b border-border/80 bg-surface-subtle/60 px-6 py-3.5">
-              <div>
-                <p className="text-eyebrow text-brand-deep">Five Business Divisions</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Integrated software, AI, infrastructure, physical security,
-                  and IoT engineering practices.
+          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-enterprise-mega">
+            {/* Compact Top Header Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[#F8FAFC] px-5 py-3">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center rounded-full bg-brand-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-brand-deep uppercase">
+                  5 Engineering Divisions
+                </span>
+                <p className="hidden text-xs text-muted-foreground sm:block">
+                  Integrated software, applied AI, infrastructure, surveillance, and IoT systems.
                 </p>
               </div>
               <Link
                 href="/services"
                 onClick={() => setOpen(false)}
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-deep transition-enterprise hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-deep transition-enterprise hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span>Explore all services</span>
+                <span>View all services</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -210,29 +212,30 @@ export function ServicesMegaMenu() {
               </Link>
             </div>
 
-            <div className="grid gap-5 p-6 md:grid-cols-2 xl:grid-cols-3">
+            {/* Balanced 3x2 Executive Grid (5 Divisions + 1 Dark Spotlight Card) */}
+            <div className="grid gap-3.5 p-5 md:grid-cols-2 xl:grid-cols-3">
               {servicesConfig.map((service) => (
                 <div
                   key={service.slug}
-                  className="flex flex-col rounded-lg border border-border/70 bg-background/60 p-4 transition-enterprise hover:border-brand/30 hover:bg-card"
+                  className="flex flex-col rounded-xl border border-border/80 bg-[#FAFBFD] p-3.5 transition-enterprise hover:border-brand/45 hover:bg-white hover:shadow-enterprise-xs"
                 >
                   <Link
                     href={`/services/${service.slug}`}
                     onClick={() => setOpen(false)}
                     className="group flex items-start gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-brand-tint text-brand transition-enterprise group-hover:border-brand/30 group-hover:bg-brand group-hover:text-brand-foreground">
+                    <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-tint text-brand-deep transition-enterprise group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                       <ServiceIcon name={service.icon} className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground transition-enterprise group-hover:text-brand">
-                        <span>{service.title}</span>
+                      <span className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground transition-enterprise group-hover:text-brand-deep">
+                        <span className="truncate">{service.title}</span>
                         <ArrowRight
                           aria-hidden="true"
-                          className="size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
+                          className="size-3.5 shrink-0 text-brand opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
                         />
                       </span>
-                      <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      <span className="mt-0.5 block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
                         {service.category}
                       </span>
                     </span>
@@ -240,38 +243,58 @@ export function ServicesMegaMenu() {
 
                   <ul
                     aria-label={`${service.title} sub-services`}
-                    className="mt-3 space-y-1 border-t border-border/70 pt-2.5"
+                    className="mt-2.5 grid grid-cols-1 gap-0.5 border-t border-border/70 pt-2"
                   >
                     {service.subServices.map((sub) => (
                       <li key={sub.slug}>
                         <Link
                           href={sub.href}
                           onClick={() => setOpen(false)}
-                          className="block rounded-sm px-2 py-1 text-xs text-muted-foreground transition-enterprise hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="group/sub flex items-center justify-between rounded-md px-2 py-1 text-xs text-muted-foreground transition-enterprise hover:bg-brand-tint/70 hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          {sub.title}
+                          <span className="truncate">{sub.title}</span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-3 shrink-0 opacity-0 transition-all duration-150 group-hover/sub:translate-x-0.5 group-hover/sub:opacity-100"
+                          />
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
-            </div>
 
-            <div className="flex flex-col items-start justify-between gap-3 border-t border-border bg-surface-dark px-6 py-4 text-surface-dark-foreground sm:flex-row sm:items-center">
-              <p className="text-xs text-surface-dark-muted">
-                Planning a multi-disciplinary software, AI, infrastructure, or
-                security initiative in Bangladesh?
-              </p>
-              <Button asChild variant="brand" size="sm">
-                <Link
-                  href={navigationConfig.cta.href}
-                  onClick={() => setOpen(false)}
-                >
-                  {navigationConfig.cta.title}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
+              {/* 6th Grid Cell: Executive Consultation Spotlight (Balances 3x2 Grid) */}
+              <div className="flex flex-col justify-between rounded-xl border border-surface-dark-border bg-surface-dark p-4 text-white">
+                <div className="space-y-2">
+                  <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-brand uppercase">
+                    Architecture Advisory
+                  </span>
+                  <h3 className="font-heading text-base font-semibold leading-snug text-white">
+                    Need a Unified Multi-Division Solution?
+                  </h3>
+                  <p className="text-xs leading-relaxed text-surface-dark-muted">
+                    Scope software, AI, infrastructure, surveillance, or IoT with our engineering leads.
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-2">
+                  <Button
+                    asChild
+                    variant="brand"
+                    size="sm"
+                    className="rounded-full px-4 text-xs font-semibold text-white"
+                  >
+                    <Link
+                      href={navigationConfig.cta.href}
+                      onClick={() => setOpen(false)}
+                    >
+                      {navigationConfig.cta.title}
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </Container>

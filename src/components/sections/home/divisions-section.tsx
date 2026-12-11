@@ -49,7 +49,7 @@ export function DivisionsSection() {
         >
           Drive Growth with Our Core
           <br />
-          Capabilities
+          <span className="text-brand">Capabilities</span>
         </h2>
 
         <ActionLink

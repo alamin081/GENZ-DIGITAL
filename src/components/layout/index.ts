@@ -1,3 +1,4 @@
+export { FloatingActions } from "./floating-actions";
 export {
   PagePlaceholder,
   type PagePlaceholderProps,

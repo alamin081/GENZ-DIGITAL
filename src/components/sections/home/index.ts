@@ -8,6 +8,7 @@ export { HeroSection } from "./hero-section";
 export { IndustriesSection } from "./industries-section";
 export { InsightsSection } from "./insights-section";
 export { IntegratedApproachSection } from "./integrated-approach-section";
+export { MetricsCounterSection } from "./metrics-counter-section";
 export { ProcessSection } from "./process-section";
 export { TechnologyStackSection } from "./technology-stack-section";
 export { WhyChooseSection } from "./why-choose-section";
