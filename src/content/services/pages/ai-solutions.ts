@@ -31,7 +31,7 @@ export const aiSolutionsContent: ServiceLandingPageContent = {
       "API-Driven Integration Into Existing Business Software",
     ],
     visual: {
-      src: "/images/homepage/division-ai.jpg",
+      src: "/images/solutions/solution-ai-automation.webp",
       alt: "GENZ DIGITAL applied artificial intelligence architecture visual",
       captionTitle: "Deterministic Guardrails Around Probabilistic Models",
       captionSubtitle: "Python • PyTorch • ONNX Runtime • RAG & Validation Layers",
@@ -199,7 +199,7 @@ export const aiSolutionsContent: ServiceLandingPageContent = {
         technologies: [
           "Business Intelligence & Reporting",
           "Enterprise IT Infrastructure & Data Centers",
-          "Cybersecurity Hardening & Security Assessments",
+          "IoT, MQTT & Hardware Middleware",
         ],
       },
     ],

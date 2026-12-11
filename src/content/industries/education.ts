@@ -33,7 +33,7 @@ export const educationIndustry: IndustryDetailContent = {
     subtitle:
       "Universities, colleges, schools, and training institutes serve hundreds or thousands of concurrent users across multiple buildings. We engineer dependable campus connectivity, administrative portals, smart attendance, and proportionate campus safety systems.",
     visual: {
-      src: "/images/services/infra-network.jpg",
+      src: "/images/industries/industry-education.webp",
       alt: "Structured fiber and Cat6A network cabling powering high-density multi-building campus infrastructure",
       captionTitle: "Multi-Building Campus Connectivity & Portals",
       captionSubtitle: "Academic Portals • Campus Fiber/Wi-Fi • Smart Attendance • Safety",
@@ -151,7 +151,7 @@ export const educationIndustry: IndustryDetailContent = {
     refs: [
       { divisionSlug: "software-engineering", serviceSlug: "web-development" },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
@@ -167,8 +167,8 @@ export const educationIndustry: IndustryDetailContent = {
         serviceSlug: "smart-attendance-systems",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

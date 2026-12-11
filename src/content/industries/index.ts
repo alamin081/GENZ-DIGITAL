@@ -46,7 +46,7 @@ export const industriesHubContent = {
     title: "Why Sector Context Matters Before Selecting Any Technology",
     paragraphs: [
       "Generic IT proposals fail when they ignore physical environments, shift schedules, regulatory governance, or user concurrency. High-density university lecture halls fail on office Wi-Fi designs; humid manufacturing sheds punish commercial copper runs; healthcare and banking facilities demand strict physical-logical isolation.",
-      "Every industry page below maps real sector challenges directly to GENZ DIGITAL's approved software, AI, infrastructure, physical security, IoT, and cybersecurity capabilities — without fabricated claims or one-size-fits-all copy.",
+      "Every industry page below maps real sector challenges directly to GENZ DIGITAL's approved software, AI, infrastructure, physical security, and IoT capabilities — without fabricated claims or one-size-fits-all copy.",
     ],
   },
   cta: {
@@ -55,7 +55,7 @@ export const industriesHubContent = {
     description:
       "Discuss your facility constraints, software workflows, and integration goals with GENZ DIGITAL's multidisciplinary architects.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore All 38 Services",
+    secondaryLabel: "Explore All 32 Services",
     secondaryHref: "/services",
   },
 } as const;

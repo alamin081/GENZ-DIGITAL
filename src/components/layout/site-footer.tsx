@@ -49,10 +49,10 @@ export function SiteFooter() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-cyan-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#82977E]/30 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#F9F7F2] transition-enterprise hover:border-[#19C875]/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E]"
                     >
                       <Globe
-                        className="size-3.5 text-accent-cyan-bright"
+                        className="size-3.5 text-[#19C875]"
                         aria-hidden="true"
                       />
                       <span>{social.label}</span>
@@ -68,10 +68,10 @@ export function SiteFooter() {
                     href={siteConfig.contact.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-emerald-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#82977E]/30 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#F9F7F2] transition-enterprise hover:border-[#19C875]/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E]"
                   >
                     <MessageCircle
-                      className="size-3.5 text-accent-emerald-bright"
+                      className="size-3.5 text-[#19C875]"
                       aria-hidden="true"
                     />
                     <span>WhatsApp</span>
@@ -138,14 +138,14 @@ export function SiteFooter() {
             <address className="space-y-3 text-sm not-italic text-surface-dark-muted">
               <p className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#82977E]"
                   aria-hidden="true"
                 />
                 <span>{siteConfig.address.formatted}</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <Mail
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#82977E]"
                   aria-hidden="true"
                 />
                 <a
@@ -157,7 +157,7 @@ export function SiteFooter() {
               </p>
               <p className="flex items-start gap-2.5">
                 <Phone
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#82977E]"
                   aria-hidden="true"
                 />
                 <a
@@ -169,7 +169,7 @@ export function SiteFooter() {
               </p>
               <p className="flex items-start gap-2.5">
                 <MessageCircle
-                  className="mt-0.5 size-4 shrink-0 text-accent-emerald-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#19C875]"
                   aria-hidden="true"
                 />
                 <a
@@ -183,7 +183,7 @@ export function SiteFooter() {
               </p>
               <p className="flex items-start gap-2.5">
                 <Clock
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#82977E]"
                   aria-hidden="true"
                 />
                 <span>{siteConfig.contact.businessHours} (BST, UTC+6)</span>
@@ -193,12 +193,12 @@ export function SiteFooter() {
             <div className="pt-2">
               <Link
                 href={navigationConfig.cta.href}
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-surface-dark-foreground transition-enterprise hover:text-accent-cyan-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="genz-btn-burgundy group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E]"
               >
                 <span>{navigationConfig.cta.title}</span>
                 <ArrowRight
                   aria-hidden="true"
-                  className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                  className="size-3.5 transition-transform duration-150 group-hover:translate-x-1"
                 />
               </Link>
             </div>

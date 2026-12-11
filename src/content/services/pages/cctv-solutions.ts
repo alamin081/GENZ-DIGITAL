@@ -30,7 +30,7 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
       "Role-Governed Centralized & Remote Monitoring",
     ],
     visual: {
-      src: "/images/services/security-cctv.jpg",
+      src: "/images/solutions/solution-physical-security.webp",
       alt: "Unbranded matte-slate enterprise IP dome surveillance camera mounted cleanly in a modern commercial corridor",
       captionTitle: "Site-Engineered IP Surveillance Integration",
       captionSubtitle: "Optical Planning • Isolated VLANs • Reliable NVR Retention",
@@ -345,10 +345,10 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
           "Integrate camera health, incident logs, or authorized live views into custom web portals engineered by our Software division.",
       },
       {
-        target: "Cybersecurity",
-        title: "Network Hardening & Audits",
+        target: "Network Infrastructure",
+        title: "VLAN Segmentation & Device Hardening",
         description:
-          "Eliminate common IP-camera vulnerabilities through firewall rules, credential rotation, and segmented management subnets.",
+          "Isolate IP cameras and NVRs onto dedicated security VLANs with disciplined firewall policies, credential management, and segmented management subnets.",
       },
     ],
   },
@@ -517,12 +517,12 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
         serviceSlug: "intelligent-video-analytics",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

@@ -1,7 +1,7 @@
 /**
- * Restrained full-bleed inline SVG architectural grid and telemetry conduit
- * backdrop for the flagship homepage hero. Pure Server Component, zero JS,
- * GPU-composited stroke-dashoffset animation neutralized under reduced motion.
+ * Restrained full-bleed inline SVG architectural diagonal geometry & emerald
+ * telemetry backdrop for dark enterprise sections (CTA & structural bands).
+ * Pure Server Component, zero JS.
  */
 export function HeroArchitectureBackdrop() {
   return (
@@ -9,116 +9,50 @@ export function HeroArchitectureBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Subtle architectural coordinate grid with soft radial vignette */}
-      <div className="bg-grid-dark absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_78%_72%_at_50%_38%,black_32%,transparent_100%)]" />
+      <div className="bg-grid-dark absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_78%_72%_at_50%_40%,black_32%,transparent_100%)]" />
 
-      {/* Precision topology conduits — subtle, low-contrast technical framing */}
+      <div
+        className="absolute inset-0 opacity-90"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 58% 50% at 82% 24%, rgba(25, 200, 117, 0.14), transparent 70%), radial-gradient(ellipse 52% 48% at 14% 78%, rgba(84, 44, 56, 0.28), transparent 70%)",
+        }}
+      />
+
       <svg
-        viewBox="0 0 1440 720"
+        viewBox="0 0 1440 520"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full opacity-55"
       >
-        <defs>
-          <linearGradient
-            id="hero-conduit-cobalt"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="0%"
-          >
-            <stop offset="0%" stopColor="var(--brand-cobalt-500)" stopOpacity="0" />
-            <stop offset="42%" stopColor="var(--brand-cobalt-500)" stopOpacity="0.45" />
-            <stop offset="80%" stopColor="var(--accent-cyan-400)" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="var(--accent-cyan-400)" stopOpacity="0" />
-          </linearGradient>
-
-          <linearGradient
-            id="hero-conduit-emerald"
-            x1="0%"
-            y1="100%"
-            x2="100%"
-            y2="0%"
-          >
-            <stop offset="0%" stopColor="var(--accent-emerald-400)" stopOpacity="0" />
-            <stop offset="50%" stopColor="var(--accent-emerald-400)" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="var(--accent-cyan-400)" stopOpacity="0" />
-          </linearGradient>
-
-          <radialGradient
-            id="hero-node-glow"
-            cx="50%"
-            cy="50%"
-            r="50%"
-          >
-            <stop offset="0%" stopColor="var(--brand-cobalt-500)" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="var(--brand-cobalt-500)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Soft ambient depth behind the right-hand command frame */}
-        <circle cx="1090" cy="340" r="340" fill="url(#hero-node-glow)" />
-
-        {/* Subtle orthogonal structural guide lines */}
         <path
-          d="M0 120 H540 L600 180 H1440"
-          stroke="url(#hero-conduit-cobalt)"
-          strokeWidth="1"
-          opacity="0.5"
+          d="M-60 440L340 40L880 40L480 440Z"
+          fill="#19C875"
+          fillOpacity="0.04"
+        />
+        <line
+          x1="340"
+          y1="40"
+          x2="-60"
+          y2="440"
+          stroke="#19C875"
+          strokeOpacity="0.28"
+          strokeWidth="1.2"
         />
         <path
-          d="M0 600 H720 L780 540 H1440"
-          stroke="url(#hero-conduit-emerald)"
+          d="M0 140 H620 L680 200 H1440"
+          stroke="rgba(130,151,126,0.22)"
           strokeWidth="1"
-          opacity="0.45"
         />
         <path
-          d="M840 0 V180 L900 240 V720"
-          stroke="var(--surface-dark-border)"
-          strokeWidth="1"
-          opacity="0.45"
-        />
-
-        {/* Gentle CSS-animated dashed telemetry traces */}
-        <path
-          d="M0 120 H540 L600 180 H1440"
-          stroke="var(--accent-cyan-400)"
+          d="M0 140 H620 L680 200 H1440"
+          stroke="#19C875"
           strokeWidth="1.25"
           strokeDasharray="10 22"
-          opacity="0.42"
+          opacity="0.45"
           className="animate-signal-flow"
         />
-        <path
-          d="M0 600 H720 L780 540 H1440"
-          stroke="var(--accent-emerald-400)"
-          strokeWidth="1.25"
-          strokeDasharray="8 24"
-          opacity="0.36"
-          className="animate-signal-flow-slow"
-        />
-
-        {/* Restrained architectural junction nodes */}
-        <g opacity="0.65">
-          <circle cx="600" cy="180" r="3" fill="var(--accent-cyan-400)" />
-          <circle
-            cx="600"
-            cy="180"
-            r="8"
-            stroke="var(--accent-cyan-400)"
-            strokeOpacity="0.28"
-            strokeWidth="1"
-          />
-          <circle cx="780" cy="540" r="3" fill="var(--accent-emerald-400)" />
-          <circle
-            cx="780"
-            cy="540"
-            r="8"
-            stroke="var(--accent-emerald-400)"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-          <circle cx="900" cy="240" r="2.5" fill="var(--brand-cobalt-500)" />
-        </g>
+        <circle cx="680" cy="200" r="3" fill="#19C875" />
       </svg>
     </div>
   );

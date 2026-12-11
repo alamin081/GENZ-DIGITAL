@@ -5,7 +5,7 @@ export const servicePillars = [
     id: "digital-intelligence",
     title: "Digital & Intelligent Systems",
     description:
-      "Custom software, applied AI, and strategic cybersecurity advisory.",
+      "Custom software platforms, applied AI workflows, computer vision, and intelligent automation.",
   },
   {
     id: "infrastructure-security",
@@ -63,7 +63,7 @@ export const servicesConfig: readonly ServiceDefinition[] = [
     order: 2,
     slug: "ai-intelligent-automation",
     pillar: "digital-intelligence",
-    title: "AI & Intelligent Automation",
+    title: "Artificial Intelligence & Intelligent Automation",
     shortTitle: "AI & Intelligent Automation",
     category: "Applied Intelligence",
     icon: "brain-circuit",
@@ -104,20 +104,48 @@ export const servicesConfig: readonly ServiceDefinition[] = [
   },
   {
     order: 3,
-    slug: "it-infrastructure-data-center",
+    slug: "it-infrastructure-networking",
     pillar: "infrastructure-security",
-    title: "IT Infrastructure & Data Center",
-    shortTitle: "IT Infrastructure & Data Center",
-    category: "Core Infrastructure",
-    icon: "server",
+    title: "IT Infrastructure & Networking",
+    shortTitle: "IT Infrastructure & Networking",
+    category: "Enterprise Networking",
+    icon: "network",
     summary:
-      "End-to-end data center design, structured networking, virtualization, high-availability server architecture, and resilient power and cooling integration.",
+      "Structured Cat6A and fiber-optic networking, L2/L3 switching, enterprise wireless, VLAN segmentation, and proactive NOC monitoring.",
     subServices: [
       {
         title: "IT Infrastructure",
         slug: "it-infrastructure-solutions",
         href: "/services/it-infrastructure",
       },
+      {
+        title: "Network Infrastructure",
+        slug: "network-infrastructure",
+        href: "/services/network-infrastructure",
+      },
+      {
+        title: "Infrastructure Monitoring",
+        slug: "infrastructure-monitoring",
+        href: "/services/it-infrastructure-networking/infrastructure-monitoring",
+      },
+    ],
+    keywords: [
+      "enterprise network engineering Bangladesh",
+      "IT infrastructure modernization",
+      "structured cabling and fiber optic networks",
+    ],
+  },
+  {
+    order: 4,
+    slug: "data-center-infrastructure",
+    pillar: "infrastructure-security",
+    title: "Data Center & Infrastructure Solutions",
+    shortTitle: "Data Center Solutions",
+    category: "Core Compute & Cloud",
+    icon: "server",
+    summary:
+      "High-availability server rooms, rack and cooling discipline, virtualization clusters, SAN/NAS storage, hybrid cloud, and backup continuity.",
+    subServices: [
       {
         title: "Data Center Solutions",
         slug: "data-center-design-implementation",
@@ -126,12 +154,7 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "Server & Storage Solutions",
         slug: "server-storage-solutions",
-        href: "/services/it-infrastructure-data-center/server-storage-solutions",
-      },
-      {
-        title: "Network Infrastructure",
-        slug: "network-infrastructure",
-        href: "/services/network-infrastructure",
+        href: "/services/data-center-infrastructure/server-storage-solutions",
       },
       {
         title: "Cloud Infrastructure",
@@ -141,20 +164,20 @@ export const servicesConfig: readonly ServiceDefinition[] = [
     ],
     keywords: [
       "data center solutions Bangladesh",
-      "enterprise network engineering",
-      "IT infrastructure modernization",
+      "server room design and storage",
+      "hybrid cloud infrastructure Bangladesh",
     ],
   },
   {
-    order: 4,
+    order: 5,
     slug: "physical-security-surveillance",
     pillar: "infrastructure-security",
-    title: "Physical Security & Intelligent Surveillance",
-    shortTitle: "Physical Security & Intelligent Surveillance",
+    title: "Physical Security & Surveillance",
+    shortTitle: "Physical Security & Surveillance",
     category: "Smart Security",
     icon: "shield-alert",
     summary:
-      "AI-assisted IP video surveillance, access control, perimeter protection, and centralized command-center integration for mission-critical facilities.",
+      "AI-assisted IP video surveillance, biometric and RFID access control, perimeter protection, and centralized control-room integration.",
     subServices: [
       {
         title: "CCTV Camera Solutions",
@@ -189,15 +212,15 @@ export const servicesConfig: readonly ServiceDefinition[] = [
     ],
   },
   {
-    order: 5,
+    order: 6,
     slug: "iot-smart-automation",
     pillar: "infrastructure-security",
-    title: "IoT & Smart Automation",
-    shortTitle: "IoT & Smart Automation",
+    title: "IoT & Smart Systems",
+    shortTitle: "IoT & Smart Systems",
     category: "Connected Systems",
     icon: "cpu",
     summary:
-      "Industrial telemetry, smart building management, energy monitoring, and edge-to-cloud sensor networks built for real-time visibility and control.",
+      "Industrial telemetry, smart building automation, energy sub-metering, and edge-to-cloud sensor networks built for real-time control.",
     subServices: [
       {
         title: "IoT Solutions",
@@ -229,49 +252,6 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       "industrial IoT Bangladesh",
       "smart building automation",
       "real-time telemetry systems",
-    ],
-  },
-  {
-    order: 6,
-    slug: "cybersecurity-it-consultancy",
-    pillar: "digital-intelligence",
-    title: "Cybersecurity & IT Consultancy",
-    shortTitle: "Cybersecurity & IT Consultancy",
-    category: "Advisory & Assurance",
-    icon: "lock",
-    summary:
-      "Security architecture reviews, compliance readiness, vulnerability assessments, and strategic IT advisory to protect critical enterprise assets.",
-    subServices: [
-      {
-        title: "Cybersecurity",
-        slug: "cybersecurity-solutions",
-        href: "/services/cybersecurity",
-      },
-      {
-        title: "Network Security",
-        slug: "network-security",
-        href: "/services/cybersecurity-it-consultancy/network-security",
-      },
-      {
-        title: "Infrastructure Security",
-        slug: "infrastructure-security",
-        href: "/services/cybersecurity-it-consultancy/infrastructure-security",
-      },
-      {
-        title: "Security Assessment",
-        slug: "security-assessment",
-        href: "/services/cybersecurity-it-consultancy/security-assessment",
-      },
-      {
-        title: "IT Consultancy",
-        slug: "it-consultancy",
-        href: "/services/it-consultancy",
-      },
-    ],
-    keywords: [
-      "cybersecurity consultancy Bangladesh",
-      "enterprise security audit",
-      "IT strategy advisory",
     ],
   },
 ] as const;

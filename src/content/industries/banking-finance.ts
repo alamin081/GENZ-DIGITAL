@@ -7,21 +7,21 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
   shortName: "Banking & Finance",
   icon: "landmark",
   cardSummary:
-    "Auditable enterprise workflow software, segmented branch and HQ network infrastructure, multi-factor physical access control, defense-in-depth cybersecurity, and hardened surveillance.",
+    "Auditable enterprise workflow software, segmented branch and HQ network infrastructure, data center continuity, multi-factor physical access control, and intelligent surveillance.",
   solutionHighlights: [
     "Auditable Enterprise Workflow Software",
-    "Hardened Branch & HQ Network Infrastructure",
+    "Segmented Branch & HQ Network Infrastructure",
     "Multi-Factor Physical Access Control",
-    "Defense-in-Depth Cybersecurity Engineering",
-    "Hardened Intelligent Surveillance",
+    "High-Availability Data Center & Backup",
+    "VLAN-Isolated Intelligent Surveillance",
   ],
   seo: {
-    title: "Banking & Financial Services Cybersecurity, Networks & Access Control",
+    title: "Banking & Financial Services IT Infrastructure, Networks & Access Control",
     description:
-      "GENZ DIGITAL supports banks, NBFIs, and financial firms with auditable enterprise software, segmented network infrastructure, multi-factor access control, pragmatic cybersecurity hardening, and hardened surveillance architectures.",
+      "GENZ DIGITAL supports banks, NBFIs, and financial firms with auditable enterprise software, segmented network infrastructure, resilient data centers, multi-factor access control, and VLAN-isolated surveillance architectures.",
     keywords: [
       "banking IT infrastructure Bangladesh",
-      "financial services cybersecurity engineering",
+      "financial services data center engineering",
       "bank branch network segmentation",
       "vault and server room access control",
       "enterprise workflow software financial services",
@@ -33,10 +33,10 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
     subtitle:
       "Banks, NBFIs, insurers, and financial services firms operate under strict governance and zero tolerance for undocumented exposure. We engineer segmented infrastructure, disciplined physical-logical access controls, and auditable operational software.",
     visual: {
-      src: "/images/homepage/division-cybersecurity.jpg",
-      alt: "Layered architectural optical security shielding representing hardened banking and financial infrastructure",
-      captionTitle: "Defense-in-Depth & Physical-Logical Alignment",
-      captionSubtitle: "Segmented Networks • MFA Access • Hardened Surveillance • Audit Trails",
+      src: "/images/industries/industry-banking.webp",
+      alt: "Structured banking network switching and segmented enterprise fiber infrastructure",
+      captionTitle: "Segmented Networks & Physical-Logical Alignment",
+      captionSubtitle: "Branch Networking • Data Centers • MFA Access • Surveillance",
     },
   },
   overview: {
@@ -121,13 +121,13 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
       },
       {
         code: "FIN 04",
-        title: "Cybersecurity",
+        title: "Data Center & Continuity Architecture",
         summary:
-          "Defense-in-depth security architecture, configuration and risk assessments, server/network hardening, and centralized security log integration.",
+          "Redundant server room compute and storage architecture, dual-path power and cooling coordination, isolated backups, and centralized infrastructure monitoring.",
         capabilities: [
-          "Firewall policy & administrative privilege audits",
+          "Redundant server & SAN/NAS storage architecture",
           "Isolated backup vaults & verified restore drills",
-          "Centralized syslog & authentication anomaly alerting",
+          "Centralized SNMP & rack environmental alerting",
         ],
       },
       {
@@ -147,14 +147,14 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
     eyebrow: "Connected GENZ DIGITAL Services",
     title: "Specialized Services Supporting Financial Institutions",
     description:
-      "Explore our cybersecurity, networking, access control, surveillance, and enterprise software practices.",
+      "Explore our data center, networking, access control, surveillance, and enterprise software practices.",
     refs: [
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
@@ -170,7 +170,7 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
     ],
@@ -275,19 +275,19 @@ export const bankingFinanceIndustry: IndustryDetailContent = {
           "All cameras, NVRs, and access controllers are placed on dedicated security VLANs with no public internet exposure, unique hardened credentials, and firewall rules permitting only necessary management paths.",
       },
       {
-        question: "Can GENZ DIGITAL support internal software reviews before deploying new portals?",
+        question: "Can GENZ DIGITAL support internal architecture reviews before deploying new portals?",
         answer:
-          "Yes. Our Cybersecurity and IT Consultancy practices conduct architecture, access-control, and configuration reviews alongside our Software Engineering team.",
+          "Yes. Our Software Engineering and IT Infrastructure teams conduct joint architecture, role-based access, and network segmentation reviews before production rollout.",
       },
     ],
   },
   cta: {
-    eyebrow: "Confidential Financial Advisory",
-    title: "Strengthening Your Financial Institution's Infrastructure & Security Posture?",
+    eyebrow: "Financial Systems Engineering",
+    title: "Strengthening Your Financial Institution's Infrastructure & Access Architecture?",
     description:
-      "Arrange a confidential discussion with GENZ DIGITAL's security and infrastructure architects.",
+      "Arrange a confidential discussion with GENZ DIGITAL's software, infrastructure, and physical security architects.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore Cybersecurity Solutions",
-    secondaryHref: "/services/cybersecurity",
+    secondaryLabel: "Explore Network Infrastructure",
+    secondaryHref: "/services/network-infrastructure",
   },
 };

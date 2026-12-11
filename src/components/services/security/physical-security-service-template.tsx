@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { FaqAccordion } from "@/components/sections/home/faq-accordion";
 import { JsonLd } from "@/components/seo";
+import { SecurityTopologySvg } from "@/components/services/diagrams";
 import { ServiceCard } from "@/components/services/service-card";
 import {
   ActionLink,
@@ -233,6 +234,10 @@ export function PhysicalSecurityServiceTemplate({
               </p>
             ))}
           </div>
+        </div>
+
+        <div className="mt-12">
+          <SecurityTopologySvg />
         </div>
 
         {/* Explicit Distinction: Hardware Supply vs Integration vs Customization vs Software */}
@@ -657,7 +662,7 @@ export function PhysicalSecurityServiceTemplate({
             titleId="security-related-heading"
             action={
               <ActionLink href="/services" withArrow>
-                View all 38 services
+                View all 32 services
               </ActionLink>
             }
             className="mb-10"

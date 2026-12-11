@@ -37,7 +37,7 @@ export function AboutDivisions() {
         titleId="about-divisions-heading"
         action={
           <ActionLink href="/services" withArrow>
-            Explore all 38 services
+            Explore all 32 services
           </ActionLink>
         }
         className="mb-12"

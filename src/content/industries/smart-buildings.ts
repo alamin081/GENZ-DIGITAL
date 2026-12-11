@@ -33,7 +33,7 @@ export const smartBuildingsIndustry: IndustryDetailContent = {
     subtitle:
       "Modern commercial towers, mixed-use developments, and corporate campuses save operating cost and elevate tenant experience when HVAC, lighting, energy meters, lobby access, and CCTV operate through one intelligent facility layer.",
     visual: {
-      src: "/images/homepage/division-security.jpg",
+      src: "/images/industries/industry-smart-buildings.webp",
       alt: "Modern smart commercial building lobby featuring glass access turnstiles and architectural ceiling surveillance",
       captionTitle: "Single-Pane Smart Building Convergence",
       captionSubtitle: "IoT & BMS • Smart Access • Integrated CCTV • Energy Telemetry",
@@ -163,7 +163,7 @@ export const smartBuildingsIndustry: IndustryDetailContent = {
       },
       { divisionSlug: "iot-smart-automation", serviceSlug: "iot-solutions" },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {

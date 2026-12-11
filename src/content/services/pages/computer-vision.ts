@@ -31,7 +31,7 @@ export const computerVisionContent: ServiceLandingPageContent = {
       "Privacy-Conscious Video Understanding Architecture",
     ],
     visual: {
-      src: "/images/homepage/division-ai.jpg",
+      src: "/images/solutions/solution-ai-automation.webp",
       alt: "GENZ DIGITAL computer vision optical processing pipeline visual",
       captionTitle: "Optics, Calibration & Edge-Ready Inference",
       captionSubtitle: "OpenCV • PyTorch • ONNX Runtime • Edge & Server Compute",
@@ -201,7 +201,7 @@ export const computerVisionContent: ServiceLandingPageContent = {
         technologies: [
           "Enterprise IT Infrastructure & Data Centers",
           "IoT, MQTT & Hardware Middleware",
-          "Cybersecurity Hardening & Security Assessments",
+          "Biometric, RFID & Smart Attendance Systems",
         ],
       },
     ],
@@ -473,7 +473,7 @@ export const computerVisionContent: ServiceLandingPageContent = {
         serviceSlug: "industrial-iot",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
     ],

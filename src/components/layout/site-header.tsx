@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { navigationConfig } from "@/config/navigation";
 import { MobileNav, NavLink, ServicesMegaMenu } from "@/components/navigation";
-import { BrandLogo, Button, Container } from "@/components/ui";
+import { AdaptiveHeaderLogo } from "./adaptive-header-logo";
+import { HeaderShell } from "./header-shell";
 
 const RESPONSIVE_ITEM_VISIBILITY: Record<string, string> = {
   "/": "hidden xl:inline-flex",
@@ -16,50 +17,45 @@ const RESPONSIVE_ITEM_VISIBILITY: Record<string, string> = {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
-      <Container className="flex h-[76px] items-center justify-between gap-4">
+    <HeaderShell>
+      {/* Left: Single Background-Adaptive Transparent GENZ DIGITAL PNG Logo */}
+      <AdaptiveHeaderLogo />
+
+      {/* Center: Balanced Navigation Links */}
+      <nav
+        aria-label="Primary navigation"
+        className="genz-glass-nav-track hidden items-center justify-center gap-0.5 md:flex xl:gap-1.5"
+      >
+        {navigationConfig.primary.map((item) => {
+          if (item.href === "/services") {
+            return <ServicesMegaMenu key={item.href} />;
+          }
+
+          return (
+            <NavLink
+              key={item.href}
+              href={item.href}
+              exact={item.exact}
+              className={RESPONSIVE_ITEM_VISIBILITY[item.href]}
+            >
+              {item.title}
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      {/* Right: Single Burgundy Consultation CTA + Mobile Drawer Trigger */}
+      <div className="flex shrink-0 items-center gap-2">
         <Link
-          href="/"
-          aria-label="GENZ DIGITAL — Home"
-          className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          href={navigationConfig.cta.href}
+          className="genz-btn-burgundy hidden h-10 items-center gap-2 rounded-[30px] px-4 text-xs font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C1914] md:inline-flex lg:h-[46px] lg:px-6 lg:text-sm"
         >
-          <BrandLogo variant="auto" priority />
+          <span>{navigationConfig.cta.title}</span>
+          <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 md:flex xl:gap-1"
-        >
-          {navigationConfig.primary.map((item) => {
-            if (item.href === "/services") {
-              return <ServicesMegaMenu key={item.href} />;
-            }
-
-            return (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                exact={item.exact}
-                className={RESPONSIVE_ITEM_VISIBILITY[item.href]}
-              >
-                {item.title}
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2.5">
-          <div className="hidden md:block">
-            <Button asChild variant="brand" size="sm">
-              <Link href={navigationConfig.cta.href}>
-                {navigationConfig.cta.title}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <MobileNav />
-        </div>
-      </Container>
-    </header>
+        <MobileNav />
+      </div>
+    </HeaderShell>
   );
 }

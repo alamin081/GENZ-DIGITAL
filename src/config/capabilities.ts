@@ -166,31 +166,11 @@ export const approvedCompanyCapabilities = {
       "Role-Based Operator Dashboards & Audit Logs",
     ],
   },
-  cybersecurityAndConsultancy: {
-    cybersecurityFocus: [
-      "Network Security & VLAN / DMZ Segmentation",
-      "Infrastructure & Server Hardening",
-      "Defense-in-Depth Security Architecture",
-      "Structured Security & Configuration Assessments",
-      "Secure System Implementation",
-      "Security Monitoring & Log Integration",
-      "Practical Risk Assessment & Remediation Planning",
-    ],
-    consultancyFocus: [
-      "Enterprise IT Strategy & Roadmapping",
-      "Vendor-Neutral Technology Planning",
-      "Infrastructure & Network Readiness Assessment",
-      "Software Architecture Consultancy & Reviews",
-      "Phased Digital Transformation Planning",
-      "Multi-System Technology Integration Planning",
-    ],
-  },
   crossDivisionIntegrations: [
     "AI Automation & Document Pipelines",
     "Business Intelligence & Reporting",
     "Enterprise IT Infrastructure & Data Centers",
     "Biometric, RFID & Smart Attendance Systems",
     "IoT, MQTT & Hardware Middleware",
-    "Cybersecurity Hardening & Security Assessments",
   ],
 } as const;

@@ -19,7 +19,7 @@ const badgeVariants = cva(
         info: "border-status-info/25 bg-status-info-subtle text-status-info",
         dark: "border-surface-dark-border bg-white/6 text-surface-dark-foreground",
         "dark-tech":
-          "rounded-sm border-surface-dark-border bg-white/5 font-mono text-[11px] uppercase tracking-wider text-accent-cyan-bright",
+          "rounded-sm border-[#82977E]/30 bg-white/6 font-mono text-[11px] uppercase tracking-wider text-[#19C875]",
       },
     },
     defaultVariants: {

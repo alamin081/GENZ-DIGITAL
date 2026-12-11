@@ -33,7 +33,7 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
     subtitle:
       "Growing corporate groups and multi-branch commercial offices struggle when software, server rooms, networks, and physical security are built by disconnected vendors. We engineer them as one governed corporate stack.",
     visual: {
-      src: "/images/services/infra-enterprise.jpg",
+      src: "/images/industries/industry-corporate.webp",
       alt: "Modern corporate enterprise server and IT infrastructure environment",
       captionTitle: "Headquarters-to-Branch Engineering",
       captionSubtitle: "Enterprise Software • IT & Data Centers • Access • AI Workflows",
@@ -45,7 +45,7 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
       "Modern corporate headquarters require dependable daily IT, auditable approvals, and unobtrusive physical security.",
     paragraphs: [
       "As commercial enterprises expand across business units and regional offices, operational friction accumulates rapidly: manual procurement and HR approvals, inconsistent Wi-Fi across conference floors, overcrowded server closets, and disconnected badge and attendance systems.",
-      "GENZ DIGITAL helps corporate leadership consolidate software workflows, enterprise IT infrastructure, structured server rooms, physical access control, and AI document automation under consistent architectural and cybersecurity governance.",
+      "GENZ DIGITAL helps corporate leadership consolidate software workflows, enterprise IT infrastructure, structured server rooms, physical access control, and AI document automation under consistent architectural standards.",
     ],
   },
   challenges: {
@@ -154,11 +154,11 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
@@ -170,8 +170,8 @@ export const corporateBusinessIndustry: IndustryDetailContent = {
         serviceSlug: "ai-automation",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "it-consultancy",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "cloud-infrastructure",
       },
     ],
   },

@@ -31,7 +31,7 @@ export const webDevelopmentContent: ServiceLandingPageContent = {
       "Customer, Partner & Vendor Business Portals",
     ],
     visual: {
-      src: "/images/homepage/division-software.jpg",
+      src: "/images/solutions/solution-software-engineering.webp",
       alt: "GENZ DIGITAL modern web application and portal engineering visual",
       captionTitle: "Speed, Accessibility & Technical SEO",
       captionSubtitle: "Next.js App Router • Semantic HTML • Core Web Vitals Focus",
@@ -391,12 +391,12 @@ export const webDevelopmentContent: ServiceLandingPageContent = {
         serviceSlug: "business-intelligence",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "security-assessment",
+        divisionSlug: "software-engineering",
+        serviceSlug: "api-system-integration",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "digital-transformation",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "cloud-infrastructure",
       },
     ],
   },

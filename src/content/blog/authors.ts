@@ -34,13 +34,6 @@ export const blogAuthors: Readonly<Record<string, BlogAuthor>> = {
     division: "Physical Security & IoT Automation",
     bio: "Systems integrators uniting ONVIF IP CCTV, life-safety-compliant access control, and open-protocol Modbus/BACnet/MQTT facility telemetry.",
   },
-  "cybersecurity-advisory-team": {
-    id: "cybersecurity-advisory-team",
-    name: "GENZ DIGITAL Cybersecurity & Advisory Team",
-    role: "Security Architecture & IT Consultancy",
-    division: "Cybersecurity & IT Consultancy",
-    bio: "Advisors focused on VLAN/DMZ segmentation, OT/IT isolation, infrastructure hardening, and vendor-neutral technology roadmapping.",
-  },
 };
 
 export function getBlogAuthor(authorId: string): BlogAuthor {

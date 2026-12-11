@@ -12,7 +12,7 @@ const cardVariants = cva("rounded-lg border transition-enterprise", {
       subtle: "border-border/80 bg-surface-subtle text-foreground",
       dark: "border-surface-dark-border bg-surface-dark-elevated text-surface-dark-foreground",
       "dark-interactive":
-        "border-surface-dark-border bg-surface-dark-elevated text-surface-dark-foreground hover-lift hover:border-accent-cyan-bright/40 hover:bg-surface-dark-elevated/90",
+        "border-surface-dark-border bg-surface-dark-elevated text-surface-dark-foreground hover-lift hover:border-[#19C875]/45 hover:bg-surface-dark-elevated/95",
     },
   },
   defaultVariants: {

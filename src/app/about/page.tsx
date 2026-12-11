@@ -74,7 +74,7 @@ export default function AboutPage() {
       {/* 8. Engineering Environment Gallery Across Six Practices */}
       <AboutEngineeringGallery />
 
-      {/* 9. Our Six Technology Divisions */}
+      {/* 9. Our Five Technology Divisions */}
       <AboutDivisions />
 
       {/* 6. Our Engineering Philosophy & 7. Our Approach to Innovation */}

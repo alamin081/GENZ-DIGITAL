@@ -23,7 +23,7 @@ export const securityAnalyticsIotCaseStudies: readonly CaseStudyDetail[] = [
     services: [
       "physical-security-surveillance",
       "software-engineering",
-      "it-infrastructure-data-center",
+      "it-infrastructure-networking",
     ],
     seo: {
       title:

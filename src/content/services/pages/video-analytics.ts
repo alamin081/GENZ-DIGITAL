@@ -31,7 +31,7 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
       "Privacy-First, Lawful-Use Local Deployment Design",
     ],
     visual: {
-      src: "/images/homepage/division-security.jpg",
+      src: "/images/solutions/solution-physical-security.webp",
       alt: "GENZ DIGITAL intelligent video analytics and enterprise surveillance environment",
       captionTitle: "Real-Time Stream Intelligence & Privacy Controls",
       captionSubtitle: "ONVIF / RTSP • Edge & Server Inference • Role-Governed Alerts",
@@ -226,7 +226,7 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
           "Enterprise IT Infrastructure & Data Centers",
           "Biometric, RFID & Smart Attendance Systems",
           "IoT, MQTT & Hardware Middleware",
-          "Cybersecurity Hardening & Security Assessments",
+          "Enterprise IT Infrastructure & Data Centers",
         ],
       },
     ],
@@ -501,8 +501,8 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
         serviceSlug: "integrated-security-management",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

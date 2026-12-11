@@ -55,20 +55,18 @@ export function MobileNav() {
 
   return (
     <div className="xl:hidden">
-      <Button
+      <button
         ref={triggerRef}
         type="button"
-        variant="outline"
-        size="sm"
         aria-label="Open navigation menu"
         aria-expanded={open}
         aria-controls={drawerId}
         onClick={() => setOpen(true)}
-        className="gap-2 px-2.5 sm:px-3"
+        className="genz-mobile-nav-trigger inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E] sm:px-3.5"
       >
         <Menu className="size-4" aria-hidden="true" />
         <span className="hidden sm:inline">Menu</span>
-      </Button>
+      </button>
 
       {/* Smooth lightweight drawer overlay */}
       <div
@@ -89,7 +87,7 @@ export function MobileNav() {
         <div
           onClick={(event) => event.stopPropagation()}
           className={cn(
-            "flex h-dvh w-full max-w-md flex-col bg-card shadow-enterprise-lg transition-transform duration-200 ease-out",
+            "flex h-dvh w-full max-w-md flex-col bg-[#F9F7F2] text-[#101C17] shadow-enterprise-lg transition-transform duration-200 ease-out",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
@@ -298,16 +296,15 @@ export function MobileNav() {
             </div>
           </nav>
 
-          <div className="shrink-0 border-t border-border bg-surface-subtle p-5">
-            <Button asChild variant="brand" className="w-full" size="lg">
-              <Link
-                href={navigationConfig.cta.href}
-                onClick={() => closeDrawer(false)}
-              >
-                {navigationConfig.cta.title}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
+          <div className="shrink-0 border-t border-[#101C17]/10 bg-[#E8E9DF]/65 p-5">
+            <Link
+              href={navigationConfig.cta.href}
+              onClick={() => closeDrawer(false)}
+              className="genz-btn-burgundy flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#542C38]"
+            >
+              <span>{navigationConfig.cta.title}</span>
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </div>
         </div>
       </div>

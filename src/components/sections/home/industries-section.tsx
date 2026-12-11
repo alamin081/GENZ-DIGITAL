@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -18,6 +19,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  RevealOnScroll,
   Section,
   SectionHeader,
 } from "@/components/ui";
@@ -45,7 +47,7 @@ export function IndustriesSection() {
       <SectionHeader
         eyebrow="Industries We Serve"
         title="Domain-Aware Engineering Across Eight Key Sectors"
-        description="Operational requirements differ sharply between a bank vault, a manufacturing floor, and a hospital campus. We tailor architecture to sector realities."
+        description="Operational realities differ sharply across banking, healthcare, manufacturing, and smart buildings. We tailor every system to sector demands."
         titleId="industries-heading"
         action={
           <ActionLink href="/industries" withArrow>
@@ -56,36 +58,55 @@ export function IndustriesSection() {
       />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {homepageContent.industries.map((industry) => {
+        {homepageContent.industries.map((industry, index) => {
           const Icon = industryIconMap[industry.icon];
 
           return (
-            <Link
-              key={industry.title}
-              href={industry.href}
-              className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Card variant="interactive" className="h-full">
-                <CardHeader className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface-subtle text-primary transition-enterprise group-hover:border-brand/30 group-hover:bg-brand group-hover:text-brand-foreground">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-4 text-muted-foreground transition-enterprise group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+            <RevealOnScroll key={industry.title} delayMs={(index % 4) * 55}>
+              <Link
+                href={industry.href}
+                className="group block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Card
+                  variant="interactive"
+                  className="flex h-full flex-col overflow-hidden"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-dark">
+                    <Image
+                      src={industry.image.src}
+                      alt={industry.image.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/75 via-surface-dark/15 to-transparent"
+                    />
+                    <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2">
+                      <span className="inline-flex size-8 items-center justify-center rounded-lg border border-[#19C875]/30 bg-[#111A16]/85 text-[#19C875] backdrop-blur-xs transition-enterprise group-hover:bg-[#542C38] group-hover:text-[#F9F7F2]">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                      <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/15 bg-[#111A16]/75 text-[#F9F7F2] transition-enterprise group-hover:border-[#19C875]/60 group-hover:text-[#19C875]">
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
                   </div>
-                  <CardTitle className="text-base transition-enterprise group-hover:text-brand">
-                    {industry.title}
-                  </CardTitle>
-                  <CardDescription>{industry.summary}</CardDescription>
-                  <div className="pt-1">
-                    <Badge variant="tech">{industry.focusAreas}</Badge>
-                  </div>
-                </CardHeader>
-              </Card>
-            </Link>
+
+                  <CardHeader className="flex-1 space-y-2.5 p-5">
+                    <CardTitle className="text-base transition-enterprise group-hover:text-brand">
+                      {industry.title}
+                    </CardTitle>
+                    <CardDescription className="line-clamp-2 text-xs leading-relaxed">
+                      {industry.summary}
+                    </CardDescription>
+                    <div className="pt-1">
+                      <Badge variant="tech">{industry.focusAreas}</Badge>
+                    </div>
+                  </CardHeader>
+                </Card>
+              </Link>
+            </RevealOnScroll>
           );
         })}
       </div>

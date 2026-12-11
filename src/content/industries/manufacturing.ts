@@ -33,7 +33,7 @@ export const manufacturingIndustry: IndustryDetailContent = {
     subtitle:
       "Manufacturing plants depend on continuous equipment uptime, utility accountability, and strict physical security across wide industrial sites. We bridge factory-floor telemetry, campus fiber networks, vision systems, and operational software cleanly.",
     visual: {
-      src: "/images/homepage/division-iot.jpg",
+      src: "/images/industries/industry-manufacturing.webp",
       alt: "Industrial IoT edge gateway and environmental sensor hardware for factory telemetry",
       captionTitle: "Factory-Floor Telemetry & Segmented OT/IT",
       captionSubtitle: "Industrial IoT • Visual Inspection • Plant Fiber • Automation",
@@ -152,7 +152,7 @@ export const manufacturingIndustry: IndustryDetailContent = {
       { divisionSlug: "iot-smart-automation", serviceSlug: "iot-solutions" },
       { divisionSlug: "ai-intelligent-automation", serviceSlug: "computer-vision" },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
@@ -164,8 +164,8 @@ export const manufacturingIndustry: IndustryDetailContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

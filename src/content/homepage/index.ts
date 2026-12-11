@@ -1,21 +1,10 @@
 import type { ServiceSlug } from "@/types";
+import {
+  featuredSolutionsConfig,
+  type FeaturedSolutionItem,
+} from "@/config/solutions";
 
-export interface FeaturedSolutionItem {
-  readonly id: string;
-  readonly title: string;
-  readonly summary: string;
-  readonly focus: string;
-  readonly href: string;
-  readonly icon:
-    | "code-2"
-    | "workflow"
-    | "server"
-    | "cctv"
-    | "scan-eye"
-    | "fingerprint"
-    | "cpu"
-    | "shield-check";
-}
+export type { FeaturedSolutionItem };
 
 export interface WhyChooseItem {
   readonly number: string;
@@ -28,6 +17,10 @@ export interface IndustryItem {
   readonly summary: string;
   readonly focusAreas: string;
   readonly href: string;
+  readonly image: {
+    readonly src: string;
+    readonly alt: string;
+  };
   readonly icon:
     | "building-2"
     | "factory"
@@ -50,6 +43,10 @@ export interface DemoProjectItem {
   readonly title: string;
   readonly sector: string;
   readonly summary: string;
+  readonly image: {
+    readonly src: string;
+    readonly alt: string;
+  };
   readonly architectureHighlights: readonly string[];
   readonly divisions: readonly string[];
   readonly href: string;
@@ -74,6 +71,10 @@ export interface InsightArticlePreview {
   readonly readingTime: string;
   readonly title: string;
   readonly excerpt: string;
+  readonly image: {
+    readonly src: string;
+    readonly alt: string;
+  };
   readonly href: string;
 }
 
@@ -87,55 +88,54 @@ export const divisionVisualAssets: Record<
   { readonly src: string; readonly alt: string }
 > = {
   "software-engineering": {
-    src: "/images/homepage/division-software.jpg",
-    alt: "Modular enterprise software architecture and engineering platform visual",
+    src: "/images/solutions/solution-software-engineering.webp",
+    alt: "Enterprise ERP, SaaS, and mobile business dashboard engineered by GENZ DIGITAL",
   },
   "ai-intelligent-automation": {
-    src: "/images/homepage/division-ai.jpg",
-    alt: "Applied artificial intelligence and optical workflow automation visual",
+    src: "/images/solutions/solution-ai-automation.webp",
+    alt: "Applied artificial intelligence workflow automation and neural pipeline visual",
   },
-  "it-infrastructure-data-center": {
-    src: "/images/homepage/division-datacenter.jpg",
-    alt: "Modern high-availability enterprise data center server corridor",
+  "it-infrastructure-networking": {
+    src: "/images/solutions/solution-it-networking.webp",
+    alt: "Enterprise Layer-3 network switches, Cat6A cabling, and optical fiber infrastructure",
+  },
+  "data-center-infrastructure": {
+    src: "/images/solutions/solution-data-center.webp",
+    alt: "Modern high-availability enterprise data center server corridor and precision racks",
   },
   "physical-security-surveillance": {
-    src: "/images/homepage/division-security.jpg",
-    alt: "Enterprise IP surveillance and biometric access control hardware installation",
+    src: "/images/solutions/solution-physical-security.webp",
+    alt: "Enterprise security operations control room, IP CCTV video wall, and biometric gates",
   },
   "iot-smart-automation": {
-    src: "/images/homepage/division-iot.jpg",
+    src: "/images/solutions/solution-iot-smart-systems.webp",
     alt: "Industrial IoT edge gateway and smart building telemetry hardware",
-  },
-  "cybersecurity-it-consultancy": {
-    src: "/images/homepage/division-cybersecurity.jpg",
-    alt: "Enterprise network security architecture and encrypted fiber core hardware",
   },
 };
 
 export const homepageContent = {
   hero: {
-    eyebrow: "Technology Engineering & Systems Integration — Bangladesh",
-    headline:
-      "Software, AI, and Mission-Critical Infrastructure Engineered as One System.",
+    eyebrow: "TECHNOLOGY ENGINEERING & SYSTEMS",
+    headline: "Everything Your Business Needs to Go Digital and Grow.",
     description:
-      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, data centers, intelligent surveillance, IoT, and cybersecurity.",
+      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, IT infrastructure, data centers, intelligent surveillance, and IoT automation.",
     primaryCta: {
-      label: "Get a Free Consultation",
-      href: "/contact",
+      label: "Explore Our Solutions",
+      href: "#core-divisions",
     },
     secondaryCta: {
       label: "Explore Our Solutions",
       href: "#core-divisions",
     },
     image: {
-      src: "/images/homepage/hero-systems.jpg",
-      alt: "GENZ DIGITAL integrated software, AI, and enterprise data center infrastructure visualization",
+      src: "/images/homepage/hero-datacenter-corridor.webp",
+      alt: "Enterprise data center corridor with green LED server racks, white ceiling light strips, and dark granite floor",
     },
     scopeHighlights: [
       "Custom Software & Applied AI",
       "Data Centers & Enterprise Networks",
-      "Intelligent Surveillance & IoT",
-      "Cybersecurity & IT Consultancy",
+      "Intelligent CCTV & Access Control",
+      "Industrial IoT & Smart Automation",
     ],
   },
 
@@ -143,9 +143,19 @@ export const homepageContent = {
     eyebrow: "About GENZ DIGITAL",
     title:
       "Built for organizations that need software precision and physical infrastructure reliability.",
+    image: {
+      src: "/images/homepage/home-company-overview.webp",
+      alt: "GENZ DIGITAL engineering workstation displaying integrated system architecture and telemetry dashboards",
+    },
+    verifiedStats: [
+      { value: "06", label: "Core Solutions" },
+      { value: "32", label: "Capabilities" },
+      { value: "08", label: "Sectors Served" },
+      { value: "BD + Global", label: "Delivery Scope" },
+    ],
     paragraphs: [
-      "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions. Modern organizations rarely face purely digital or purely physical challenges — they depend on custom software and AI workflows running on resilient networks, servers, sensors, and security systems.",
-      "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings six specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, infrastructure architects, and physical security integrators.",
+      "GENZ DIGITAL helps businesses build, modernize, and scale mission-critical operations by uniting custom software, applied AI, enterprise networking, data centers, intelligent surveillance, and IoT under one accountable engineering roof.",
+      "Based in Bangladesh and built for both on-site physical infrastructure and remote global software delivery, we eliminate handoff friction between application teams and facility engineers.",
     ],
     pillars: [
       {
@@ -166,80 +176,7 @@ export const homepageContent = {
     ],
   },
 
-  featuredSolutions: [
-    {
-      id: "custom-software",
-      title: "Custom Software Development",
-      summary:
-        "Tailored web portals, enterprise operations platforms, mobile applications, and resilient API ecosystems built for maintainability.",
-      focus: "Web, Mobile & Cloud Platforms",
-      href: "/services/software-development",
-      icon: "code-2",
-    },
-    {
-      id: "ai-automation",
-      title: "AI Automation",
-      summary:
-        "Document processing, intelligent workflow orchestration, and LLM-powered internal tools designed around verifiable business logic.",
-      focus: "Applied AI & Process Automation",
-      href: "/services/ai-automation",
-      icon: "workflow",
-    },
-    {
-      id: "data-center-solutions",
-      title: "Data Center Solutions",
-      summary:
-        "Structured cabling, high-availability server architecture, virtualization, precision cooling, and power continuity for enterprise facilities.",
-      focus: "Core Compute & Power Redundancy",
-      href: "/services/data-center-solutions",
-      icon: "server",
-    },
-    {
-      id: "customized-cctv",
-      title: "Customized CCTV Systems",
-      summary:
-        "Site-engineered IP camera coverage, resilient NVR/VMS storage topologies, and centralized monitoring rooms tailored to facility layouts.",
-      focus: "Enterprise IP Video Surveillance",
-      href: "/services/custom-cctv-solutions",
-      icon: "cctv",
-    },
-    {
-      id: "ai-video-analytics",
-      title: "AI-Powered Video Analytics",
-      summary:
-        "Real-time perimeter intrusion alerts, ANPR vehicle recognition, occupancy insights, and automated safety compliance monitoring.",
-      focus: "Edge & Server Computer Vision",
-      href: "/services/physical-security-surveillance/ai-powered-video-analytics",
-      icon: "scan-eye",
-    },
-    {
-      id: "access-control",
-      title: "Access Control Systems",
-      summary:
-        "Biometric terminals, RFID credentials, turnstile barriers, visitor management, and auditable zone-level physical access policies.",
-      focus: "Biometric, RFID & Gate Control",
-      href: "/services/access-control-systems",
-      icon: "fingerprint",
-    },
-    {
-      id: "iot-automation",
-      title: "IoT Automation",
-      summary:
-        "Industrial telemetry, smart HVAC and lighting automation, environmental sensors, and real-time energy dashboards across sites.",
-      focus: "Smart Buildings & Industrial Telemetry",
-      href: "/services/iot-solutions",
-      icon: "cpu",
-    },
-    {
-      id: "cybersecurity",
-      title: "Cybersecurity",
-      summary:
-        "Network segmentation, vulnerability assessments, security hardening, compliance advisory, and resilient access governance.",
-      focus: "Architecture Hardening & Advisory",
-      href: "/services/cybersecurity",
-      icon: "shield-check",
-    },
-  ] satisfies readonly FeaturedSolutionItem[],
+  featuredSolutions: featuredSolutionsConfig,
 
   whyChoose: [
     {
@@ -282,67 +219,99 @@ export const homepageContent = {
 
   industries: [
     {
-      title: "Corporate & Commercial",
+      title: "Corporate & Enterprise",
       summary:
-        "Enterprise software, structured office networks, smart meeting environments, and biometric access control.",
+        "Enterprise software, structured office networks, smart rooms, and biometric access control.",
       focusAreas: "Enterprise IT, Access & BMS",
       href: "/industries/corporate-business",
+      image: {
+        src: "/images/industries/industry-corporate.webp",
+        alt: "Modern corporate enterprise office headquarters with smart lighting and glass access control",
+      },
       icon: "building-2",
     },
     {
       title: "Manufacturing",
       summary:
-        "Factory floor telemetry, production software, perimeter CCTV, safety video analytics, and industrial networking.",
-      focusAreas: "Industrial IoT, Vision & OT Security",
+        "Factory floor telemetry, production software, perimeter CCTV, safety vision, and industrial networking.",
+      focusAreas: "Industrial IoT & Vision",
       href: "/industries/manufacturing",
+      image: {
+        src: "/images/industries/industry-manufacturing.webp",
+        alt: "Automated industrial manufacturing floor with overhead safety vision and IoT control cabinets",
+      },
       icon: "factory",
     },
     {
       title: "Education",
       summary:
-        "Campus-wide connectivity, digital administration portals, smart classrooms, and centralized campus surveillance.",
-      focusAreas: "Campus Networks & Digital Portals",
+        "Campus-wide fiber connectivity, digital administration portals, smart labs, and campus surveillance.",
+      focusAreas: "Campus Networks & Portals",
       href: "/industries/education",
+      image: {
+        src: "/images/industries/industry-education.webp",
+        alt: "Structured campus IT infrastructure and enterprise network environment for educational institutions",
+      },
       icon: "graduation-cap",
     },
     {
       title: "Healthcare",
       summary:
-        "High-availability infrastructure, secure clinical portals, environmental monitoring, and controlled facility access.",
+        "High-availability hospital infrastructure, clinical portals, environmental sensors, and zoned access.",
       focusAreas: "Resilient IT & Controlled Zones",
       href: "/industries/healthcare",
+      image: {
+        src: "/images/industries/industry-healthcare.webp",
+        alt: "Modern smart hospital clinical corridor and digital nursing telemetry workstation",
+      },
       icon: "heart-pulse",
     },
     {
-      title: "Retail & Shopping Centers",
+      title: "Retail & E-commerce",
       summary:
-        "Multi-branch software, intelligent video analytics, parking and gate management, and resilient point-of-sale networks.",
+        "Multi-branch commerce software, people-counting analytics, gate control, and resilient POS networks.",
       focusAreas: "Video Analytics & Branch IT",
       href: "/industries/retail",
+      image: {
+        src: "/images/industries/industry-retail.webp",
+        alt: "Commercial retail security monitoring and multi-branch IP surveillance environment",
+      },
       icon: "shopping-bag",
     },
     {
-      title: "Banking & Financial Services",
+      title: "Banking & Finance",
       summary:
-        "Hardened network architecture, security assessments, data center resilience, and vault-grade physical access integration.",
-      focusAreas: "Cybersecurity, Data Centers & Access",
+        "Segmented branch and HQ networks, high-availability data centers, enterprise software, and MFA access.",
+      focusAreas: "Data Centers, Networks & Access",
       href: "/industries/banking-finance",
+      image: {
+        src: "/images/industries/industry-banking.webp",
+        alt: "Modern financial headquarters glass lobby with biometric access turnstiles",
+      },
       icon: "landmark",
     },
     {
-      title: "Government & Public Infrastructure",
+      title: "Government & Public",
       summary:
-        "Large-scale surveillance command centers, secure data infrastructure, digital service portals, and technical consultancy.",
+        "Surveillance command centers, resilient data infrastructure, digital portals, and facility telemetry.",
       focusAreas: "Command Centers & Public Systems",
       href: "/industries/government",
+      image: {
+        src: "/images/industries/industry-government.webp",
+        alt: "Modern civic infrastructure and public operations monitoring command center",
+      },
       icon: "building",
     },
     {
       title: "Smart Buildings",
       summary:
-        "Unified BMS automation, energy and air-quality telemetry, IP intercoms, turnstiles, and centralized facility dashboards.",
+        "Unified BMS automation, energy and air-quality telemetry, turnstiles, and facility dashboards.",
       focusAreas: "IoT BMS, Energy & Security",
       href: "/industries/smart-buildings",
+      image: {
+        src: "/images/industries/industry-smart-buildings.webp",
+        alt: "Modern commercial smart tower exterior at twilight with integrated BMS automation",
+      },
       icon: "layers",
     },
   ] satisfies readonly IndustryItem[],
@@ -395,8 +364,8 @@ export const homepageContent = {
       ],
     },
     {
-      category: "Security, IoT & Cybersecurity",
-      subtitle: "Physical security protocols, telemetry standards, and assurance tools",
+      category: "Physical Security & IoT Automation",
+      subtitle: "Surveillance protocols, biometric controllers, and telemetry standards",
       items: [
         "ONVIF IP Surveillance",
         "Enterprise VMS Platforms",
@@ -404,8 +373,8 @@ export const homepageContent = {
         "ANPR Gate Integration",
         "MQTT & Modbus",
         "BACnet / BMS Gateways",
-        "Zero-Trust Access Design",
-        "Vulnerability & Audit Tooling",
+        "Role-Based Access Control",
+        "Environmental & Energy Telemetry",
       ],
     },
   ] satisfies readonly TechnologyGroup[],
@@ -416,7 +385,11 @@ export const homepageContent = {
       title: "Unified Industrial Surveillance, Access & Telemetry Architecture",
       sector: "Manufacturing & Industrial",
       summary:
-        "A reference deployment blueprint uniting perimeter IP CCTV with edge video analytics, biometric shift-gate access control, and real-time power and environmental IoT monitoring inside one operator dashboard.",
+        "Reference blueprint uniting perimeter IP CCTV with edge video analytics, biometric shift-gate access, and real-time power and environmental IoT monitoring.",
+      image: {
+        src: "/images/solutions/solution-physical-security.webp",
+        alt: "Centralized industrial surveillance control room and biometric access architecture preview",
+      },
       architectureHighlights: [
         "Segmented OT/IT fiber backbone with dedicated security VLAN",
         "Biometric turnstiles synced with workforce operations software",
@@ -424,7 +397,7 @@ export const homepageContent = {
       ],
       divisions: [
         "Physical Security & Surveillance",
-        "IoT & Smart Automation",
+        "IoT & Smart Systems",
         "Software Engineering",
       ],
       href: "/portfolio/centralized-industrial-perimeter-cctv-and-command-room",
@@ -434,7 +407,11 @@ export const homepageContent = {
       title: "Enterprise Operations Portal & AI Document Automation Suite",
       sector: "Corporate & Financial Operations",
       summary:
-        "A demonstration platform combining a role-based Next.js enterprise portal with structured AI document extraction, human-in-the-loop review queues, and complete audit trails.",
+        "Demonstration platform pairing a role-based Next.js enterprise portal with structured AI document extraction, human-in-the-loop review, and audit trails.",
+      image: {
+        src: "/images/solutions/solution-ai-automation.webp",
+        alt: "Enterprise AI document extraction pipeline and workflow portal visualization",
+      },
       architectureHighlights: [
         "Strict TypeScript web platform with granular role permissions",
         "Deterministic validation layer over AI document extraction",
@@ -443,7 +420,7 @@ export const homepageContent = {
       divisions: [
         "Software Engineering",
         "AI & Intelligent Automation",
-        "Cybersecurity & IT Consultancy",
+        "IT Infrastructure & Networking",
       ],
       href: "/portfolio/ai-document-extraction-and-approval-pipeline",
     },
@@ -452,16 +429,20 @@ export const homepageContent = {
       title: "High-Availability Corporate Data Center & Smart Building Core",
       sector: "Commercial Headquarters",
       summary:
-        "A reference infrastructure architecture pairing redundant server racks, structured fiber distribution, precision cooling telemetry, and smart HVAC/lighting automation under hardened network governance.",
+        "Reference infrastructure pairing redundant server racks, optical fiber distribution, rack thermal telemetry, and smart HVAC/lighting automation.",
+      image: {
+        src: "/images/solutions/solution-data-center.webp",
+        alt: "High-availability enterprise data center aisle and smart building telemetry core",
+      },
       architectureHighlights: [
         "Redundant power, cooling, and core switching architecture",
         "Continuous rack temperature, humidity, and energy telemetry",
-        "Hardened firewall policies and remote management isolation",
+        "Segmented VLAN policies and isolated server management",
       ],
       divisions: [
-        "IT Infrastructure & Data Center",
-        "IoT & Smart Automation",
-        "Cybersecurity & IT Consultancy",
+        "Data Center Solutions",
+        "IoT & Smart Systems",
+        "Physical Security & Surveillance",
       ],
       href: "/portfolio/high-availability-corporate-server-room-and-datacenter-core",
     },
@@ -472,43 +453,31 @@ export const homepageContent = {
       step: "01",
       title: "Discovery",
       description:
-        "Assess business objectives, existing infrastructure, facility conditions, and compliance or operational constraints.",
+        "Audit business goals, existing software, site conditions, network capacity, and operational constraints.",
     },
     {
       step: "02",
       title: "Planning",
       description:
-        "Define technical scope, bill of materials or architecture roadmap, security boundaries, milestones, and acceptance criteria.",
+        "Define architecture blueprints, bill of materials, security boundaries, milestones, and acceptance criteria.",
     },
     {
       step: "03",
-      title: "Design",
+      title: "Engineering",
       description:
-        "Produce UX flows, system schemas, network topologies, rack elevations, camera coverage maps, and integration specs.",
+        "Build typed software modules, calibrate AI pipelines, stage servers/switches, and prepare IoT gateways.",
     },
     {
       step: "04",
-      title: "Development",
+      title: "Implementation",
       description:
-        "Build clean software modules, configure AI models, stage servers and network hardware, and prepare edge/IoT firmware.",
+        "Deploy, integrate across layers, execute load/failover QA, and complete structured site commissioning.",
     },
     {
       step: "05",
-      title: "Integration",
+      title: "Support",
       description:
-        "Connect software platforms, AI pipelines, physical security controllers, IoT gateways, and core infrastructure into one cohesive system.",
-    },
-    {
-      step: "06",
-      title: "Testing",
-      description:
-        "Execute functional QA, load and failover validation, physical coverage verification, and security posture checks.",
-    },
-    {
-      step: "07",
-      title: "Deployment",
-      description:
-        "Roll out smoothly into production with handover documentation, team onboarding, and agreed post-deployment support where scoped.",
+        "Deliver as-built documentation, team onboarding, and structured ongoing support where scoped.",
     },
   ] satisfies readonly ProcessStage[],
 
@@ -544,35 +513,43 @@ export const homepageContent = {
       },
       {
         code: "CROSS-CUTTING",
-        title: "Cybersecurity & IT Governance",
-        elements: "VLAN segmentation, encrypted transport, access control & audit readiness",
-        role: "Secures every digital endpoint, server rack, camera, and sensor across all layers.",
+        title: "Unified Systems Architecture & Governance",
+        elements: "VLAN segmentation, encrypted transport, role-based access & documentation",
+        role: "Keeps every application, server rack, camera, and sensor cleanly integrated across all layers.",
       },
     ] satisfies readonly IntegratedLayer[],
     scenarioTitle: "How It Works Together in Practice",
     scenarioDescription:
-      "Consider an enterprise headquarters or manufacturing campus: fiber networking and redundant servers (Infrastructure) carry isolated streams from IP cameras and biometric gates (Physical Security) alongside power and temperature sensors (IoT). AI analytics detect anomalies in real time and surface unified alerts inside a custom operations web portal (Software & AI) — all protected by segmented network policies (Cybersecurity).",
+      "Consider an enterprise headquarters or manufacturing campus: fiber networking and redundant servers (Infrastructure) carry isolated streams from IP cameras and biometric gates (Physical Security) alongside power and temperature sensors (IoT). AI analytics detect anomalies in real time and surface unified alerts inside a custom operations web portal (Software & AI) — all engineered to interoperate on clean, segmented network topologies.",
   },
 
   insights: [
     {
       slug: "unified-software-and-infrastructure-architecture",
-      category: "Architecture",
+      category: "Software & Architecture",
       readingTime: "6 min read",
       title:
         "Why Enterprise Digital Transformation Fails When Software and Infrastructure Are Planned Separately",
       excerpt:
-        "How aligning application architecture, structured networking, and security boundaries during discovery prevents costly rework after deployment.",
+        "How aligning application architecture, structured networking, and VLAN boundaries during discovery prevents costly rework.",
+      image: {
+        src: "/images/solutions/solution-software-engineering.webp",
+        alt: "Enterprise software platform and infrastructure architecture visualization",
+      },
       href: "/blog/unified-software-and-infrastructure-architecture",
     },
     {
       slug: "ai-video-analytics-on-enterprise-cctv",
-      category: "AI & Security",
+      category: "AI & Surveillance",
       readingTime: "5 min read",
       title:
         "Practical Computer Vision: Adding AI Video Analytics to Commercial & Industrial CCTV Networks",
       excerpt:
-        "Evaluating camera placement, edge versus server inference, storage sizing, and bandwidth requirements for reliable video analytics.",
+        "Evaluating camera placement, edge versus server inference, storage sizing, and bandwidth for reliable video analytics.",
+      image: {
+        src: "/images/solutions/solution-physical-security.webp",
+        alt: "Enterprise IP CCTV control room with AI video analytics overlays",
+      },
       href: "/blog/ai-video-analytics-on-enterprise-cctv",
     },
     {
@@ -582,7 +559,11 @@ export const homepageContent = {
       title:
         "Core Principles for Resilient On-Premise Server Rooms and Data Center Readiness in Bangladesh",
       excerpt:
-        "Power continuity, thermal management, structured cabling discipline, and environmental telemetry essentials for mission-critical facilities.",
+        "Power continuity, thermal management, structured cabling discipline, and environmental telemetry for critical facilities.",
+      image: {
+        src: "/images/solutions/solution-data-center.webp",
+        alt: "Resilient enterprise server room and high-availability data center corridor",
+      },
       href: "/blog/designing-resilient-sme-and-enterprise-server-rooms",
     },
   ] satisfies readonly InsightArticlePreview[],
@@ -591,7 +572,7 @@ export const homepageContent = {
     {
       question: "What types of organizations does GENZ DIGITAL work with?",
       answer:
-        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure, physical security, IoT, or cybersecurity consultancy.",
+        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure, physical security, and IoT solutions.",
     },
     {
       question:
@@ -603,7 +584,7 @@ export const homepageContent = {
       question:
         "How does GENZ DIGITAL handle both Bangladesh-based and international projects?",
       answer:
-        "For software engineering, AI automation, cloud architecture, and cybersecurity consultancy, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
+        "For software engineering, AI automation, and cloud architecture, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
     },
     {
       question:
@@ -613,9 +594,9 @@ export const homepageContent = {
     },
     {
       question:
-        "How do you approach cybersecurity and confidentiality during engagements?",
+        "How do you approach data protection and confidentiality during engagements?",
       answer:
-        "Security is embedded into architecture from the beginning — including network segmentation, least-privilege access design, encrypted data transport, and hardened configurations. Confidentiality agreements and controlled access protocols are followed throughout discovery and delivery.",
+        "Clean architecture practices — including network segmentation, least-privilege access design, encrypted data transport, and controlled configurations — are built into our software and infrastructure implementations. Confidentiality agreements and controlled access protocols are followed throughout discovery and delivery.",
     },
     {
       question:

@@ -31,7 +31,7 @@ export const softwareDevelopmentContent: ServiceLandingPageContent = {
       "On-Premise or Cloud Deployment Architecture",
     ],
     visual: {
-      src: "/images/homepage/division-software.jpg",
+      src: "/images/solutions/solution-software-engineering.webp",
       alt: "GENZ DIGITAL custom enterprise software architecture visualization",
       captionTitle: "Domain-Driven Enterprise Engineering",
       captionSubtitle: "Clean Architecture • Role Governance • Auditable Data Models",
@@ -386,12 +386,12 @@ export const softwareDevelopmentContent: ServiceLandingPageContent = {
         serviceSlug: "mobile-app-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "security-assessment",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "cloud-infrastructure",
       },
     ],
   },

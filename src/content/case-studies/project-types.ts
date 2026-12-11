@@ -23,7 +23,7 @@ export const caseStudyProjectTypes: readonly CaseStudyProjectType[] = [
     shortLabel: "Data Center",
     description:
       "On-premise server rooms, redundant compute and storage racks, power/cooling coordination, and telemetry.",
-    divisionSlug: "it-infrastructure-data-center",
+    divisionSlug: "it-infrastructure-networking",
   },
   {
     slug: "enterprise-network-infrastructure",
@@ -31,7 +31,7 @@ export const caseStudyProjectTypes: readonly CaseStudyProjectType[] = [
     shortLabel: "Enterprise Network",
     description:
       "Multi-building optical fiber backbones, structured Cat6A cabling, enterprise Wi-Fi, and VLAN security.",
-    divisionSlug: "it-infrastructure-data-center",
+    divisionSlug: "it-infrastructure-networking",
   },
   {
     slug: "customized-cctv-integration",

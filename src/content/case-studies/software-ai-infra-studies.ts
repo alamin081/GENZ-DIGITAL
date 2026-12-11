@@ -19,7 +19,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     summary:
       "Reference technical case study detailing how a multi-branch enterprise replaces manual email and spreadsheet workflows with a role-governed TypeScript, Next.js, and PostgreSQL operations platform.",
     publishedAt: "2026-12-01",
-    services: ["software-engineering", "cybersecurity-it-consultancy"],
+    services: ["software-engineering", "it-infrastructure-networking"],
     seo: {
       title:
         "Custom Multi-Branch Business Software Architecture (Demo Case Study)",
@@ -569,7 +569,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
           "Reference visual representing operator review queues and audit workflows.",
       },
       {
-        src: "/images/homepage/division-cybersecurity.jpg",
+        src: "/images/services/infra-network.jpg",
         alt: "Private deployment boundaries and encrypted enterprise data governance visual",
         title: "Data Confidentiality Boundaries",
         caption:
@@ -610,7 +610,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     summary:
       "Reference technical case study detailing rack elevation engineering, redundant virtualization and SAN/NAS storage, dual-path UPS/cooling coordination, and continuous environmental telemetry.",
     publishedAt: "2026-12-01",
-    services: ["it-infrastructure-data-center", "iot-smart-automation"],
+    services: ["it-infrastructure-networking", "iot-smart-automation"],
     seo: {
       title:
         "On-Premise Corporate Data Center Implementation (Demo Case Study)",
@@ -888,15 +888,15 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     ],
     relatedServices: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "infrastructure-monitoring",
       },
     ],
@@ -920,10 +920,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     summary:
       "Reference technical case study detailing single-mode fiber rings, structured Cat6A cabling, high-density wireless planning, VLAN/firewall segmentation, and SNMP health monitoring.",
     publishedAt: "2026-12-01",
-    services: [
-      "it-infrastructure-data-center",
-      "cybersecurity-it-consultancy",
-    ],
+    services: ["it-infrastructure-networking"],
     seo: {
       title:
         "Enterprise Campus Network Infrastructure Architecture (Demo Case Study)",
@@ -1187,7 +1184,7 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
           "Reference visual representing redundant core distribution cabinets.",
       },
       {
-        src: "/images/homepage/division-cybersecurity.jpg",
+        src: "/images/services/infra-network.jpg",
         alt: "VLAN segmentation and perimeter firewall security boundaries visualization",
         title: "Segmented VLAN Policies",
         caption:
@@ -1196,16 +1193,16 @@ export const softwareAiInfraCaseStudies: readonly CaseStudyDetail[] = [
     ],
     relatedServices: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "infrastructure-monitoring",
       },
     ],
   },

@@ -3,7 +3,7 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const itInfrastructureContent: InfrastructurePageContent = {
   slug: "it-infrastructure",
   canonicalPath: "/services/it-infrastructure",
-  divisionSlug: "it-infrastructure-data-center",
+  divisionSlug: "it-infrastructure-networking",
   divisionTitle: "IT Infrastructure & Data Center",
   breadcrumbLabel: "IT Infrastructure",
   seo: {
@@ -30,7 +30,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
       "Low-Disruption Infrastructure Upgrades",
     ],
     visual: {
-      src: "/images/services/infra-enterprise.jpg",
+      src: "/images/solutions/solution-it-networking.webp",
       alt: "Modern enterprise IT equipment room with structured server cabinets and patch panels",
       captionTitle: "Standardized Enterprise IT Foundations",
       captionSubtitle: "Planning • Hardware-Software Integration • Monitoring • Upgrades",
@@ -402,7 +402,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
         question:
           "Can you coordinate our IT infrastructure with our software applications and CCTV/access systems?",
         answer:
-          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure, physical security, and cybersecurity, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
+          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure, physical security, and IoT automation, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
       },
       {
         question:
@@ -421,31 +421,31 @@ export const itInfrastructureContent: InfrastructurePageContent = {
     eyebrow: "Related Infrastructure & Security Services",
     title: "Complete Your Enterprise Infrastructure Stack",
     description:
-      "Explore specialized data center, networking, cloud, and cybersecurity capabilities.",
+      "Explore specialized data center, networking, cloud, and monitoring capabilities.",
     refs: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "infrastructure-security",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "server-storage-solutions",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "it-consultancy",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "infrastructure-monitoring",
       },
     ],
   },

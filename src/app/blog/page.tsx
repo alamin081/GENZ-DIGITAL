@@ -23,14 +23,14 @@ export const metadata: Metadata = createPageMetadata({
   title:
     "Engineering Blog & Insights — Software, AI, Infrastructure, Security & IoT",
   description:
-    "Original, practical engineering articles from GENZ DIGITAL covering enterprise software, AI automation, computer vision, video analytics, data centers, networking, CCTV, access control, IoT, and cybersecurity.",
+    "Original, practical engineering articles from GENZ DIGITAL covering enterprise software, AI automation, computer vision, video analytics, data centers, networking, CCTV, access control, and IoT.",
   path: "/blog",
   keywords: [
     "GENZ DIGITAL blog",
     "software engineering insights Bangladesh",
     "AI automation and computer vision articles",
     "data center and IT infrastructure guides",
-    "CCTV access control and cybersecurity blog",
+    "CCTV access control and IoT engineering blog",
   ],
 });
 
@@ -116,7 +116,7 @@ export default function BlogPage() {
             <p className="mt-5 max-w-xl text-base leading-relaxed text-surface-dark-muted sm:text-lg">
               Original technical notes from GENZ DIGITAL&apos;s engineers across
               software, applied AI, video analytics, data centers, networking,
-              physical security, IoT, and cybersecurity — focused on solving
+              physical security, and IoT — focused on solving
               real customer problems rather than buzzwords.
             </p>
 
@@ -133,7 +133,7 @@ export default function BlogPage() {
                 size="lg"
                 className="border-surface-dark-border bg-transparent text-surface-dark-foreground hover:bg-white/10 hover:text-surface-dark-foreground"
               >
-                <a href="#blog-categories">Explore 12 Categories</a>
+                <a href="#blog-categories">Explore {blogCategories.length} Categories</a>
               </Button>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function BlogPage() {
         <BlogIndexBrowser categories={blogCategories} posts={posts} />
       </Section>
 
-      {/* 3. All 12 Crawlable Blog Category Pages */}
+      {/* 3. All Crawlable Blog Category Pages */}
       <Section
         id="blog-categories"
         surface="subtle"
@@ -238,7 +238,7 @@ export default function BlogPage() {
       >
         <SectionHeader
           eyebrow="Editorial Topics"
-          title="Browse All Twelve Engineering Categories"
+          title="Browse All Eleven Engineering Categories"
           description="Dedicated topic archives organized across GENZ DIGITAL's core software, AI, infrastructure, security, IoT, and advisory domains."
           titleId="blog-categories-heading"
           className="mb-10"

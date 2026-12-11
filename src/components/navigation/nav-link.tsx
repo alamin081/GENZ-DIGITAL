@@ -31,19 +31,17 @@ export function NavLink({
       href={href}
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
+      data-active={isActive ? "true" : "false"}
       className={cn(
-        "relative inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        isActive
-          ? "text-foreground"
-          : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
+        "genz-nav-link relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82977E] xl:px-3.5 xl:text-[15px]",
         className,
       )}
     >
-      {children}
+      <span>{children}</span>
       {isActive ? (
         <span
           aria-hidden="true"
-          className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-brand"
+          className="genz-nav-indicator absolute right-3 bottom-0.5 left-3 h-[1.5px] rounded-full"
         />
       ) : null}
     </Link>

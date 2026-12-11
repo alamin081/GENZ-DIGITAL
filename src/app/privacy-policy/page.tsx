@@ -19,7 +19,7 @@ const PRIVACY_SECTIONS = [
     id: "scope",
     title: "1. Scope & Overview",
     paragraphs: [
-      "This Privacy Policy describes how GENZ DIGITAL handles information when you visit our corporate website or submit a project consultation inquiry. GENZ DIGITAL is a Bangladesh-based technology engineering company working across software, AI, IT infrastructure, data center solutions, physical security, IoT, and cybersecurity.",
+      "This Privacy Policy describes how GENZ DIGITAL handles information when you visit our corporate website or submit a project consultation inquiry. GENZ DIGITAL is a Bangladesh-based technology engineering company working across software, AI, IT infrastructure, data center solutions, physical security, and IoT.",
       "This public corporate website is built as a lightweight static web application without a visitor account system, backend user database, or third-party advertising trackers.",
     ],
   },

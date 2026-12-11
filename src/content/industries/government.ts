@@ -32,7 +32,7 @@ export const governmentIndustry: IndustryDetailContent = {
     subtitle:
       "Public institutions, municipalities, utilities, and statutory bodies require transparent, accessible digital services backed by durable on-premise infrastructure, clean documentation, and lawful, accountable facility monitoring.",
     visual: {
-      src: "/images/services/security-control-room.jpg",
+      src: "/images/industries/industry-government.webp",
       alt: "Modern institutional operations and monitoring control room with structured architectural consoles",
       captionTitle: "Accountable Public-Sector Engineering",
       captionSubtitle: "Digital Portals • Sovereign Local Hosting • Telemetry • Integrated Security",
@@ -139,7 +139,7 @@ export const governmentIndustry: IndustryDetailContent = {
     refs: [
       { divisionSlug: "software-engineering", serviceSlug: "web-development" },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       { divisionSlug: "iot-smart-automation", serviceSlug: "iot-solutions" },
@@ -148,12 +148,12 @@ export const governmentIndustry: IndustryDetailContent = {
         serviceSlug: "customized-cctv-solutions",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "it-consultancy",
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "data-center-design-implementation",
       },
     ],
   },
@@ -239,7 +239,7 @@ export const governmentIndustry: IndustryDetailContent = {
     eyebrow: "Government Solutions FAQ",
     title: "Key Questions From Public-Sector Technical Committees",
     description:
-      "Clear answers on open standards, local data hosting, documentation, and consultancy.",
+      "Clear answers on open standards, local data hosting, documentation, and technical scoping.",
     items: [
       {
         question: "Does the institution retain full ownership of source code and infrastructure configs?",
@@ -249,7 +249,7 @@ export const governmentIndustry: IndustryDetailContent = {
       {
         question: "Can GENZ DIGITAL assist with technical specifications before formal procurement?",
         answer:
-          "Yes. Through our IT Consultancy practice we provide vendor-neutral infrastructure assessments, capacity sizing, and architecture blueprints.",
+          "Yes. During Discovery and Planning we provide vendor-neutral infrastructure sizing, network topology diagrams, and architecture blueprints before full procurement.",
       },
       {
         question: "Can all public portals and monitoring platforms be hosted locally in Bangladesh?",
@@ -269,7 +269,7 @@ export const governmentIndustry: IndustryDetailContent = {
     description:
       "Connect with GENZ DIGITAL's engineering leads to discuss open-standards architecture and technical scoping.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore IT Consultancy",
-    secondaryHref: "/services/it-consultancy",
+    secondaryLabel: "Explore IT Infrastructure",
+    secondaryHref: "/services/it-infrastructure",
   },
 };

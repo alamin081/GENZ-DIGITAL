@@ -30,7 +30,7 @@ export const customCctvSolutionsContent: PhysicalSecurityPageContent = {
       "Privacy-Conscious AI Video Analytics Integration",
     ],
     visual: {
-      src: "/images/services/security-control-room.jpg",
+      src: "/images/solutions/solution-physical-security.webp",
       alt: "Minimalist modern enterprise surveillance control room with dark architectural video wall and consoles",
       captionTitle: "Bespoke Surveillance & Software Convergence",
       captionSubtitle: "Multi-Site VMS • Custom Dashboards • API Bridges • AI Analytics",
@@ -524,7 +524,7 @@ export const customCctvSolutionsContent: PhysicalSecurityPageContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
     ],

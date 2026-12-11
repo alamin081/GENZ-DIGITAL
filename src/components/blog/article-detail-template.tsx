@@ -416,7 +416,7 @@ export function ArticleDetailTemplate({
           </h2>
           <p className="mt-4 text-base leading-relaxed text-surface-dark-muted sm:text-lg">
             Speak directly with GENZ DIGITAL&apos;s multidisciplinary team across
-            software, AI, infrastructure, security, IoT, and cybersecurity.
+            software, AI, IT infrastructure, physical security, and IoT.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

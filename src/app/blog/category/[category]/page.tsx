@@ -211,7 +211,7 @@ export default async function BlogCategoryPage({
         </div>
       </Section>
 
-      {/* 3. All 12 Category Navigation Strip */}
+      {/* 3. All Category Navigation Strip */}
       <Section
         surface="subtle"
         spacing="compact"
@@ -224,7 +224,7 @@ export default async function BlogCategoryPage({
               id="category-switcher-heading"
               className="text-lg font-semibold text-foreground"
             >
-              Explore All 12 Blog Categories
+              Explore All {blogCategories.length} Blog Categories
             </h2>
             <ActionLink href="/blog" withArrow size="sm">
               Back to Blog Home

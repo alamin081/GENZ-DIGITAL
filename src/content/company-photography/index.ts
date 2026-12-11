@@ -242,9 +242,9 @@ export const companyPhotographyContent = {
 
   engineeringGallery: {
     eyebrow: "Engineering Environment Gallery",
-    title: "Inside Six Specialized Engineering Practices",
+    title: "Inside Our Specialized Engineering Practices",
     description:
-      "Authentic work-in-progress documentation across software codebases, AI testing, structured cabling, server room deployments, IoT benches, and security hardening. Real field and lab photos are added strictly as captured and authorized.",
+      "Authentic work-in-progress documentation across software codebases, AI testing, structured cabling, server room deployments, IoT benches, and physical security integration. Real field and lab photos are added strictly as captured and authorized.",
     items: [
       {
         id: "env-software",
@@ -332,19 +332,19 @@ export const companyPhotographyContent = {
         },
       },
       {
-        id: "env-cybersecurity",
-        code: "SEC 06",
-        domain: "Cybersecurity",
-        title: "Network Segmentation, Hardening & Posture Audits",
+        id: "env-physical-security",
+        code: "FIELD 06",
+        domain: "Physical Security & CCTV",
+        title: "IP Surveillance, Access Control & Command Integration",
         summary:
-          "Firewall rule verification, OT/IT VLAN isolation, Linux server hardening, and access-control security reviews.",
-        scopeTag: "Hardening & Assurance",
-        icon: "lock",
-        serviceHref: "/services/cybersecurity",
+          "ONVIF IP camera bench testing, NVR/VMS RAID storage configuration, biometric terminal integration, and control room calibration.",
+        scopeTag: "Surveillance & Access Control",
+        icon: "shield-alert",
+        serviceHref: "/services/cctv-solutions",
         accent: "emerald",
         photo: null,
         uploadSpec: {
-          targetPath: "public/images/engineering/env-cybersecurity.jpg",
+          targetPath: "public/images/engineering/env-physical-security.jpg",
           recommendedSize: "1600 × 900 px (16:9 Landscape)",
         },
       },

@@ -10,64 +10,77 @@
  * ============================================================================ */
 
 :root {
-  /* Brand Palette — Core Identity (Harmonized with Official GENZ DIGITAL Logo) */
-  --brand-navy-950: oklch(0.145 0.04 258);   /* #04152E — Obsidian Command */
-  --brand-navy-900: oklch(0.215 0.068 258);  /* #062750 — Official GENZ Deep Navy */
-  --brand-navy-800: oklch(0.27 0.064 258);   /* #0F3466 — Elevated Navy */
-  --brand-cobalt-700: oklch(0.45 0.175 258); /* #1D4ED8 — Deep Cobalt Hover */
-  --brand-cobalt-600: oklch(0.51 0.195 258); /* #2563EB — Precision Cobalt */
-  --brand-cobalt-500: oklch(0.6 0.18 256);   /* #3B82F6 — Luminous Cobalt (Dark Surface) */
-  --brand-cobalt-100: oklch(0.94 0.028 252); /* #E7EFFD — Cobalt Tint */
-  --brand-cobalt-50: oklch(0.975 0.012 252); /* #F4F8FE — Subtle Brand Wash */
+  /* Brand Palette — Unified GENZ DIGITAL Enterprise Architecture */
+  --brand-navy-950: #111a16; /* Deep Graphite — Obsidian Command */
+  --brand-navy-900: #16221d; /* Elevated Graphite */
+  --brand-navy-800: #1d2d26; /* Subtle Surface Graphite */
+  --brand-cobalt-700: #42212b; /* Deep Burgundy Hover */
+  --brand-cobalt-600: #542c38; /* Brand Burgundy Accent */
+  --brand-cobalt-500: #19c875; /* Emerald Green (#19C875) Dark-Surface Accent */
+  --brand-cobalt-100: #e8e9df; /* Soft Green Tint */
+  --brand-cobalt-50: #f3f4ee; /* Subtle Warm Surface Wash */
 
-  /* Domain Accents — Official Logo Emerald & Telemetry Cyan */
-  --accent-cyan-600: oklch(0.56 0.135 232);    /* #0284C7 — AI / Telemetry / Fiber */
-  --accent-cyan-400: oklch(0.76 0.125 228);    /* #38BDF8 — Dark-band Signal Cyan */
-  --accent-emerald-600: oklch(0.46 0.145 153);  /* Deep Emerald — >= 5.4:1 WCAG AA on light & tint surfaces */
-  --accent-emerald-400: oklch(0.73 0.155 152);  /* #22C572 — Dark-band Emerald */
-  --brand-crimson: oklch(0.54 0.22 27);         /* #E21713 — Logo Heritage Dot Accent */
+  /* Domain Accents — Emerald Green & Sage Identity */
+  --accent-cyan-600: #139b5a; /* Deep Accessible Emerald on Light Surfaces */
+  --accent-cyan-400: #19c875; /* Vibrant Emerald Green (#19C875) on Dark Surfaces */
+  --accent-emerald-600: #139b5a; /* WCAG AA Emerald on Warm White */
+  --accent-emerald-400: #19c875; /* Primary Emerald Accent */
+  --brand-crimson: #542c38; /* Corporate Burgundy */
 
   /* Semantic Status Colors (Calibrated for >= 4.5:1 WCAG AA Contrast) */
-  --status-success: var(--accent-emerald-600);
-  --status-success-subtle: oklch(0.955 0.032 153);
-  --status-warning: oklch(0.49 0.14 66);
-  --status-warning-subtle: oklch(0.96 0.035 80);
-  --status-info: oklch(0.48 0.14 236);
-  --status-info-subtle: oklch(0.95 0.025 232);
+  --status-success: #139b5a;
+  --status-success-subtle: #eaf7f0;
+  --status-warning: #8f4f1c;
+  --status-warning-subtle: #fdf5ec;
+  --status-info: #542c38;
+  --status-info-subtle: #f5eef0;
 
-  /* Light Surface Semantic Tokens (shadcn/ui compatible) */
-  --background: oklch(0.992 0.002 250);       /* #FAFBFD — Architectural Porcelain */
-  --foreground: oklch(0.17 0.028 258);        /* #0F172A — Primary Ink */
-  --surface-subtle: oklch(0.964 0.006 252);   /* #F2F5FA — Mineral Alternating Band */
-  --surface-dark: var(--brand-navy-950);      /* #09101E — Obsidian Band */
-  --surface-dark-elevated: var(--brand-navy-900);
-  --surface-dark-foreground: oklch(0.975 0.004 250);
-  --surface-dark-muted: oklch(0.73 0.018 252);
-  --surface-dark-border: oklch(0.32 0.025 256 / 0.55);
+  /* Warm White & Mineral Surfaces (shadcn/ui compatible) */
+  --background: #f9f7f2; /* Warm White Canvas */
+  --foreground: #111a16; /* Deep Graphite Primary Ink */
+  --surface-subtle: #f1f0ea; /* Mineral Warm Alternating Band */
+  --surface-dark: #111a16; /* Deep Graphite Showcase Band */
+  --surface-dark-elevated: #17231e;
+  --surface-dark-foreground: #f9f7f2;
+  --surface-dark-muted: #c6cdc3;
+  --surface-dark-border: rgb(130 151 126 / 0.28);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.028 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.028 258);
+  --card: #ffffff;
+  --card-foreground: #111a16;
+  --popover: #f9f7f2;
+  --popover-foreground: #111a16;
 
-  --primary: var(--brand-navy-900);
-  --primary-foreground: oklch(0.99 0.002 250);
-  --brand: var(--brand-cobalt-600);
-  --brand-foreground: oklch(0.99 0.002 250);
+  --primary: #111a16;
+  --primary-foreground: #f9f7f2;
+  --brand: #542c38;
+  --brand-foreground: #f9f7f2;
 
-  --secondary: oklch(0.952 0.008 252);
-  --secondary-foreground: oklch(0.2 0.03 258);
-  --muted: oklch(0.958 0.007 252);
-  --muted-foreground: oklch(0.45 0.024 256);
-  --accent: var(--brand-cobalt-50);
-  --accent-foreground: var(--brand-cobalt-700);
+  --secondary: #e8e9df;
+  --secondary-foreground: #111a16;
+  --muted: #ecebe4;
+  --muted-foreground: #46534b;
+  --accent: #e8e9df;
+  --accent-foreground: #542c38;
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.9 0.01 252);
-  --border-strong: oklch(0.82 0.014 254);
-  --input: oklch(0.87 0.012 252);
-  --ring: var(--brand-cobalt-600);
+  --border: #e3e1d9;
+  --border-strong: #c9c7bd;
+  --input: #d8d6ce;
+  --ring: #82977e;
+
+  /* GENZ DIGITAL Architectural Glassmorphism Brand Palette */
+  --genz-burgundy: #542c38;
+  --genz-burgundy-hover: #6a3847;
+  --genz-burgundy-deep: #3d1f28;
+  --genz-sage: #82977e;
+  --genz-sage-bright: #95b58f;
+  --genz-soft-green: #e8e9df;
+  --genz-warm-white: #f9f7f2;
+  --genz-deep-forest: #111a16;
+  --genz-deep-graphite: #111a16;
+  --genz-graphite: #1c2520;
+  --genz-charcoal: #0e1512;
 
   /* Radii — Sharp-Refined Enterprise Geometry */
   --radius: 0.5rem; /* 8px default */
@@ -142,6 +155,16 @@
   --color-accent-cyan-bright: var(--accent-cyan-400);
   --color-accent-emerald: var(--accent-emerald-600);
   --color-accent-emerald-bright: var(--accent-emerald-400);
+
+  --color-genz-burgundy: var(--genz-burgundy);
+  --color-genz-burgundy-hover: var(--genz-burgundy-hover);
+  --color-genz-sage: var(--genz-sage);
+  --color-genz-sage-bright: var(--genz-sage-bright);
+  --color-genz-soft-green: var(--genz-soft-green);
+  --color-genz-warm-white: var(--genz-warm-white);
+  --color-genz-deep-forest: var(--genz-deep-forest);
+  --color-genz-graphite: var(--genz-graphite);
+  --color-genz-charcoal: var(--genz-charcoal);
 
   --color-status-success: var(--status-success);
   --color-status-success-subtle: var(--status-success-subtle);
@@ -284,22 +307,22 @@
   /* Architectural Surface Background Patterns */
   .bg-grid-light {
     background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(17 26 22 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(17 26 22 / 0.045) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgb(130 151 126 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(130 151 126 / 0.08) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
   .bg-radial-brand-light {
     background-image: radial-gradient(
       60% 50% at 50% 0%,
-      rgb(37 99 235 / 0.07) 0%,
+      rgb(84 44 56 / 0.07) 0%,
       transparent 75%
     );
   }
@@ -307,8 +330,8 @@
   .bg-radial-brand-dark {
     background-image: radial-gradient(
       65% 55% at 50% 0%,
-      rgb(37 99 235 / 0.22) 0%,
-      rgb(2 132 199 / 0.08) 42%,
+      rgb(25 200 117 / 0.14) 0%,
+      rgb(84 44 56 / 0.16) 44%,
       transparent 75%
     );
   }
@@ -363,6 +386,226 @@
     opacity: 1;
     transform: translate3d(0, 0, 0);
     will-change: auto;
+  }
+
+  /* ==========================================================================
+   * GENZ DIGITAL Homepage Hero Background (Exact Uploaded Asset)
+   * High-quality WebP with lossless PNG fallback via CSS image-set().
+   * Zero blur, zero transform scaling, zero synthetic overlays on desktop/tablet.
+   * ========================================================================== */
+  .genz-hero-bg {
+    background-color: #111a16;
+  }
+
+  .genz-hero-corridor {
+    background-color: #111a16;
+    background-image: url("/images/homepage/hero-datacenter-corridor.png");
+    background-image: image-set(
+      url("/images/homepage/hero-datacenter-corridor.webp") type("image/webp"),
+      url("/images/homepage/hero-datacenter-corridor.png") type("image/png")
+    );
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: none;
+    transform: none;
+  }
+
+  /* ==========================================================================
+   * GENZ DIGITAL Floating Glass Nav at Top -> Solid White Sticky Nav on Scroll
+   * ========================================================================== */
+  .genz-nav-stage {
+    margin-top: 12px;
+    transition: margin-top 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 640px) {
+    .genz-nav-stage {
+      margin-top: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .genz-nav-stage {
+      margin-top: 18px;
+    }
+  }
+
+  .genz-nav-stage[data-scrolled="true"] {
+    margin-top: 10px;
+  }
+
+  .genz-glass-nav {
+    isolation: isolate;
+    border-radius: 42px;
+    border: 1px solid rgb(232 233 223 / 0.22);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.24);
+    background-color: transparent;
+    transition:
+      background-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .genz-glass-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: rgb(12 25 20 / 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+      background-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Scrolled Sticky State: 100% Solid Opaque #FFFFFF — ZERO transparency or blur */
+  .genz-glass-nav[data-scrolled="true"] {
+    background-color: #ffffff;
+    border-color: #e8e5df;
+    box-shadow:
+      0 10px 28px -6px rgb(17 26 22 / 0.14),
+      0 2px 6px -1px rgb(17 26 22 / 0.06);
+  }
+
+  .genz-glass-nav[data-scrolled="true"]::before {
+    background-color: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .genz-glass-nav-track {
+    background: transparent;
+  }
+
+  /* Navigation Link & Services Trigger Dual-State Colors (340ms synchronized) */
+  .genz-nav-link,
+  .genz-services-trigger {
+    color: rgb(249 247 242 / 0.92);
+    background-color: transparent;
+    transition:
+      color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .genz-nav-link:hover,
+  .genz-services-trigger:hover {
+    background-color: rgb(255 255 255 / 0.1);
+    color: #e8e9df;
+  }
+
+  .genz-nav-link[data-active="true"],
+  .genz-services-trigger[data-active="true"] {
+    background-color: rgb(84 44 56 / 0.88);
+    color: #f9f7f2;
+  }
+
+  .genz-nav-indicator {
+    background-color: #e8e9df;
+    transition: background-color 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-nav-link,
+  .genz-glass-nav[data-scrolled="true"] .genz-services-trigger {
+    color: #111a16;
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-nav-link:hover,
+  .genz-glass-nav[data-scrolled="true"] .genz-services-trigger:hover {
+    background-color: rgb(232 233 223 / 0.65);
+    color: #542c38;
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-nav-link[data-active="true"],
+  .genz-glass-nav[data-scrolled="true"] .genz-services-trigger[data-active="true"] {
+    background-color: rgb(84 44 56 / 0.1);
+    color: #542c38;
+    font-weight: 600;
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-nav-indicator {
+    background-color: #542c38;
+  }
+
+  /* Mobile Drawer Trigger Dual-State Colors */
+  .genz-mobile-nav-trigger {
+    border: 1px solid rgb(249 247 242 / 0.25);
+    background-color: rgb(255 255 255 / 0.1);
+    color: #f9f7f2;
+    transition:
+      color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .genz-mobile-nav-trigger:hover {
+    border-color: rgb(130 151 126 / 0.65);
+    background-color: rgb(255 255 255 / 0.18);
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-mobile-nav-trigger {
+    border-color: #e8e5df;
+    background-color: #f9f7f2;
+    color: #111a16;
+  }
+
+  .genz-glass-nav[data-scrolled="true"] .genz-mobile-nav-trigger:hover {
+    border-color: #542c38;
+    background-color: #e8e9df;
+    color: #542c38;
+  }
+
+  .genz-btn-burgundy {
+    background-color: #542c38;
+    border: 1px solid rgb(249 247 242 / 0.24);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.24);
+    transition:
+      transform var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .genz-btn-burgundy:hover {
+    background-color: #633442;
+    border-color: rgb(232 233 223 / 0.38);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 0.32);
+  }
+
+  .genz-glass-solutions-panel {
+    background: linear-gradient(
+      145deg,
+      rgb(17 26 22 / 0.76) 0%,
+      rgb(14 21 18 / 0.68) 100%
+    );
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid rgb(130 151 126 / 0.46);
+    box-shadow:
+      0 24px 54px -14px rgb(0 0 0 / 0.68),
+      inset 0 1px 0 rgb(249 247 242 / 0.18),
+      0 0 36px -14px rgb(130 151 126 / 0.24);
+  }
+
+  .genz-glass-stats-bar {
+    background: linear-gradient(
+      180deg,
+      rgb(22 31 27 / 0.8) 0%,
+      rgb(17 26 22 / 0.86) 100%
+    );
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    border: 1px solid rgb(249 247 242 / 0.22);
+    box-shadow:
+      0 22px 54px -14px rgb(0 0 0 / 0.74),
+      inset 0 1px 0 rgb(249 247 242 / 0.2),
+      0 0 32px -16px rgb(130 151 126 / 0.2);
   }
 
   /* ==========================================================================

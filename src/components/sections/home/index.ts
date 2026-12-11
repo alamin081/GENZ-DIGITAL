@@ -1,3 +1,4 @@
+export { CaseStudiesProofSection } from "./case-studies-proof-section";
 export { CompanyIntroSection } from "./company-intro-section";
 export { DivisionsSection } from "./divisions-section";
 export { FaqSection } from "./faq-section";

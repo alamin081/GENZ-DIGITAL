@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { FaqAccordion } from "@/components/sections/home/faq-accordion";
 import { JsonLd } from "@/components/seo";
+import { NetworkDatacenterSvg } from "@/components/services/diagrams";
 import { ServiceCard } from "@/components/services/service-card";
 import {
   ActionLink,
@@ -255,6 +256,16 @@ export function InfrastructureServiceTemplate({
               </p>
             </Panel>
           ))}
+        </div>
+
+        <div className="mt-12">
+          <NetworkDatacenterSvg
+            variant={
+              content.divisionSlug === "data-center-infrastructure"
+                ? "datacenter"
+                : "network"
+            }
+          />
         </div>
       </Section>
 
@@ -606,7 +617,7 @@ export function InfrastructureServiceTemplate({
             titleId="infra-related-heading"
             action={
               <ActionLink href="/services" withArrow>
-                View all 38 services
+                View all 32 services
               </ActionLink>
             }
             className="mb-10"

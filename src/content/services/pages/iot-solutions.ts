@@ -32,7 +32,7 @@ export const iotSolutionsContent: IotServicePageContent = {
       "OT/IT Segmented Security & Offline Buffering",
     ],
     visual: {
-      src: "/images/homepage/division-iot.jpg",
+      src: "/images/solutions/solution-iot-smart-systems.webp",
       alt: "Finned industrial IoT edge gateway and environmental sensor module mounted on anodized aluminum with emerald and cyan telemetry LEDs",
       captionTitle: "Edge-to-Dashboard Telemetry Engineering",
       captionSubtitle: "Modbus • MQTT (TLS) • Linux Edge Gateways • PostgreSQL & Next.js",
@@ -454,7 +454,7 @@ export const iotSolutionsContent: IotServicePageContent = {
           "No. We specify and integrate proven, standards-compliant third-party industrial sensors, meters, and gateways, focusing our engineering on system architecture, protocol adapters, secure networking, and custom software platforms.",
       },
       {
-        question: "How do you prevent IoT devices from becoming a cybersecurity weakness?",
+        question: "How do you isolate IoT devices from core corporate networks?",
         answer:
           "We isolate field devices onto dedicated OT/IoT VLANs with strict firewall rules, require encrypted authenticated uplinks from gateways, disable unnecessary ports, and govern operator consoles with Role-Based Access Control.",
       },
@@ -483,12 +483,12 @@ export const iotSolutionsContent: IotServicePageContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

@@ -6,9 +6,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  RevealOnScroll,
   Section,
   SectionHeader,
 } from "@/components/ui";
+import { ProcessFlowSvg } from "@/components/sections/home/process-flow-svg";
 import { aboutPageContent } from "@/content/about";
 
 export function AboutProcessAndWhy() {
@@ -28,8 +30,12 @@ export function AboutProcessAndWhy() {
           title={process.title}
           description={process.description}
           titleId="about-process-heading"
-          className="mb-12"
+          className="mb-10"
         />
+
+        <RevealOnScroll className="mb-10">
+          <ProcessFlowSvg />
+        </RevealOnScroll>
 
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {process.stages.map((stage, index) => (

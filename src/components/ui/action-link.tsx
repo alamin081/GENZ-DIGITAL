@@ -13,7 +13,7 @@ const actionLinkVariants = cva(
         primary: "text-foreground hover:text-brand",
         muted: "text-muted-foreground hover:text-foreground",
         inverted:
-          "text-surface-dark-foreground hover:text-accent-cyan-bright focus-visible:ring-offset-surface-dark",
+          "text-surface-dark-foreground hover:text-[#19C875] focus-visible:ring-offset-surface-dark",
         inline:
           "text-brand underline decoration-brand/35 underline-offset-4 hover:decoration-brand",
       },

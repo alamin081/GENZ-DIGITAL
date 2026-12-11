@@ -33,7 +33,7 @@ export const retailIndustry: IndustryDetailContent = {
     subtitle:
       "Modern retail chains and shopping complexes compete on store responsiveness, checkout flow, stock accuracy, and loss deterrence. We unite retail software, privacy-first people counting, resilient branch IT, and executive BI dashboards.",
     visual: {
-      src: "/images/services/security-cctv.jpg",
+      src: "/images/industries/industry-retail.webp",
       alt: "Modern commercial retail corridor with architectural IP dome camera for store security and anonymous footfall analytics",
       captionTitle: "Connected Store Operations & Visitor Flow",
       captionSubtitle: "Retail Software • Anonymous Counting • Queue Insights • BI",
@@ -164,7 +164,7 @@ export const retailIndustry: IndustryDetailContent = {
         serviceSlug: "business-intelligence",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
     ],

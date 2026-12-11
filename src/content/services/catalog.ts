@@ -36,8 +36,8 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   "software-engineering": {
     divisionNumber: "01",
     visual: {
-      src: "/images/homepage/division-software.jpg",
-      alt: "GENZ DIGITAL Software Engineering division architecture visual",
+      src: "/images/solutions/solution-software-engineering.webp",
+      alt: "GENZ DIGITAL enterprise software, ERP, and SaaS dashboard visualization",
     },
     overview:
       "Production-grade web platforms, mobile applications, enterprise portals, and API ecosystems built with strict engineering standards, clean codebases, and long-term maintainability.",
@@ -131,8 +131,8 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   "ai-intelligent-automation": {
     divisionNumber: "02",
     visual: {
-      src: "/images/homepage/division-ai.jpg",
-      alt: "GENZ DIGITAL AI and Intelligent Automation division visual",
+      src: "/images/solutions/solution-ai-automation.webp",
+      alt: "GENZ DIGITAL Artificial Intelligence and workflow automation visualization",
     },
     overview:
       "Applied artificial intelligence engineered for measurable operational impact — from document automation and LLM integration to edge computer vision and executive analytics.",
@@ -221,14 +221,14 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
     ],
   },
 
-  "it-infrastructure-data-center": {
+  "it-infrastructure-networking": {
     divisionNumber: "03",
     visual: {
-      src: "/images/homepage/division-datacenter.jpg",
-      alt: "GENZ DIGITAL IT Infrastructure and Data Center corridor visual",
+      src: "/images/solutions/solution-it-networking.webp",
+      alt: "GENZ DIGITAL enterprise network switches, Cat6A cabling, and optical fiber infrastructure",
     },
     overview:
-      "Resilient physical and virtual IT foundations engineered for continuous operation — covering structured networking, enterprise servers, data center builds, hybrid cloud, and proactive monitoring.",
+      "Resilient enterprise IT networks engineered for continuous operation — covering structured Cat6A and fiber cabling, managed L2/L3 switching, enterprise wireless, VLAN segmentation, and NOC monitoring.",
     services: [
       {
         slug: "it-infrastructure-solutions",
@@ -247,6 +247,51 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
           "enterprise IT modernization",
         ],
       },
+      {
+        slug: "network-infrastructure",
+        dedicatedHref: "/services/network-infrastructure",
+        title: "Network Infrastructure",
+        shortSummary:
+          "Structured Cat6A and fiber-optic cabling, L2/L3 managed switching, redundant routing, and enterprise-grade wireless coverage.",
+        focusTag: "Networking",
+        deliverables: [
+          "Structured fiber & copper cabling implementation",
+          "Core/distribution switching & VLAN segmentation",
+          "High-density enterprise Wi-Fi planning & tuning",
+        ],
+        keywords: [
+          "enterprise network infrastructure Bangladesh",
+          "structured fiber cabling",
+        ],
+      },
+      {
+        slug: "infrastructure-monitoring",
+        title: "Infrastructure Monitoring",
+        shortSummary:
+          "Centralized telemetry, uptime alerting, log aggregation, and capacity visibility across servers, switches, power, and links.",
+        focusTag: "Observability & NOC",
+        deliverables: [
+          "SNMP, server health & bandwidth telemetry dashboards",
+          "Threshold alerting & incident escalation workflows",
+          "Rack power & temperature monitoring integration",
+        ],
+        keywords: [
+          "IT infrastructure monitoring",
+          "NOC observability solutions",
+        ],
+      },
+    ],
+  },
+
+  "data-center-infrastructure": {
+    divisionNumber: "04",
+    visual: {
+      src: "/images/solutions/solution-data-center.webp",
+      alt: "GENZ DIGITAL modern high-availability enterprise data center aisle and server racks",
+    },
+    overview:
+      "High-availability server rooms, precision rack power and cooling, enterprise compute virtualization, SAN/NAS storage arrays, hybrid cloud interconnects, and tested backup recovery.",
+    services: [
       {
         slug: "data-center-design-implementation",
         dedicatedHref: "/services/data-center-solutions",
@@ -281,23 +326,6 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         ],
       },
       {
-        slug: "network-infrastructure",
-        dedicatedHref: "/services/network-infrastructure",
-        title: "Network Infrastructure",
-        shortSummary:
-          "Structured Cat6A and fiber-optic cabling, L2/L3 managed switching, redundant routing, and enterprise-grade wireless coverage.",
-        focusTag: "Networking",
-        deliverables: [
-          "Structured fiber & copper cabling implementation",
-          "Core/distribution switching & VLAN segmentation",
-          "High-density enterprise Wi-Fi planning & tuning",
-        ],
-        keywords: [
-          "enterprise network infrastructure Bangladesh",
-          "structured fiber cabling",
-        ],
-      },
-      {
         slug: "cloud-infrastructure",
         dedicatedHref: "/services/cloud-infrastructure",
         title: "Cloud Infrastructure",
@@ -314,30 +342,14 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
           "hybrid cloud solutions Bangladesh",
         ],
       },
-      {
-        slug: "infrastructure-monitoring",
-        title: "Infrastructure Monitoring",
-        shortSummary:
-          "Centralized telemetry, uptime alerting, log aggregation, and capacity visibility across servers, switches, power, and links.",
-        focusTag: "Observability & NOC",
-        deliverables: [
-          "SNMP, server health & bandwidth telemetry dashboards",
-          "Threshold alerting & incident escalation workflows",
-          "Rack power & temperature monitoring integration",
-        ],
-        keywords: [
-          "IT infrastructure monitoring",
-          "NOC observability solutions",
-        ],
-      },
     ],
   },
 
   "physical-security-surveillance": {
-    divisionNumber: "04",
+    divisionNumber: "05",
     visual: {
-      src: "/images/homepage/division-security.jpg",
-      alt: "GENZ DIGITAL Physical Security and Intelligent Surveillance installation visual",
+      src: "/images/solutions/solution-physical-security.webp",
+      alt: "GENZ DIGITAL security operations control room, IP CCTV video wall, and biometric access gates",
     },
     overview:
       "Site-engineered electronic security uniting enterprise IP CCTV, AI video intelligence, biometric and RFID access control, attendance automation, and centralized security management.",
@@ -523,10 +535,10 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   },
 
   "iot-smart-automation": {
-    divisionNumber: "05",
+    divisionNumber: "06",
     visual: {
-      src: "/images/homepage/division-iot.jpg",
-      alt: "GENZ DIGITAL IoT and Smart Automation edge telemetry visual",
+      src: "/images/solutions/solution-iot-smart-systems.webp",
+      alt: "GENZ DIGITAL Industrial IoT edge gateway and smart building automation visual",
     },
     overview:
       "Connected edge hardware, industrial telemetry, smart building automation, and custom software bridges that turn physical facility signals into real-time operational control.",
@@ -608,116 +620,6 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         keywords: [
           "hardware software integration Bangladesh",
           "custom edge protocol middleware",
-        ],
-      },
-    ],
-  },
-
-  "cybersecurity-it-consultancy": {
-    divisionNumber: "06",
-    visual: {
-      src: "/images/homepage/division-cybersecurity.jpg",
-      alt: "GENZ DIGITAL Cybersecurity and IT Consultancy architecture visual",
-    },
-    overview:
-      "Pragmatic security engineering, network hardening, risk assessments, and strategic IT advisory helping enterprises protect critical assets and modernize with discipline.",
-    services: [
-      {
-        slug: "cybersecurity-solutions",
-        dedicatedHref: "/services/cybersecurity",
-        title: "Cybersecurity Solutions",
-        shortSummary:
-          "Defense-in-depth security controls, identity governance, network segmentation, infrastructure hardening, and monitoring integration for enterprise operations.",
-        focusTag: "Security Engineering",
-        deliverables: [
-          "Network segmentation & least-privilege access architecture",
-          "Server, application & device hardening baselines",
-          "Centralized security logging & risk remediation planning",
-        ],
-        keywords: [
-          "cybersecurity solutions Bangladesh",
-          "enterprise security engineering",
-        ],
-      },
-      {
-        slug: "network-security",
-        title: "Network Security",
-        shortSummary:
-          "Next-generation firewall architecture, VLAN/DMZ segmentation, encrypted VPN connectivity, and intrusion prevention across corporate networks.",
-        focusTag: "Perimeter & Segmentation",
-        deliverables: [
-          "Firewall rule-set hardening & DMZ design",
-          "IT/OT/CCTV/IoT network micro-segmentation",
-          "Secure remote access & branch-to-HQ VPN tunnels",
-        ],
-        keywords: [
-          "network security Bangladesh",
-          "enterprise firewall and VLAN segmentation",
-        ],
-      },
-      {
-        slug: "infrastructure-security",
-        title: "Infrastructure Security",
-        shortSummary:
-          "Hardening servers, virtualization hosts, databases, cloud accounts, and physical security devices against unauthorized access.",
-        focusTag: "System Hardening",
-        deliverables: [
-          "OS, hypervisor & cloud IAM configuration baselines",
-          "Secrets management & encrypted backup isolation",
-          "Hardening for IP cameras, NVRs & IoT gateways",
-        ],
-        keywords: [
-          "infrastructure security services",
-          "server and cloud hardening Bangladesh",
-        ],
-      },
-      {
-        slug: "security-assessment",
-        title: "Security Assessment",
-        shortSummary:
-          "Structured vulnerability assessments, web/API security testing, architecture reviews, and prioritized remediation roadmaps.",
-        focusTag: "Audit & Assurance",
-        deliverables: [
-          "Vulnerability scanning & manual security review",
-          "Risk-prioritized technical remediation reports",
-          "Verification re-testing after control fixes",
-        ],
-        keywords: [
-          "security assessment Bangladesh",
-          "vulnerability assessment and security audit",
-        ],
-      },
-      {
-        slug: "it-consultancy",
-        dedicatedHref: "/services/it-consultancy",
-        title: "IT Consultancy",
-        shortSummary:
-          "Vendor-neutral IT strategy, technology planning, infrastructure and software architecture reviews, and phased digital transformation advisory.",
-        focusTag: "Technical Advisory",
-        deliverables: [
-          "IT strategy & multi-year technology planning",
-          "Infrastructure & software architecture assessments",
-          "Digital transformation & system integration roadmaps",
-        ],
-        keywords: [
-          "IT consultancy Bangladesh",
-          "enterprise technology advisory",
-        ],
-      },
-      {
-        slug: "digital-transformation",
-        title: "Digital Transformation",
-        shortSummary:
-          "Phased modernization roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facility infrastructure.",
-        focusTag: "Modernization Roadmap",
-        deliverables: [
-          "Current-state operational & systems diagnostic",
-          "Phased digital + infrastructure transformation plan",
-          "Cross-division execution governance & change support",
-        ],
-        keywords: [
-          "digital transformation consultancy Bangladesh",
-          "enterprise modernization roadmap",
         ],
       },
     ],

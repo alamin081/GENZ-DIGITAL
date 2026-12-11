@@ -32,7 +32,7 @@ export const smartAutomationContent: IotServicePageContent = {
       "Automated Maintenance & Process Triggers",
     ],
     visual: {
-      src: "/images/services/infra-enterprise.jpg",
+      src: "/images/solutions/solution-iot-smart-systems.webp",
       alt: "Modern smart commercial facility technical environment with structured monitoring and control cabinets",
       captionTitle: "Intelligent Facility Operations & Energy Discipline",
       captionSubtitle: "BACnet / Modbus / MQTT • Energy Metering • Unified BMS Dashboards",
@@ -213,7 +213,7 @@ export const smartAutomationContent: IotServicePageContent = {
       },
       {
         category: "Safety & Network Governance",
-        role: "Operational continuity and cybersecurity across smart building networks",
+        role: "Operational continuity and VLAN isolation across smart building networks",
         items: [
           ...approvedCompanyCapabilities.iotAndSmartAutomation
             .securityAndSafety,
@@ -410,12 +410,12 @@ export const smartAutomationContent: IotServicePageContent = {
         serviceSlug: "ai-automation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "infrastructure-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

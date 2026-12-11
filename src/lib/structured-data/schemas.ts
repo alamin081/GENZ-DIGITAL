@@ -71,7 +71,6 @@ export function buildOrganizationSchema(): JsonLdDocument {
       "IT Infrastructure & Data Center Solutions",
       "Physical Security, CCTV & Access Control",
       "IoT & Smart Automation",
-      "Cybersecurity & IT Consultancy",
     ],
   };
 }
@@ -189,7 +188,7 @@ export function buildServiceCatalogSchema(
     name: `${siteConfig.name} Technology Engineering Services`,
     url: getAbsoluteUrl("/services"),
     description:
-      "Complete catalog of GENZ DIGITAL's six business divisions and thirty-eight specialized engineering services.",
+      "Complete catalog of GENZ DIGITAL's six core solutions and thirty-two specialized engineering services.",
     mainEntity: {
       "@type": "OfferCatalog",
       name: "GENZ DIGITAL Service Divisions",

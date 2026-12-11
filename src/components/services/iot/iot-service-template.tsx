@@ -604,7 +604,7 @@ export function IotServiceTemplate({ content }: IotServiceTemplateProps) {
             titleId="iot-related-heading"
             action={
               <ActionLink href="/services" withArrow>
-                View all 38 services
+                View all 32 services
               </ActionLink>
             }
             className="mb-10"

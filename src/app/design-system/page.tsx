@@ -58,9 +58,8 @@ export default function DesignSystemPage() {
             </h1>
             <p className="text-body-lg max-w-2xl text-surface-dark-muted">
               A unified enterprise visual language engineered to carry software
-              platforms, AI workflows, Tier-III data centers, intelligent CCTV,
-              access control, IoT telemetry, and cybersecurity advisory with
-              consistent authority.
+              platforms, AI workflows, data centers, intelligent CCTV,
+              access control, and IoT telemetry with consistent authority.
             </p>
           </div>
 

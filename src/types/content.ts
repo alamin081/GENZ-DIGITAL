@@ -11,8 +11,7 @@ export type PortfolioCategorySlug =
   | "data-center"
   | "cctv-surveillance"
   | "access-control"
-  | "iot-smart-automation"
-  | "cybersecurity";
+  | "iot-smart-automation";
 
 export interface PortfolioCategory {
   readonly slug: PortfolioCategorySlug;

@@ -1,4 +1,5 @@
 import type { NavigationConfig } from "@/types";
+import { servicesConfig } from "./services";
 
 export const navigationConfig: NavigationConfig = {
   primary: [
@@ -21,29 +22,10 @@ export const navigationConfig: NavigationConfig = {
     href: "/contact",
   },
   footer: {
-    services: [
-      { title: "Software Engineering", href: "/services/software-engineering" },
-      {
-        title: "AI & Intelligent Automation",
-        href: "/services/ai-intelligent-automation",
-      },
-      {
-        title: "IT Infrastructure & Data Center",
-        href: "/services/it-infrastructure-data-center",
-      },
-      {
-        title: "Physical Security & Intelligent Surveillance",
-        href: "/services/physical-security-surveillance",
-      },
-      {
-        title: "IoT & Smart Automation",
-        href: "/services/iot-smart-automation",
-      },
-      {
-        title: "Cybersecurity & IT Consultancy",
-        href: "/services/cybersecurity-it-consultancy",
-      },
-    ],
+    services: servicesConfig.map((service) => ({
+      title: service.title,
+      href: `/services/${service.slug}`,
+    })),
     company: [
       { title: "Home", href: "/", exact: true },
       { title: "About GENZ DIGITAL", href: "/about" },

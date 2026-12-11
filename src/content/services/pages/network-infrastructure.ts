@@ -3,7 +3,7 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const networkInfrastructureContent: InfrastructurePageContent = {
   slug: "network-infrastructure",
   canonicalPath: "/services/network-infrastructure",
-  divisionSlug: "it-infrastructure-data-center",
+  divisionSlug: "it-infrastructure-networking",
   divisionTitle: "IT Infrastructure & Data Center",
   breadcrumbLabel: "Network Infrastructure",
   seo: {
@@ -30,7 +30,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
       "SNMP Network Monitoring & Equipment Integration",
     ],
     visual: {
-      src: "/images/services/infra-network.jpg",
+      src: "/images/solutions/solution-it-networking.webp",
       alt: "Immaculate structured Cat6A and optical fiber patch panels inside an enterprise network rack",
       captionTitle: "Clean Physical Craftsmanship & Logical Segmentation",
       captionSubtitle: "Fiber Backbones • L2/L3 Switching • VLAN Isolation • Enterprise Wi-Fi",
@@ -423,9 +423,9 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
           "Yes. We trace and test active links, re-dress patch cables neatly, label panels and endpoints systematically, and deliver an accurate port-mapping and VLAN diagram.",
       },
       {
-        question: "Do you integrate firewalls and network security alongside cabling?",
+        question: "Do you configure firewalls and VLAN segmentation alongside cabling?",
         answer:
-          "Yes. Our Network Infrastructure and Cybersecurity divisions work jointly to ensure perimeter firewalls, VPNs, VLAN ACLs, and monitoring are configured cohesively.",
+          "Yes. Our Network Infrastructure engineers configure perimeter firewalls, branch VPNs, VLAN access rules, and SNMP monitoring alongside structured cabling and switching.",
       },
     ],
   },
@@ -436,19 +436,19 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
       "Pair enterprise networking with network security, data centers, cloud interconnects, or IP surveillance.",
     refs: [
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "infrastructure-monitoring",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
@@ -456,7 +456,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
         serviceSlug: "ip-camera-nvr-systems",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "infrastructure-monitoring",
       },
     ],
@@ -467,7 +467,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
     description:
       "Schedule a technical discussion or site assessment with GENZ DIGITAL's network engineering team.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore Network Security",
-    secondaryHref: "/services/cybersecurity-it-consultancy/network-security",
+    secondaryLabel: "Explore IT Infrastructure",
+    secondaryHref: "/services/it-infrastructure",
   },
 };

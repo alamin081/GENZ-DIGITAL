@@ -33,7 +33,7 @@ export const healthcareIndustry: IndustryDetailContent = {
     subtitle:
       "Hospitals, diagnostic centers, and clinics operate continuously with zero margin for fragile networks, unmonitored cold storage, or uncontrolled access to pharmacies and record rooms. We engineer calm, reliable healthcare foundations.",
     visual: {
-      src: "/images/services/security-biometric.jpg",
+      src: "/images/industries/industry-healthcare.webp",
       alt: "Touchless access control terminal beside a clean architectural glass doorway suitable for controlled clinical zones",
       captionTitle: "Continuity, Hygiene & Patient Privacy Discipline",
       captionSubtitle: "Admin Software • Resilient IT • Touchless Access • Cold-Chain IoT",
@@ -154,7 +154,7 @@ export const healthcareIndustry: IndustryDetailContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
@@ -163,11 +163,11 @@ export const healthcareIndustry: IndustryDetailContent = {
       },
       { divisionSlug: "iot-smart-automation", serviceSlug: "iot-solutions" },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
     ],
@@ -204,7 +204,7 @@ export const healthcareIndustry: IndustryDetailContent = {
         context:
           "A multi-floor diagnostic hospital isolates patient/guest Wi-Fi completely from clinical portals and local servers while replicating encrypted daily backups off site.",
         integratedStack:
-          "Network Infrastructure + Server Room + Cybersecurity Hardening",
+          "Network Infrastructure + Server Room + VLAN Segmentation",
         operationalValue:
           "Reliable 24-hour clinical connectivity and protected operational data",
       },

@@ -20,14 +20,14 @@ export const metadata: Metadata = createPageMetadata({
   title:
     "Industries We Serve — Domain-Specific Software, AI, Infrastructure & Security",
   description:
-    "Explore how GENZ DIGITAL engineers software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and cybersecurity across corporate, manufacturing, healthcare, education, retail, banking, government, and smart building sectors in Bangladesh.",
+    "Explore how GENZ DIGITAL engineers software, AI automation, IT infrastructure, data centers, intelligent surveillance, and IoT across corporate, manufacturing, healthcare, education, retail, banking, government, and smart building sectors in Bangladesh.",
   path: "/industries",
   keywords: [
     "GENZ DIGITAL industries",
     "enterprise IT solutions by industry Bangladesh",
     "manufacturing IoT and CCTV Bangladesh",
     "healthcare and education technology infrastructure",
-    "banking cybersecurity and access control",
+    "banking network infrastructure and access control",
     "smart building automation Bangladesh",
   ],
 });
@@ -45,7 +45,7 @@ export default function IndustriesPage() {
       "@type": "CollectionPage",
       name: "Industries We Serve | GENZ DIGITAL",
       description:
-        "Domain-specific software engineering, AI automation, IT infrastructure, data centers, physical security, IoT, and cybersecurity solutions across eight core industries.",
+        "Domain-specific software engineering, AI automation, IT infrastructure, data centers, physical security, and IoT solutions across eight core industries.",
       url: getAbsoluteUrl("/industries"),
       publisher: {
         "@type": "Organization",

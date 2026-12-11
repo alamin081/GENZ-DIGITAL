@@ -511,8 +511,8 @@ export const accessControlSystemsContent: PhysicalSecurityPageContent = {
         serviceSlug: "api-system-integration",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "network-security",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "network-infrastructure",
       },
     ],
   },

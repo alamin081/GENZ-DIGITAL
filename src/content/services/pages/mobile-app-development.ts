@@ -31,7 +31,7 @@ export const mobileAppDevelopmentContent: ServiceLandingPageContent = {
       "Secure Enterprise Backend & API Integration",
     ],
     visual: {
-      src: "/images/homepage/division-software.jpg",
+      src: "/images/solutions/solution-software-engineering.webp",
       alt: "GENZ DIGITAL Android, iOS, and cross-platform mobile engineering visual",
       captionTitle: "Engineered for Everyday Reliability",
       captionSubtitle: "Android & iOS • Offline Sync • Secure API Authentication",
@@ -379,8 +379,8 @@ export const mobileAppDevelopmentContent: ServiceLandingPageContent = {
         serviceSlug: "smart-monitoring-systems",
       },
       {
-        divisionSlug: "cybersecurity-it-consultancy",
-        serviceSlug: "cybersecurity-solutions",
+        divisionSlug: "software-engineering",
+        serviceSlug: "api-system-integration",
       },
     ],
   },

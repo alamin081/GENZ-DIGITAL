@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
   ActionLink,
   Badge,
@@ -9,14 +10,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  RevealOnScroll,
   Section,
   SectionHeader,
   ServiceIcon,
 } from "@/components/ui";
-import { servicesConfig } from "@/config/services";
-import { divisionVisualAssets } from "@/content/homepage";
-
-const DIVISION_LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
+import { coreSolutionsConfig } from "@/config/solutions";
 
 export function DivisionsSection() {
   return (
@@ -28,91 +27,99 @@ export function DivisionsSection() {
       aria-labelledby="core-divisions-heading"
     >
       <SectionHeader
-        eyebrow="Six Core Business Divisions"
-        title="Multidisciplinary Engineering Built for Enterprise Scale"
-        description="Each division operates with dedicated domain specialists while adhering to shared architectural, security, and documentation standards."
+        eyebrow="Six Core Solutions"
+        title="Integrated Technology & Engineering Solutions"
+        description="Deploy any specialized solution independently or unite multiple disciplines under one disciplined architecture."
         titleId="core-divisions-heading"
         action={
           <ActionLink href="/services" withArrow>
-            Explore all services
+            Explore all 32 capabilities
           </ActionLink>
         }
         className="mb-12"
       />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {servicesConfig.map((service, index) => {
-          const visual = divisionVisualAssets[service.slug];
-          const letter = DIVISION_LETTERS[index] ?? String(index + 1);
-
-          return (
+        {coreSolutionsConfig.map((solution, index) => (
+          <RevealOnScroll key={solution.id} delayMs={(index % 3) * 70}>
             <Card
-              key={service.slug}
               variant="interactive"
-              className="group flex flex-col overflow-hidden"
+              className="group flex h-full flex-col overflow-hidden"
             >
-              <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface-dark">
+              <Link
+                href={solution.href}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="relative block aspect-video w-full overflow-hidden border-b border-border bg-surface-dark"
+              >
                 <Image
-                  src={visual.src}
-                  alt={visual.alt}
+                  src={solution.image.src}
+                  alt={solution.image.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/65 via-surface-dark/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/75 via-surface-dark/15 to-transparent"
                 />
-                <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <Badge variant="dark-tech">Division {letter}</Badge>
+                <div className="absolute top-3 left-3">
+                  <Badge variant="dark-tech">Solution {solution.number}</Badge>
                 </div>
                 <div className="absolute bottom-3 left-3">
-                  <span className="inline-flex size-9 items-center justify-center rounded-md border border-white/15 bg-surface-dark/80 text-accent-cyan-bright backdrop-blur-xs">
-                    <ServiceIcon name={service.icon} className="size-4" />
+                  <span className="inline-flex size-9 items-center justify-center rounded-lg border border-[#19C875]/35 bg-[#111A16]/85 text-[#19C875] backdrop-blur-xs transition-enterprise group-hover:border-[#19C875] group-hover:bg-[#542C38] group-hover:text-[#F9F7F2]">
+                    <ServiceIcon name={solution.icon} className="size-4" />
                   </span>
                 </div>
-              </div>
+              </Link>
 
-              <CardHeader className="pb-4">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="tech">{service.category}</Badge>
-                </div>
-                <CardTitle className="pt-1">{service.title}</CardTitle>
-                <CardDescription>{service.summary}</CardDescription>
+              <CardHeader className="space-y-2.5 pb-4">
+                <Badge variant="tech" className="w-fit">
+                  {solution.focus}
+                </Badge>
+                <CardTitle className="leading-snug">
+                  <Link
+                    href={solution.href}
+                    className="transition-enterprise hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {solution.title}
+                  </Link>
+                </CardTitle>
+                <CardDescription className="line-clamp-2">
+                  {solution.summary}
+                </CardDescription>
               </CardHeader>
 
               <CardContent className="flex-1 pb-5">
-                <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Key Capabilities
-                </p>
-                <ul className="space-y-1.5">
-                  {service.subServices.map((sub) => (
-                    <li
-                      key={sub.slug}
-                      className="flex items-start gap-2 text-xs text-foreground/85"
-                    >
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 size-3.5 shrink-0 text-accent-emerald"
-                      />
-                      <span>{sub.title}</span>
+                <ul
+                  aria-label={`${solution.shortTitle} core areas`}
+                  className="flex flex-wrap gap-1.5"
+                >
+                  {solution.highlights.map((tag) => (
+                    <li key={tag}>
+                      <span className="inline-flex rounded-sm border border-border/80 bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-foreground/80">
+                        {tag}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
 
               <CardFooter className="border-t border-border/70 pt-4">
-                <ActionLink
-                  href={`/services/${service.slug}`}
-                  withArrow
-                  size="sm"
+                <Link
+                  href={solution.href}
+                  className="group/cta inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-enterprise hover:text-brand-cobalt-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Explore {service.shortTitle}
-                </ActionLink>
+                  <span>Explore {solution.shortTitle}</span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                  />
+                </Link>
               </CardFooter>
             </Card>
-          );
-        })}
+          </RevealOnScroll>
+        ))}
       </div>
     </Section>
   );

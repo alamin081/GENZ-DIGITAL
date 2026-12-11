@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Technology Engineering, AI, Infrastructure & Security Services",
   description:
-    "Explore GENZ DIGITAL's six engineering divisions and 38 specialized services across software engineering, AI automation, IT infrastructure, data centers, CCTV surveillance, access control, IoT, and cybersecurity in Bangladesh.",
+    "Explore GENZ DIGITAL's six core engineering solutions and 32 specialized services across software engineering, AI automation, IT networking, data centers, CCTV surveillance, access control, and IoT in Bangladesh.",
   path: "/services",
   keywords: [
     "GENZ DIGITAL services",
@@ -31,7 +31,6 @@ export const metadata: Metadata = createPageMetadata({
     "IT infrastructure and data center solutions Bangladesh",
     "CCTV and biometric access control Bangladesh",
     "IoT smart building automation",
-    "cybersecurity and IT consultancy Bangladesh",
   ],
 });
 
@@ -56,7 +55,7 @@ export default function ServicesPage() {
       {/* 2. Introduction to Our Services */}
       <ServicesIntro />
 
-      {/* 3 & 4. Six Main Service Divisions & 38 Individual Service Cards */}
+      {/* 3 & 4. Six Core Solutions & 32 Individual Service Cards */}
       {divisions.map((division, index) => (
         <ServiceDivisionSection
           key={division.slug}

@@ -31,7 +31,7 @@ export const aiAutomationContent: ServiceLandingPageContent = {
       "API & Webhook Enterprise System Integration",
     ],
     visual: {
-      src: "/images/homepage/division-ai.jpg",
+      src: "/images/solutions/solution-ai-automation.webp",
       alt: "GENZ DIGITAL intelligent workflow and document automation architecture visual",
       captionTitle: "Automated Routing With Audit-Ready Review",
       captionSubtitle: "Workflow Orchestration • OCR Extraction • Human-in-the-Loop",

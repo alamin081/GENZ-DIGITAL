@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import {
+  CaseStudiesProofSection,
   CompanyIntroSection,
   DivisionsSection,
   FaqSection,
   FeaturedProjectsSection,
-  FeaturedSolutionsSection,
   FinalCtaSection,
   HeroSection,
   IndustriesSection,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ...createPageMetadata({
     title: "Software, AI, Infrastructure & Security Engineering in Bangladesh",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and cybersecurity solutions.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, and IoT solutions.",
     path: "/",
     keywords: [
       "GENZ DIGITAL",
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
       "data center solutions Bangladesh",
       "intelligent CCTV and access control",
       "IoT smart automation",
-      "cybersecurity consultancy Bangladesh",
     ],
   }),
   title: {
@@ -52,13 +51,13 @@ export default function HomePage() {
       <HeroSection />
       <CompanyIntroSection />
       <DivisionsSection />
-      <FeaturedSolutionsSection />
+      <IntegratedApproachSection />
       <WhyChooseSection />
       <IndustriesSection />
       <TechnologyStackSection />
       <FeaturedProjectsSection />
+      <CaseStudiesProofSection />
       <ProcessSection />
-      <IntegratedApproachSection />
       <InsightsSection />
       <FaqSection />
       <FinalCtaSection />
