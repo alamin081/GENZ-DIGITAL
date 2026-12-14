@@ -7,6 +7,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button, Container } from "@/components/ui";
 import type { HeroSlideItem } from "@/content/homepage";
@@ -16,19 +17,18 @@ interface HeroCarouselProps {
 }
 
 const SWIPE_THRESHOLD_PX = 50;
-/** Safety net: advance even if a video never fires `ended` (stalled network). */
-const MAX_SLIDE_MS = 15000;
-const ERROR_SLIDE_MS = 5000;
+const AUTO_ADVANCE_MS = 5500;
 
 /**
- * Full-bleed video-background hero carousel.
+ * Full-bleed high-definition image-background hero carousel covering all five
+ * GENZ DIGITAL engineering divisions.
  *
- * - Four muted, inline-playing background videos crossfade; the active slide
- *   advances automatically when its video ends (with a stall-safe fallback).
- * - Slide copy glides in Right -> Left while the video crossfades beneath a
- *   flat dark scrim for WCAG-friendly white text.
- * - Slide 0 is fully visible in SSR HTML (single <h1>); other slides use <h2>.
- * - Respects prefers-reduced-motion: videos stay paused and nothing auto-advances.
+ * - Crossfading 16:9 WebP editorial visuals with subtle GPU-composited motion.
+ * - Slide copy glides in Right -> Left over a directional dark scrim so white
+ *   typography remains crisp while right-side visuals stay bright and sharp.
+ * - Slide 0 is rendered with `priority` for instant LCP and single <h1>.
+ * - Supports pointer drag swipe, circular dot controls, and respects
+ *   prefers-reduced-motion.
  */
 export function HeroCarousel({ slides }: HeroCarouselProps) {
   const total = slides.length;
@@ -36,7 +36,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
   const [seed, setSeed] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const swipeStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -59,34 +58,9 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     setActive((prev) => (prev + 1) % total);
   }, [total]);
 
-  // Play only the active video; pause the others once their fade-out finishes.
-  useEffect(() => {
-    const timers: number[] = [];
-
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-
-      if (index === active) {
-        if (video.currentTime > 0.1) {
-          video.currentTime = 0;
-        }
-        if (reducedMotion) {
-          video.pause();
-        } else {
-          void video.play().catch(() => undefined);
-        }
-      } else {
-        timers.push(window.setTimeout(() => video.pause(), 950));
-      }
-    });
-
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [active, reducedMotion]);
-
-  // Stall-safe fallback advance
   useEffect(() => {
     if (total <= 1 || reducedMotion) return;
-    const timer = window.setTimeout(next, MAX_SLIDE_MS);
+    const timer = window.setTimeout(next, AUTO_ADVANCE_MS);
     return () => window.clearTimeout(timer);
   }, [active, seed, total, reducedMotion, next]);
 
@@ -113,7 +87,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
   return (
     <div
-      className="hero-video-root"
+      className="hero-video-root select-none"
       role="region"
       aria-roledescription="carousel"
       aria-label="GENZ DIGITAL core engineering highlights"
@@ -123,30 +97,25 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         swipeStartXRef.current = null;
       }}
     >
-      {/* Background videos (decorative) under a flat dark scrim */}
+      {/* Full-bleed crossfading WebP hero banners under a directional scrim */}
       <div className="hero-video-layer" aria-hidden="true">
         {slides.map((slide, index) => (
-          <video
+          <div
             key={slide.id}
-            ref={(node) => {
-              videoRefs.current[index] = node;
-            }}
-            className="hero-video"
+            className="hero-bg-slide"
             data-active={index === active}
-            src={slide.video.src}
-            muted
-            playsInline
-            autoPlay={index === 0}
-            preload={index === 0 ? "auto" : "metadata"}
-            disablePictureInPicture
-            tabIndex={-1}
-            onEnded={() => {
-              if (index === active && !reducedMotion) next();
-            }}
-            onError={() => {
-              if (index === active) window.setTimeout(next, ERROR_SLIDE_MS);
-            }}
-          />
+          >
+            <Image
+              src={slide.image.src}
+              alt={slide.image.alt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              quality={85}
+              className="object-cover object-center"
+              draggable={false}
+            />
+          </div>
         ))}
         <div className="hero-video-scrim" />
       </div>

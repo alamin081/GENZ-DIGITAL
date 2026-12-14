@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ActionLink, Button, RevealOnScroll, Section } from "@/components/ui";
+import { Button, RevealOnScroll, Section } from "@/components/ui";
 import { homepageContent } from "@/content/homepage";
 
 const EXCELLENCE_TAGS = [
@@ -29,7 +29,8 @@ export function WhyChooseSection() {
             id="why-choose-heading"
             className="text-section-display text-balance text-foreground"
           >
-            Engineering-Driven Delivery Excellence
+            Engineering-Driven{" "}
+            <span className="text-brand">Delivery</span> Excellence
           </h2>
 
           <p className="text-capability-desc text-muted-foreground">
@@ -57,10 +58,10 @@ export function WhyChooseSection() {
               className="py-9 first:pt-0 last:pb-0"
             >
               <div className="flex items-baseline gap-4">
-                <span className="text-excellence-num text-brand/60 tabular-nums">
+                <span className="text-excellence-num text-brand tabular-nums">
                   {item.number}
                 </span>
-                <span className="text-base font-normal tracking-wide text-foreground/75 sm:text-lg">
+                <span className="text-base font-medium tracking-wide text-foreground/80 sm:text-lg">
                   {EXCELLENCE_TAGS[index] ?? "Engineering Standard"}
                 </span>
               </div>
@@ -76,29 +77,6 @@ export function WhyChooseSection() {
           ))}
         </div>
       </div>
-
-      {/* Bottom Horizontal Feature Callout Strip */}
-      <RevealOnScroll className="mt-16 border-t border-border pt-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl border-l-2 border-brand-deep pl-5">
-            <h3 className="text-capability-title text-foreground">
-              Unified Software &amp; Physical Infrastructure Execution
-            </h3>
-            <p className="text-capability-desc mt-2.5 text-muted-foreground">
-              {introduction.paragraphs[1]}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap items-center gap-6">
-            <ActionLink href="/about" variant="primary" withArrow size="default">
-              About GENZ DIGITAL
-            </ActionLink>
-            <ActionLink href="/services" variant="brand" withArrow size="default">
-              Explore All Services
-            </ActionLink>
-          </div>
-        </div>
-      </RevealOnScroll>
     </Section>
   );
 }

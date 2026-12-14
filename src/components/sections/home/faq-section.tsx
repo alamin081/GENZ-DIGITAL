@@ -1,38 +1,31 @@
 import { JsonLd } from "@/components/seo";
-import { ActionLink, Section, SectionHeader } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { homepageContent } from "@/content/homepage";
 import { buildFaqSchema } from "@/lib/structured-data";
 import { FaqAccordion } from "./faq-accordion";
 
 export function FaqSection() {
   return (
-    <Section
-      surface="subtle"
-      spacing="default"
-      bordered="bottom"
+    <section
       aria-labelledby="faq-heading"
+      className="border-b border-border bg-white py-20 sm:py-24 lg:py-28"
     >
       <JsonLd data={buildFaqSchema(homepageContent.faqs)} />
 
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-4">
-          <SectionHeader
-            eyebrow="Frequently Asked Questions"
-            title="Clarity Before You Commit"
-            description="Straightforward answers on how GENZ DIGITAL scopes, engineers, integrates, and supports technology projects."
-            titleId="faq-heading"
-          />
-          <div className="pt-2">
-            <ActionLink href="/contact" withArrow>
-              Have a specific technical question?
-            </ActionLink>
-          </div>
+      <Container>
+        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+          <h2
+            id="faq-heading"
+            className="text-section-display text-balance text-foreground"
+          >
+            Frequently Asked <span className="text-brand">Questions</span>
+          </h2>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="mx-auto max-w-4xl">
           <FaqAccordion items={homepageContent.faqs} />
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

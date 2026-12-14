@@ -1,47 +1,86 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Badge, Button, Section } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { homepageContent } from "@/content/homepage";
 
 export function FinalCtaSection() {
   const { finalCta } = homepageContent;
 
   return (
-    <Section
-      surface="dark"
-      spacing="spacious"
-      pattern="grid-radial"
-      containerSize="narrow"
+    <section
       aria-labelledby="final-cta-heading"
+      className="bg-[#F8F8FC] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-3xl space-y-6 text-center">
-        <Badge variant="dark-tech">{finalCta.eyebrow}</Badge>
+      <Container>
+        <div className="cta-showcase-card">
+          {/* Subtle Static Architectural Arc Accents */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 420"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+          >
+            <circle
+              cx="1090"
+              cy="40"
+              r="260"
+              stroke="#3B9AF2"
+              strokeWidth="1.2"
+            />
+            <circle
+              cx="1090"
+              cy="40"
+              r="185"
+              stroke="#93C5FD"
+              strokeWidth="1"
+              strokeDasharray="6 8"
+            />
+            <circle
+              cx="110"
+              cy="390"
+              r="220"
+              stroke="#3B9AF2"
+              strokeWidth="1.2"
+            />
+          </svg>
 
-        <h2
-          id="final-cta-heading"
-          className="text-display-xl text-surface-dark-foreground"
-        >
-          {finalCta.title}
-        </h2>
+          <div className="relative mx-auto max-w-3xl text-center">
+            <h2
+              id="final-cta-heading"
+              className="text-section-display text-balance text-white"
+            >
+              Ready to Scope Your Next{" "}
+              <span className="text-brand">Software, AI, or Infrastructure</span>{" "}
+              Project?
+            </h2>
 
-        <p className="text-body-lg mx-auto max-w-2xl text-surface-dark-muted">
-          {finalCta.description}
-        </p>
+            <p className="text-capability-desc mx-auto mt-5 max-w-2xl text-[#CBD5E1]">
+              {finalCta.description}
+            </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-          <Button asChild variant="brand" size="xl">
-            <Link href={finalCta.primaryCta.href}>
-              {finalCta.primaryCta.label}
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline-dark" size="xl">
-            <Link href={finalCta.secondaryCta.href}>
-              {finalCta.secondaryCta.label}
-            </Link>
-          </Button>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href={finalCta.primaryCta.href}
+                className="cta-primary-btn group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E2C]"
+              >
+                <span>{finalCta.primaryCta.label}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
+
+              <Link
+                href={finalCta.secondaryCta.href}
+                className="cta-secondary-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E2C]"
+              >
+                <span>{finalCta.secondaryCta.label}</span>
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

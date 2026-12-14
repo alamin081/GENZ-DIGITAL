@@ -5,10 +5,15 @@ interface DivisionPremiumIconProps {
   readonly className?: string;
 }
 
+const NAVY = "#0F2547";
+const BRAND = "#3B9AF2";
+const BRAND_DEEP = "#1668B8";
+const BRAND_TINT = "#DBEAFE";
+
 /**
- * Bespoke monochrome enterprise SVG iconography for GENZ DIGITAL's five core
- * engineering divisions. Pure Server Component, zero external dependencies,
- * crisp geometric strokes in #111827 with subtle neutral depth.
+ * Bespoke brand-coloured enterprise SVG iconography for GENZ DIGITAL's five
+ * core engineering divisions. Pure Server Component, zero external assets,
+ * weighted geometric strokes in deep navy (#0F2547) and brand blue (#3B9AF2).
  */
 export function DivisionPremiumIcon({
   slug,
@@ -24,35 +29,40 @@ export function DivisionPremiumIcon({
           className={className}
         >
           <rect
-            x="3"
-            y="4.5"
-            width="22"
-            height="19"
-            rx="3.5"
-            stroke="#111827"
-            strokeWidth="1.6"
+            x="2.75"
+            y="4.25"
+            width="22.5"
+            height="19.5"
+            rx="3.75"
+            fill="#FFFFFF"
+            stroke={NAVY}
+            strokeWidth="2.15"
           />
-          <path d="M3.5 9.5H24.5" stroke="#111827" strokeWidth="1.5" />
-          <circle cx="6.75" cy="7" r="0.9" fill="#111827" />
-          <circle cx="9.75" cy="7" r="0.9" fill="#111827" opacity="0.45" />
           <path
-            d="M11 14L8.25 16.75L11 19.5"
-            stroke="#111827"
-            strokeWidth="1.7"
+            d="M3.75 5.25H24.25V9.75H3.75V5.25Z"
+            fill={BRAND_TINT}
+          />
+          <path d="M3 9.75H25" stroke={NAVY} strokeWidth="2.05" />
+          <circle cx="6.75" cy="7.2" r="1.15" fill={BRAND} />
+          <circle cx="10.1" cy="7.2" r="1.15" fill={BRAND_DEEP} />
+          <path
+            d="M10.75 13.8L7.75 16.8L10.75 19.8"
+            stroke={BRAND}
+            strokeWidth="2.25"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M17 14L19.75 16.75L17 19.5"
-            stroke="#111827"
-            strokeWidth="1.7"
+            d="M17.25 13.8L20.25 16.8L17.25 19.8"
+            stroke={BRAND}
+            strokeWidth="2.25"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M15 13.25L13 20.25"
-            stroke="#111827"
-            strokeWidth="1.5"
+            d="M15.15 13.1L12.85 20.5"
+            stroke={BRAND_DEEP}
+            strokeWidth="2.1"
             strokeLinecap="round"
           />
         </svg>
@@ -67,18 +77,24 @@ export function DivisionPremiumIcon({
           className={className}
         >
           <path
-            d="M14 3.5L16.35 10.65L23.5 13L16.35 15.35L14 22.5L11.65 15.35L4.5 13L11.65 10.65L14 3.5Z"
-            fill="#111827"
-            fillOpacity="0.06"
-            stroke="#111827"
-            strokeWidth="1.6"
+            d="M14 3.25L16.55 10.45L23.75 13L16.55 15.55L14 22.75L11.45 15.55L4.25 13L11.45 10.45L14 3.25Z"
+            fill={BRAND_TINT}
+            stroke={BRAND}
+            strokeWidth="2.2"
             strokeLinejoin="round"
           />
           <path
-            d="M21.5 18.5L22.4 21.1L25 22L22.4 22.9L21.5 25.5L20.6 22.9L18 22L20.6 21.1L21.5 18.5Z"
-            fill="#111827"
+            d="M21.5 18.1L22.55 20.95L25.4 22L22.55 23.05L21.5 25.9L20.45 23.05L17.6 22L20.45 20.95L21.5 18.1Z"
+            fill={BRAND_DEEP}
           />
-          <circle cx="6.5" cy="6.5" r="1.5" stroke="#111827" strokeWidth="1.4" />
+          <circle
+            cx="6.4"
+            cy="6.4"
+            r="1.9"
+            fill="#FFFFFF"
+            stroke={NAVY}
+            strokeWidth="2.05"
+          />
         </svg>
       );
 
@@ -91,43 +107,43 @@ export function DivisionPremiumIcon({
           className={className}
         >
           <rect
-            x="4"
-            y="4"
-            width="20"
-            height="7.5"
-            rx="2"
-            fill="#111827"
-            fillOpacity="0.05"
-            stroke="#111827"
-            strokeWidth="1.6"
+            x="3.75"
+            y="3.75"
+            width="20.5"
+            height="7.75"
+            rx="2.25"
+            fill={BRAND_TINT}
+            stroke={NAVY}
+            strokeWidth="2.15"
           />
           <rect
-            x="4"
-            y="14.5"
-            width="20"
-            height="7.5"
-            rx="2"
-            stroke="#111827"
-            strokeWidth="1.6"
+            x="3.75"
+            y="14.25"
+            width="20.5"
+            height="7.75"
+            rx="2.25"
+            fill="#FFFFFF"
+            stroke={NAVY}
+            strokeWidth="2.15"
           />
-          <circle cx="8" cy="7.75" r="1.15" fill="#111827" />
+          <circle cx="8" cy="7.65" r="1.45" fill={BRAND} />
           <path
-            d="M12 7.75H20"
-            stroke="#111827"
-            strokeWidth="1.5"
+            d="M12.25 7.65H20.25"
+            stroke={BRAND_DEEP}
+            strokeWidth="2.15"
             strokeLinecap="round"
           />
-          <circle cx="8" cy="18.25" r="1.15" fill="#111827" />
+          <circle cx="8" cy="18.15" r="1.45" fill={BRAND} />
           <path
-            d="M12 18.25H20"
-            stroke="#111827"
-            strokeWidth="1.5"
+            d="M12.25 18.15H20.25"
+            stroke={BRAND_DEEP}
+            strokeWidth="2.15"
             strokeLinecap="round"
           />
           <path
-            d="M14 22V25M9.5 25H18.5"
-            stroke="#111827"
-            strokeWidth="1.5"
+            d="M14 22V25.25M9.25 25.25H18.75"
+            stroke={BRAND}
+            strokeWidth="2.15"
             strokeLinecap="round"
           />
         </svg>
@@ -142,15 +158,21 @@ export function DivisionPremiumIcon({
           className={className}
         >
           <path
-            d="M14 3.5L22.5 6.8V13.4C22.5 18.8 18.85 22.9 14 24.75C9.15 22.9 5.5 18.8 5.5 13.4V6.8L14 3.5Z"
-            fill="#111827"
-            fillOpacity="0.05"
-            stroke="#111827"
-            strokeWidth="1.6"
+            d="M14 3.25L22.75 6.65V13.4C22.75 18.95 19 23.15 14 25C9 23.15 5.25 18.95 5.25 13.4V6.65L14 3.25Z"
+            fill={BRAND_TINT}
+            stroke={NAVY}
+            strokeWidth="2.2"
             strokeLinejoin="round"
           />
-          <circle cx="14" cy="13.5" r="3.25" stroke="#111827" strokeWidth="1.6" />
-          <circle cx="14" cy="13.5" r="1.15" fill="#111827" />
+          <circle
+            cx="14"
+            cy="13.5"
+            r="3.6"
+            fill="#FFFFFF"
+            stroke={BRAND}
+            strokeWidth="2.2"
+          />
+          <circle cx="14" cy="13.5" r="1.45" fill={BRAND_DEEP} />
         </svg>
       );
 
@@ -163,28 +185,29 @@ export function DivisionPremiumIcon({
           className={className}
         >
           <rect
-            x="8.5"
-            y="8.5"
-            width="11"
-            height="11"
-            rx="2.5"
-            fill="#111827"
-            fillOpacity="0.06"
-            stroke="#111827"
-            strokeWidth="1.6"
+            x="8.25"
+            y="8.25"
+            width="11.5"
+            height="11.5"
+            rx="2.75"
+            fill={BRAND_TINT}
+            stroke={NAVY}
+            strokeWidth="2.15"
           />
           <rect
-            x="11.75"
-            y="11.75"
-            width="4.5"
-            height="4.5"
-            rx="1"
-            fill="#111827"
+            x="11.5"
+            y="11.5"
+            width="5"
+            height="5"
+            rx="1.25"
+            fill={BRAND}
+            stroke={BRAND_DEEP}
+            strokeWidth="1.2"
           />
           <path
-            d="M11.5 4.5V8.5M16.5 4.5V8.5M11.5 19.5V23.5M16.5 19.5V23.5M4.5 11.5H8.5M4.5 16.5H8.5M19.5 11.5H23.5M19.5 16.5H23.5"
-            stroke="#111827"
-            strokeWidth="1.5"
+            d="M11.5 3.75V8.25M16.5 3.75V8.25M11.5 19.75V24.25M16.5 19.75V24.25M3.75 11.5H8.25M3.75 16.5H8.25M19.75 11.5H24.25M19.75 16.5H24.25"
+            stroke={BRAND_DEEP}
+            strokeWidth="2.15"
             strokeLinecap="round"
           />
         </svg>

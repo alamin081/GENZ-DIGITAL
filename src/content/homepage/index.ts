@@ -7,7 +7,7 @@ export interface HeroSlideItem {
   readonly description: string;
   readonly ctaLabel: string;
   readonly ctaHref: string;
-  readonly video: { readonly src: string; readonly label: string };
+  readonly image: { readonly src: string; readonly alt: string };
 }
 
 export interface FeaturedSolutionItem {
@@ -97,24 +97,24 @@ export const divisionVisualAssets: Record<
   { readonly src: string; readonly alt: string }
 > = {
   "software-engineering": {
-    src: "/images/homepage/division-software.jpg",
-    alt: "Modular enterprise software architecture and engineering platform visual",
+    src: "/images/homepage/division-software.webp",
+    alt: "Software engineers developing enterprise web and backend systems on dual monitors",
   },
   "ai-intelligent-automation": {
-    src: "/images/homepage/division-ai.jpg",
+    src: "/images/homepage/division-ai.webp",
     alt: "Applied artificial intelligence and optical workflow automation visual",
   },
   "it-infrastructure-data-center": {
-    src: "/images/homepage/division-datacenter.jpg",
-    alt: "Modern high-availability enterprise data center server corridor",
+    src: "/images/homepage/division-datacenter.webp",
+    alt: "Modern high-availability enterprise data center server racks with structured fiber cabling",
   },
   "physical-security-surveillance": {
-    src: "/images/homepage/division-security.jpg",
-    alt: "Enterprise IP surveillance and biometric access control hardware installation",
+    src: "/images/homepage/division-security.webp",
+    alt: "Enterprise IP CCTV surveillance camera mounted on a modern architectural building",
   },
   "iot-smart-automation": {
-    src: "/images/homepage/division-iot.jpg",
-    alt: "Industrial IoT edge gateway and smart building telemetry hardware",
+    src: "/images/homepage/division-iot.webp",
+    alt: "Close-up of an industrial IoT microchip processor and smart automation circuit board",
   },
 };
 
@@ -145,16 +145,16 @@ export const homepageContent = {
     ],
     slides: [
       {
-        id: "software-enterprise",
+        id: "software-engineering",
         eyebrow: "Software Engineering",
         headline: "Enterprise Software Engineered to Scale with Your Business.",
         description:
           "Custom web, mobile, and API platforms built with clean architecture, rigorous testing, and long-term maintainability.",
         ctaLabel: "Explore Software Development",
         ctaHref: "/services/software-development",
-        video: {
-          src: "/videos/software-engineering-enterprise.mp4",
-          label: "Enterprise software engineering team building scalable platforms",
+        image: {
+          src: "/images/homepage/hero-software-real.webp",
+          alt: "Real close-up photograph of clean software engineering code on a dark laptop display",
         },
       },
       {
@@ -165,9 +165,9 @@ export const homepageContent = {
           "Production AI workflows, computer vision, and process automation engineered around verifiable business logic.",
         ctaLabel: "Explore AI Solutions",
         ctaHref: "/services/ai-solutions",
-        video: {
-          src: "/videos/ai-intelligent-automation.mp4",
-          label: "Applied AI and intelligent workflow automation in action",
+        image: {
+          src: "/images/homepage/hero-ai.webp",
+          alt: "Next-generation AI compute core with glowing blue optical neural pathways",
         },
       },
       {
@@ -178,22 +178,35 @@ export const homepageContent = {
           "Structured networks, resilient server rooms, and hybrid cloud foundations designed, installed, and monitored end to end.",
         ctaLabel: "Explore IT Infrastructure",
         ctaHref: "/services/it-infrastructure",
-        video: {
-          src: "/videos/it-infrastructure.mp4",
-          label: "Building enterprise IT infrastructure and data center systems",
+        image: {
+          src: "/images/homepage/hero-infrastructure-real.webp",
+          alt: "Real photograph of structured enterprise Cat6A network cabling and numbered server rack patch panel",
         },
       },
       {
-        id: "software-services",
-        eyebrow: "Software Engineering Services",
-        headline: "Full-Cycle Software Services, From Idea to Launch.",
+        id: "physical-security-surveillance",
+        eyebrow: "Physical Security & Surveillance",
+        headline: "Intelligent CCTV & Access Control for Modern Facilities.",
         description:
-          "Discovery, design, development, and deployment under one accountable team — for startups and global enterprises alike.",
-        ctaLabel: "Explore Our Services",
-        ctaHref: "/services/software-engineering",
-        video: {
-          src: "/videos/software-engineering-services.mp4",
-          label: "Full-cycle software engineering services from idea to launch",
+          "Site-engineered IP surveillance, AI video analytics, biometric access control, and centralized command monitoring.",
+        ctaLabel: "Explore Security Systems",
+        ctaHref: "/services/physical-security-surveillance",
+        image: {
+          src: "/images/homepage/hero-security-cctv.webp",
+          alt: "Enterprise IP bullet and dome CCTV surveillance cameras mounted on a modern corporate glass facade",
+        },
+      },
+      {
+        id: "iot-smart-automation",
+        eyebrow: "IoT & Smart Automation",
+        headline: "Connected IoT & Smart Automation Built for Scale.",
+        description:
+          "Industrial telemetry, smart building BMS controls, environmental sensors, and real-time energy dashboards across sites.",
+        ctaLabel: "Explore IoT Solutions",
+        ctaHref: "/services/iot-solutions",
+        image: {
+          src: "/images/homepage/hero-iot-real.webp",
+          alt: "Real photograph of an engineer assembling a precision blue embedded IoT circuit board and microchip",
         },
       },
     ] satisfies readonly HeroSlideItem[],

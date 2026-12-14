@@ -78,9 +78,9 @@ export function DivisionsSection() {
                 <Link
                   href={`/services/${service.slug}`}
                   aria-label={`Explore ${service.title}`}
-                  className="hover-tilt group block overflow-hidden rounded-2xl border border-border bg-surface-subtle shadow-enterprise-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="capability-photo-card hover-tilt group block overflow-hidden border border-border bg-surface-subtle shadow-enterprise-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div className="capability-photo-media">
                     <Image
                       src={visual.src}
                       alt={visual.alt}

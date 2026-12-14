@@ -3,15 +3,9 @@ import {
   CompanyIntroSection,
   DivisionsSection,
   FaqSection,
-  FeaturedProjectsSection,
-  FeaturedSolutionsSection,
   FinalCtaSection,
   HeroSection,
   IndustriesSection,
-  InsightsSection,
-  IntegratedApproachSection,
-  MetricsCounterSection,
-  ProcessSection,
   TechnologyStackSection,
   WhyChooseSection,
 } from "@/components/sections/home";
@@ -54,14 +48,8 @@ export default function HomePage() {
       <CompanyIntroSection />
       <DivisionsSection />
       <IndustriesSection />
-      <MetricsCounterSection />
       <WhyChooseSection />
-      <FeaturedSolutionsSection />
       <TechnologyStackSection />
-      <FeaturedProjectsSection />
-      <ProcessSection />
-      <IntegratedApproachSection />
-      <InsightsSection />
       <FaqSection />
       <FinalCtaSection />
     </>

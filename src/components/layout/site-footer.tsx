@@ -11,13 +11,13 @@ import {
 } from "lucide-react";
 import { navigationConfig } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-import { BrandLogo, Container, Separator } from "@/components/ui";
+import { BrandLogo, Container } from "@/components/ui";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-surface-dark-border bg-surface-dark text-surface-dark-foreground">
+    <footer className="site-footer-surface">
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Column 1: Brand & Company Introduction */}
@@ -25,18 +25,18 @@ export function SiteFooter() {
             <Link
               href="/"
               aria-label="GENZ DIGITAL — Home"
-              className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark"
+              className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-[#193E73]"
             >
               <BrandLogo variant="dark" />
             </Link>
 
-            <p className="max-w-sm text-body-sm text-surface-dark-muted">
+            <p className="max-w-sm text-sm leading-relaxed text-[#E2EEFF]">
               {siteConfig.companyProfile.background}
             </p>
 
             {/* Verified Official Social Channels */}
             <div className="space-y-2.5 pt-2">
-              <p className="text-eyebrow text-surface-dark-foreground">
+              <p className="text-eyebrow text-white">
                 Official Channels
               </p>
               <ul
@@ -49,10 +49,10 @@ export function SiteFooter() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-cyan-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="site-footer-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Globe
-                        className="size-3.5 text-accent-cyan-bright"
+                        className="size-3.5 text-[#93C5FD]"
                         aria-hidden="true"
                       />
                       <span>{social.label}</span>
@@ -68,10 +68,10 @@ export function SiteFooter() {
                     href={siteConfig.contact.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-surface-dark-border bg-white/5 px-3 py-1.5 text-xs font-medium text-surface-dark-foreground transition-enterprise hover:border-accent-emerald-bright/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="site-footer-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <MessageCircle
-                      className="size-3.5 text-accent-emerald-bright"
+                      className="size-3.5 text-[#4ADE80]"
                       aria-hidden="true"
                     />
                     <span>WhatsApp</span>
@@ -90,7 +90,7 @@ export function SiteFooter() {
             aria-label="Service categories"
             className="space-y-4 lg:col-span-3"
           >
-            <h2 className="text-eyebrow text-surface-dark-foreground">
+            <h2 className="text-eyebrow text-white">
               Service Categories
             </h2>
             <ul className="space-y-2.5">
@@ -98,7 +98,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-surface-dark-muted transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="text-sm text-[#E2EEFF] transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {link.title}
                   </Link>
@@ -112,7 +112,7 @@ export function SiteFooter() {
             aria-label="Important navigation"
             className="space-y-4 lg:col-span-2"
           >
-            <h2 className="text-eyebrow text-surface-dark-foreground">
+            <h2 className="text-eyebrow text-white">
               Navigation
             </h2>
             <ul className="space-y-2.5">
@@ -120,7 +120,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-surface-dark-muted transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="text-sm text-[#E2EEFF] transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {link.title}
                   </Link>
@@ -131,59 +131,59 @@ export function SiteFooter() {
 
           {/* Column 4: Verified Contact Information */}
           <div className="space-y-4 lg:col-span-3">
-            <h2 className="text-eyebrow text-surface-dark-foreground">
+            <h2 className="text-eyebrow text-white">
               Contact Information
             </h2>
 
-            <address className="space-y-3 text-sm not-italic text-surface-dark-muted">
+            <address className="space-y-3 text-sm not-italic text-[#E2EEFF]">
               <p className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#93C5FD]"
                   aria-hidden="true"
                 />
                 <span>{siteConfig.address.formatted}</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <Mail
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#93C5FD]"
                   aria-hidden="true"
                 />
                 <a
                   href={siteConfig.contact.emailHref}
-                  className="break-all transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="break-all transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {siteConfig.contact.email}
                 </a>
               </p>
               <p className="flex items-start gap-2.5">
                 <Phone
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#93C5FD]"
                   aria-hidden="true"
                 />
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {siteConfig.contact.phoneDisplay}
                 </a>
               </p>
               <p className="flex items-start gap-2.5">
                 <MessageCircle
-                  className="mt-0.5 size-4 shrink-0 text-accent-emerald-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#4ADE80]"
                   aria-hidden="true"
                 />
                 <a
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   WhatsApp: {siteConfig.contact.whatsappDisplay}
                 </a>
               </p>
               <p className="flex items-start gap-2.5">
                 <Clock
-                  className="mt-0.5 size-4 shrink-0 text-accent-cyan-bright"
+                  className="mt-0.5 size-4 shrink-0 text-[#93C5FD]"
                   aria-hidden="true"
                 />
                 <span>{siteConfig.contact.businessHours} (BST, UTC+6)</span>
@@ -193,7 +193,7 @@ export function SiteFooter() {
             <div className="pt-2">
               <Link
                 href={navigationConfig.cta.href}
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-surface-dark-foreground transition-enterprise hover:text-accent-cyan-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-enterprise hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>{navigationConfig.cta.title}</span>
                 <ArrowRight
@@ -205,9 +205,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <Separator tone="dark" className="my-10" />
+        <hr className="site-footer-divider" />
 
-        <div className="flex flex-col items-start justify-between gap-4 text-xs text-surface-dark-muted sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 text-xs text-[#E2EEFF] sm:flex-row sm:items-center">
           <p>
             &copy; {year} {siteConfig.legalName}. All rights reserved.
           </p>
@@ -216,7 +216,7 @@ export function SiteFooter() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="transition-enterprise hover:text-surface-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="transition-enterprise hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {item.title}
               </Link>

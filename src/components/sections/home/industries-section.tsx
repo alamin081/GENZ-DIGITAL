@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Container, RevealOnScroll } from "@/components/ui";
 import { homepageContent, type IndustryItem } from "@/content/homepage";
+import { MetricsCounterSection } from "./metrics-counter-section";
 
 const INDUSTRY_ICON_MAP: Record<IndustryItem["icon"], LucideIcon> = {
   "building-2": Building2,
@@ -40,32 +41,33 @@ export function IndustriesSection() {
   return (
     <section
       aria-labelledby="industries-heading"
-      className="relative overflow-hidden bg-[#0E0E2C] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[#0E0E2C] pt-20 pb-0 sm:pt-24 lg:pt-28"
     >
-      {/* Subtle Decorative Top-Right Pastel Accent Arc (Matching Reference) */}
+      {/* Subtle Decorative Top-Right Pastel Accent Arc */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 right-10 size-20 rounded-full bg-[#D8F8E8] opacity-90 sm:right-20"
       />
 
       <Container className="relative">
-        {/* Centered Header Matching Previous Section's Regular-Weight Large Display Style */}
-        <div className="mx-auto mb-14 max-w-2xl text-center">
+        {/* Centered Header Matching Core Capabilities Typography Scale */}
+        <div className="mx-auto mb-14 max-w-3xl text-center">
           <h2
             id="industries-heading"
             className="text-section-display text-balance text-white"
           >
-            Industries We Power with Innovation
+            Industries We Power with{" "}
+            <span className="text-brand">Innovation</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+          <p className="text-capability-desc mx-auto mt-5 max-w-2xl text-[#CBD5E1]">
             Our deep engineering expertise across diverse sectors empowers us to
             design resilient software, AI, infrastructure, and security systems
             tailored to your operational realities.
           </p>
         </div>
 
-        {/* 4x2 Generous Pastel Leaf-Shape Cards for All 8 Real Industries */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {/* 3-Column Generous Pastel Leaf-Shape Cards */}
+        <div className="industries-grid">
           {homepageContent.industries.map((industry, index) => {
             const Icon = INDUSTRY_ICON_MAP[industry.icon];
             const pastelBg =
@@ -74,34 +76,34 @@ export function IndustriesSection() {
             return (
               <RevealOnScroll
                 key={industry.title}
-                delayMs={(index % 4) * 50}
-                className="h-full"
+                delayMs={(index % 3) * 50}
+                className="industries-grid-item"
               >
                 <Link
                   href={industry.href}
-                  className={`industry-petal-card group hover-tilt flex h-full flex-col items-center justify-between ${pastelBg} px-6 py-8 text-center text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E2C]`}
+                  className={`industry-petal-card group hover-tilt flex h-full flex-col items-center justify-between ${pastelBg} px-8 py-9 text-center text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E2C]`}
                 >
                   <div className="flex flex-col items-center">
                     <Icon
                       aria-hidden="true"
-                      strokeWidth={1.6}
-                      className="size-8 text-[#111827]"
+                      strokeWidth={1.85}
+                      className="size-10 text-[#111827]"
                     />
 
-                    <h3 className="mt-4 font-heading text-xl leading-snug font-normal tracking-[-0.015em] text-[#111827]">
+                    <h3 className="industry-card-title mt-5 text-[#111827]">
                       {industry.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-[1.65] text-[#374151] sm:text-[15px]">
+                    <p className="industry-card-desc mt-3.5 text-[#374151]">
                       {industry.summary}
                     </p>
                   </div>
 
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#111827]">
+                  <span className="mt-7 inline-flex items-center gap-1.5 text-base font-medium text-[#111827]">
                     <span>Learn More</span>
                     <ArrowRight
                       aria-hidden="true"
-                      className="size-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                      className="size-4 transition-transform duration-150 group-hover:translate-x-1"
                     />
                   </span>
                 </Link>
@@ -109,6 +111,9 @@ export function IndustriesSection() {
             );
           })}
         </div>
+
+        {/* Docked Full-Width Brand Metrics Strip at Bottom Edge */}
+        <MetricsCounterSection />
       </Container>
     </section>
   );
