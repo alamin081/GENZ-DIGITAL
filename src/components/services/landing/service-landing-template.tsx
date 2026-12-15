@@ -630,8 +630,8 @@ export function ServiceLandingTemplate({
           description={content.industries.description}
           titleId="service-use-cases-heading"
           action={
-            <ActionLink href="/industries" withArrow>
-              Explore all industries
+            <ActionLink href="/portfolio" withArrow>
+              Explore reference portfolio
             </ActionLink>
           }
           className="mb-12"

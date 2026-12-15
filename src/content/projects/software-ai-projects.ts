@@ -338,7 +338,7 @@ export const softwareAndAiDemoProjects: readonly PortfolioProject[] = [
     services: ["ai-intelligent-automation", "iot-smart-automation"],
     year: "Reference Demo",
     thumbnail: {
-      src: "/images/homepage/division-ai.jpg",
+      src: "/images/homepage/hero-ai.webp",
       alt: "Computer vision object detection and visual inspection model architecture visual",
       caption:
         "Reference edge computer vision station designed for local on-premise industrial inspection.",

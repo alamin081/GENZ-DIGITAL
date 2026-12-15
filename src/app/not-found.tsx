@@ -6,7 +6,7 @@ import { ActionLink, Badge, Button, Container, Panel } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description:
-    "The requested page on GENZ DIGITAL could not be found. Explore our engineering services, industries, blog, or contact our team.",
+    "The requested page on GENZ DIGITAL could not be found. Explore our engineering services, portfolio, blog, or contact our team.",
   robots: {
     index: false,
     follow: true,
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 const RECOVERY_LINKS = [
-  { href: "/services", label: "Explore All 6 Service Divisions" },
-  { href: "/industries", label: "Browse Industries We Serve" },
-  { href: "/case-studies", label: "Read Technical Case Studies" },
+  { href: "/services", label: "Explore All Service Divisions" },
+  { href: "/portfolio", label: "Inspect Reference Portfolio" },
+  { href: "/about", label: "About GENZ DIGITAL" },
   { href: "/blog", label: "Visit Engineering Blog" },
   { href: "/contact", label: "Request a Free Consultation" },
 ] as const;

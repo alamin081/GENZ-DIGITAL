@@ -475,8 +475,8 @@ export function InfrastructureServiceTemplate({
           description={content.businessApplications.description}
           titleId="infra-applications-heading"
           action={
-            <ActionLink href="/industries" withArrow>
-              Explore industries served
+            <ActionLink href="/portfolio" withArrow>
+              Explore reference portfolio
             </ActionLink>
           }
           className="mb-12"

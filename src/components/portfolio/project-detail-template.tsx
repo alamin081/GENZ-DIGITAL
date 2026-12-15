@@ -25,7 +25,6 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import { siteConfig } from "@/config/site";
-import { getIndustryBySlug } from "@/content/industries";
 import { getIndividualService } from "@/content/services";
 import { buildBreadcrumbSchema } from "@/lib/structured-data";
 import { getAbsoluteUrl } from "@/lib/utils";
@@ -44,10 +43,6 @@ export function ProjectDetailTemplate({
   const connectedServices = project.relatedServices
     .map((ref) => getIndividualService(ref.divisionSlug, ref.serviceSlug))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-
-  const relatedIndustry = project.relatedIndustrySlug
-    ? getIndustryBySlug(project.relatedIndustrySlug)
-    : undefined;
 
   const structuredData = [
     {
@@ -272,17 +267,6 @@ export function ProjectDetailTemplate({
                   </li>
                 ))}
               </ul>
-              {relatedIndustry ? (
-                <div className="border-t border-border/70 pt-3">
-                  <ActionLink
-                    href={relatedIndustry.canonicalPath}
-                    withArrow
-                    size="sm"
-                  >
-                    Explore {relatedIndustry.name} Industry Solutions
-                  </ActionLink>
-                </div>
-              ) : null}
             </Panel>
           </div>
 

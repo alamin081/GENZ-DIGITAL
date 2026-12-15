@@ -1,4 +1,3 @@
-import type { IndustrySlug } from "./industry";
 import type { ServiceSlug } from "./service";
 
 export type PortfolioCategorySlug =
@@ -49,7 +48,7 @@ export interface PortfolioProject extends ProjectSummary {
   readonly category: PortfolioCategorySlug;
   readonly categoryLabel: string;
   readonly representativeEnvironment: string;
-  readonly relatedIndustrySlug?: IndustrySlug;
+  readonly relatedIndustrySlug?: string;
   readonly thumbnail: {
     readonly src: string;
     readonly alt: string;
@@ -71,15 +70,6 @@ export interface PortfolioProject extends ProjectSummary {
   readonly keyDeliverables: readonly string[];
   readonly deploymentConsiderations: readonly string[];
   readonly relatedServices: readonly PortfolioServiceRef[];
-}
-
-export interface CaseStudySummary {
-  readonly slug: string;
-  readonly title: string;
-  readonly industry: string;
-  readonly summary: string;
-  readonly publishedAt: string;
-  readonly services: readonly ServiceSlug[];
 }
 
 export interface ArticleSummary {

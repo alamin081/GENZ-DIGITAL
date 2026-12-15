@@ -1,6 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { IndustryIcon } from "@/components/industries";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building,
+  Building2,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Layers,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 import {
   ActionLink,
   Badge,
@@ -14,11 +25,22 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import { aboutPageContent } from "@/content/about";
-import { getAllIndustries } from "@/content/industries";
+import { homepageContent, type IndustryItem } from "@/content/homepage";
+
+const SECTOR_ICON_MAP: Record<IndustryItem["icon"], LucideIcon> = {
+  "building-2": Building2,
+  factory: Factory,
+  "graduation-cap": GraduationCap,
+  "heart-pulse": HeartPulse,
+  "shopping-bag": ShoppingBag,
+  landmark: Landmark,
+  building: Building,
+  layers: Layers,
+};
 
 export function AboutCapabilitiesIndustriesCta() {
   const { capabilities, industries: industriesHeader, cta } = aboutPageContent;
-  const industries = getAllIndustries();
+  const sectors = homepageContent.industries;
 
   return (
     <>
@@ -86,7 +108,7 @@ export function AboutCapabilitiesIndustriesCta() {
         </div>
       </Section>
 
-      {/* 11. Industries We Support */}
+      {/* 11. Sectors We Support (Links directly to matching GENZ DIGITAL Services) */}
       <Section
         surface="canvas"
         spacing="default"
@@ -99,46 +121,47 @@ export function AboutCapabilitiesIndustriesCta() {
           description={industriesHeader.description}
           titleId="about-industries-heading"
           action={
-            <ActionLink href="/industries" withArrow>
-              Explore all 8 industries
+            <ActionLink href="/services" withArrow>
+              Explore all services
             </ActionLink>
           }
           className="mb-12"
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry) => (
-            <Link
-              key={industry.slug}
-              href={industry.canonicalPath}
-              className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Card variant="interactive" className="h-full">
-                <CardHeader className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-brand-tint text-brand transition-enterprise group-hover:border-brand/30 group-hover:bg-brand group-hover:text-brand-foreground">
-                      <IndustryIcon name={industry.icon} className="size-5" />
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-4 text-muted-foreground transition-enterprise group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
-                    />
-                  </div>
-                  <CardTitle className="text-base transition-enterprise group-hover:text-brand">
-                    {industry.name}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-3">
-                    {industry.cardSummary}
-                  </CardDescription>
-                  <div className="pt-1">
-                    <Badge variant="tech">
-                      {industry.solutions.items.length} Mapped Pillars
-                    </Badge>
-                  </div>
-                </CardHeader>
-              </Card>
-            </Link>
-          ))}
+          {sectors.map((sector) => {
+            const Icon = SECTOR_ICON_MAP[sector.icon];
+            return (
+              <Link
+                key={sector.title}
+                href={sector.href}
+                className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Card variant="interactive" className="h-full">
+                  <CardHeader className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-brand-tint text-brand transition-enterprise group-hover:border-brand/30 group-hover:bg-brand group-hover:text-brand-foreground">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 text-muted-foreground transition-enterprise group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                      />
+                    </div>
+                    <CardTitle className="text-base transition-enterprise group-hover:text-brand">
+                      {sector.title}
+                    </CardTitle>
+                    <CardDescription className="line-clamp-3">
+                      {sector.summary}
+                    </CardDescription>
+                    <div className="pt-1">
+                      <Badge variant="tech">{sector.focusAreas}</Badge>
+                    </div>
+                  </CardHeader>
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </Section>
 

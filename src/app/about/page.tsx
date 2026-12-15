@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import {
-  AboutCapabilitiesIndustriesCta,
   AboutCompanyIntro,
-  AboutDivisions,
-  AboutEngineeringGallery,
   AboutExecutiveLeadership,
   AboutHero,
-  AboutOfficeWorkspace,
-  AboutPhilosophyAndInnovation,
-  AboutProcessAndWhy,
   AboutPurposeAndMission,
-  AboutTeamSection,
 } from "@/components/about";
 import { JsonLd } from "@/components/seo";
 import { siteConfig } from "@/config/site";
@@ -56,35 +49,14 @@ export default function AboutPage() {
       {/* 1. About GENZ DIGITAL Hero */}
       <AboutHero />
 
-      {/* 2. Company Introduction + Editable Corporate Placeholders */}
+      {/* 2. Company Story & Verified Facts */}
       <AboutCompanyIntro />
 
-      {/* 3. Our Purpose & 4. Mission, Vision and Core Values */}
+      {/* 3. Mission, Vision & Core Values */}
       <AboutPurposeAndMission />
 
-      {/* 5. Founder / CEO Executive Leadership Profile */}
+      {/* 4. Leadership + Full-Bleed Explore Banner */}
       <AboutExecutiveLeadership />
-
-      {/* 6. Engineering & Operations Team Grid */}
-      <AboutTeamSection />
-
-      {/* 7. Office, Workspace & Consultation Environment */}
-      <AboutOfficeWorkspace />
-
-      {/* 8. Engineering Environment Gallery Across Six Practices */}
-      <AboutEngineeringGallery />
-
-      {/* 9. Our Six Technology Divisions */}
-      <AboutDivisions />
-
-      {/* 6. Our Engineering Philosophy & 7. Our Approach to Innovation */}
-      <AboutPhilosophyAndInnovation />
-
-      {/* 8. Our Solution Development Process & 9. Why Choose GENZ DIGITAL */}
-      <AboutProcessAndWhy />
-
-      {/* 10. Our Technology Capabilities, 11. Industries We Support & 12. Contact CTA */}
-      <AboutCapabilitiesIndustriesCta />
     </>
   );
 }

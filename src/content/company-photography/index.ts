@@ -112,6 +112,35 @@ export const companyPhotographyContent = {
     facebookHref: siteConfig.socialLinks[0]?.href ?? null,
   } satisfies ExecutiveProfile,
 
+  coFounder: {
+    id: "md-husne-jaman-shahed",
+    name: "MD Husne Jaman Shahed",
+    designation: "Co-Founder",
+    currentIndustryRole: null,
+    company: siteConfig.name,
+    location: siteConfig.address.formatted,
+    photo: {
+      src: "/images/team/md-husne-jaman-shahed-co-founder.webp",
+      alt: "MD Husne Jaman Shahed — Co-Founder of GENZ DIGITAL",
+      objectPosition: "object-top",
+    },
+    biography:
+      "As Co-Founder of GENZ DIGITAL, MD Husne Jaman Shahed drives modern digital product engineering, client technology delivery, and scalable web and intelligent system initiatives — helping organizations turn operational goals into clean, dependable software and connected digital experiences.",
+    expertise: [
+      "Product Engineering",
+      "Software Architecture",
+      "Digital Strategy",
+      "Client Delivery",
+    ],
+    missionStatement:
+      "Delivering clean, scalable, and dependable technology engineered for lasting business growth.",
+    visionStatement: siteConfig.companyProfile.vision,
+    contactEmail: siteConfig.contact.email,
+    contactEmailHref: siteConfig.contact.emailHref,
+    whatsappHref: siteConfig.contact.whatsappHref,
+    facebookHref: siteConfig.socialLinks[0]?.href ?? null,
+  } satisfies ExecutiveProfile,
+
   teamSummary: {
     eyebrow: "Our People & Engineering Team",
     title: "Built by a Focused Five-Member Team Committed to Craft",

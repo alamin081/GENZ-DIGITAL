@@ -14,8 +14,81 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { navigationConfig } from "@/config/navigation";
 import { servicesConfig } from "@/config/services";
-import { Button, Container, ServiceIcon } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import type { ServiceSlug } from "@/types";
+
+function MegaMenuIcon({ slug }: { readonly slug: ServiceSlug }) {
+  const props = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "#111827",
+    strokeWidth: 1.65,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+    className: "mt-0.5 size-6 shrink-0",
+  };
+
+  switch (slug) {
+    /* Software Engineering — clean terminal prompt & modular architecture layers */
+    case "software-engineering":
+      return (
+        <svg {...props}>
+          <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" />
+          <path d="M3 12L12 16.5L21 12" />
+          <path d="M3 16.5L12 21L21 16.5" />
+        </svg>
+      );
+
+    /* AI & Intelligent Automation — neural network topology with central intelligence node */
+    case "ai-intelligent-automation":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="2.75" />
+          <circle cx="5" cy="6" r="1.75" />
+          <circle cx="19" cy="6" r="1.75" />
+          <circle cx="5" cy="18" r="1.75" />
+          <circle cx="19" cy="18" r="1.75" />
+          <path d="M6.4 7.2L9.9 10.2M17.6 7.2L14.1 10.2M6.4 16.8L9.9 13.8M17.6 16.8L14.1 13.8" />
+        </svg>
+      );
+
+    /* IT Infrastructure & Data Center — enterprise cloud-linked server & network bus */
+    case "it-infrastructure-data-center":
+      return (
+        <svg {...props}>
+          <path d="M6.5 16H17.5A3.5 3.5 0 0 0 18.2 9.1A5.25 5.25 0 0 0 8.1 7.5A4 4 0 0 0 6.5 16Z" />
+          <path d="M12 16V20.5" />
+          <path d="M7.5 20.5H16.5" />
+          <circle cx="12" cy="20.5" r="1.25" fill="#111827" stroke="none" />
+        </svg>
+      );
+
+    /* Physical Security & Surveillance — architectural CCTV camera & mount */
+    case "physical-security-surveillance":
+      return (
+        <svg {...props}>
+          <path d="M3 16.5V20.5" />
+          <path d="M3 18.5H8.5L10.5 15" />
+          <path d="M5.5 9.5L18 5.5L20.5 12L8 16L5.5 9.5Z" />
+          <path d="M19.2 8.8L21.5 8.1L22.3 10.4L20 11.1" />
+        </svg>
+      );
+
+    /* IoT & Smart Automation — wireless connected edge sensor & telemetry waves */
+    case "iot-smart-automation":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="2.25" />
+          <path d="M8.5 8.5A5 5 0 0 0 8.5 15.5" />
+          <path d="M15.5 8.5A5 5 0 0 1 15.5 15.5" />
+          <path d="M5.6 5.6A9 9 0 0 0 5.6 18.4" />
+          <path d="M18.4 5.6A9 9 0 0 1 18.4 18.4" />
+        </svg>
+      );
+  }
+}
 
 export function ServicesMegaMenu() {
   const [open, setOpen] = useState(false);
@@ -55,7 +128,7 @@ export function ServicesMegaMenu() {
     clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       setOpen(false);
-    }, 140);
+    }, 150);
   }, [clearCloseTimer]);
 
   const focusFirstMenuLink = useCallback(() => {
@@ -172,7 +245,7 @@ export function ServicesMegaMenu() {
         ) : null}
       </div>
 
-      {/* Kept in SSR DOM for full search-engine crawlability; inert + invisible when closed */}
+      {/* Compact full-width mega menu flush directly beneath the header */}
       <div
         id={panelId}
         ref={panelRef}
@@ -180,124 +253,75 @@ export function ServicesMegaMenu() {
         aria-label="GENZ DIGITAL Services Mega Menu"
         aria-hidden={!open}
         inert={!open}
-        className={cn(
-          "absolute inset-x-0 top-full z-50 pt-2 transition-[opacity,transform,visibility] duration-200 ease-out",
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "pointer-events-none invisible -translate-y-1.5 opacity-0",
-        )}
+        data-open={open ? "true" : "false"}
+        className="mega-menu-panel"
       >
-        <Container size="default">
-          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-enterprise-mega">
-            {/* Compact Top Header Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[#F8FAFC] px-5 py-3">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-brand-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-brand-deep uppercase">
-                  5 Engineering Divisions
-                </span>
-                <p className="hidden text-xs text-muted-foreground sm:block">
-                  Integrated software, applied AI, infrastructure, surveillance, and IoT systems.
-                </p>
-              </div>
-              <Link
-                href="/services"
-                onClick={() => setOpen(false)}
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-deep transition-enterprise hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>View all services</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
-
-            {/* Balanced 3x2 Executive Grid (5 Divisions + 1 Dark Spotlight Card) */}
-            <div className="grid gap-3.5 p-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mega-menu-surface">
+          <Container className="mega-menu-body">
+            <div className="mega-menu-columns">
               {servicesConfig.map((service) => (
-                <div
-                  key={service.slug}
-                  className="flex flex-col rounded-xl border border-border/80 bg-[#FAFBFD] p-3.5 transition-enterprise hover:border-brand/45 hover:bg-white hover:shadow-enterprise-xs"
-                >
+                <div key={service.slug} className="mega-menu-col">
                   <Link
                     href={`/services/${service.slug}`}
                     onClick={() => setOpen(false)}
-                    className="group flex items-start gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="mega-menu-heading-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-tint text-brand-deep transition-enterprise group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-                      <ServiceIcon name={service.icon} className="size-4" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground transition-enterprise group-hover:text-brand-deep">
-                        <span className="truncate">{service.title}</span>
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="size-3.5 shrink-0 text-brand opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
-                        />
-                      </span>
-                      <span className="mt-0.5 block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-                        {service.category}
-                      </span>
+                    <MegaMenuIcon slug={service.slug} />
+                    <span className="mega-menu-heading-text">
+                      {service.title}
                     </span>
                   </Link>
 
                   <ul
                     aria-label={`${service.title} sub-services`}
-                    className="mt-2.5 grid grid-cols-1 gap-0.5 border-t border-border/70 pt-2"
+                    className="mt-4 space-y-1.5"
                   >
                     {service.subServices.map((sub) => (
                       <li key={sub.slug}>
                         <Link
                           href={sub.href}
                           onClick={() => setOpen(false)}
-                          className="group/sub flex items-center justify-between rounded-md px-2 py-1 text-xs text-muted-foreground transition-enterprise hover:bg-brand-tint/70 hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="mega-menu-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          <span className="truncate">{sub.title}</span>
-                          <ArrowRight
-                            aria-hidden="true"
-                            className="size-3 shrink-0 opacity-0 transition-all duration-150 group-hover/sub:translate-x-0.5 group-hover/sub:opacity-100"
-                          />
+                          {sub.title}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
-
-              {/* 6th Grid Cell: Executive Consultation Spotlight (Balances 3x2 Grid) */}
-              <div className="flex flex-col justify-between rounded-xl border border-surface-dark-border bg-surface-dark p-4 text-white">
-                <div className="space-y-2">
-                  <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-brand uppercase">
-                    Architecture Advisory
-                  </span>
-                  <h3 className="font-heading text-base font-semibold leading-snug text-white">
-                    Need a Unified Multi-Division Solution?
-                  </h3>
-                  <p className="text-xs leading-relaxed text-surface-dark-muted">
-                    Scope software, AI, infrastructure, surveillance, or IoT with our engineering leads.
-                  </p>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-2">
-                  <Button
-                    asChild
-                    variant="brand"
-                    size="sm"
-                    className="rounded-full px-4 text-xs font-semibold text-white"
-                  >
-                    <Link
-                      href={navigationConfig.cta.href}
-                      onClick={() => setOpen(false)}
-                    >
-                      {navigationConfig.cta.title}
-                      <ArrowRight aria-hidden="true" className="size-3.5" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
             </div>
+          </Container>
+
+          <div className="mega-menu-footer-bar">
+            <Container className="mega-menu-footer-inner flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs text-[#6B7280] sm:text-sm">
+                Five integrated engineering divisions — Software, AI,
+                Infrastructure, Security &amp; IoT.
+              </p>
+
+              <div className="flex items-center gap-6">
+                <Link
+                  href="/services"
+                  onClick={() => setOpen(false)}
+                  className="mega-menu-footer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Explore All Services</span>
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+
+                <Link
+                  href={navigationConfig.cta.href}
+                  onClick={() => setOpen(false)}
+                  className="mega-menu-footer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>{navigationConfig.cta.title}</span>
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+            </Container>
           </div>
-        </Container>
+        </div>
       </div>
     </div>
   );

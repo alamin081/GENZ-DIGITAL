@@ -479,8 +479,8 @@ export function AdvisoryServiceTemplate({
           description={content.useCases.description}
           titleId="advisory-usecases-heading"
           action={
-            <ActionLink href="/industries" withArrow>
-              Explore industries served
+            <ActionLink href="/portfolio" withArrow>
+              Explore reference portfolio
             </ActionLink>
           }
           className="mb-12"

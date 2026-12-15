@@ -4,7 +4,6 @@ import type {
   PortfolioProject,
   ProjectSummary,
 } from "@/types";
-import { caseStudiesCatalog, getAllCaseStudies } from "@/content/case-studies";
 import { portfolioCategories } from "./categories";
 import { infraAndSecurityDemoProjects } from "./infra-security-projects";
 import { softwareAndAiDemoProjects } from "./software-ai-projects";
@@ -12,7 +11,7 @@ import { softwareAndAiDemoProjects } from "./software-ai-projects";
 export { portfolioCategories };
 
 /**
- * Clearly labeled demonstration portfolio projects spanning all 11 GENZ DIGITAL
+ * Clearly labeled demonstration portfolio projects spanning GENZ DIGITAL
  * engineering categories. Replace or augment with client-approved project records
  * as real deployments are authorized for public showcase.
  */
@@ -22,10 +21,6 @@ export const portfolioProjects: readonly PortfolioProject[] = [
 ];
 
 export const projectsContent: readonly ProjectSummary[] = portfolioProjects;
-
-export const caseStudiesContent = caseStudiesCatalog;
-
-export { getAllCaseStudies };
 
 export function getAllProjects(): readonly PortfolioProject[] {
   return portfolioProjects;

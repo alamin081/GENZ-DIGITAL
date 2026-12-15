@@ -306,17 +306,17 @@ export default function ContactPage() {
               <ul className="space-y-2.5">
                 <li>
                   <ActionLink href="/services" withArrow size="sm">
-                    Browse all 6 service divisions
+                    Browse all service divisions
                   </ActionLink>
                 </li>
                 <li>
-                  <ActionLink href="/industries" withArrow size="sm">
-                    Explore industry-specific solutions
+                  <ActionLink href="/portfolio" withArrow size="sm">
+                    Inspect reference architecture portfolio
                   </ActionLink>
                 </li>
                 <li>
-                  <ActionLink href="/case-studies" withArrow size="sm">
-                    Review technical architecture case studies
+                  <ActionLink href="/blog" withArrow size="sm">
+                    Read technical engineering guides
                   </ActionLink>
                 </li>
               </ul>

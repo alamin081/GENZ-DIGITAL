@@ -94,8 +94,8 @@ export const servicesPageContent = {
       href: "/contact",
     },
     secondaryCta: {
-      label: "Explore Industries We Serve",
-      href: "/industries",
+      label: "Explore Engineering Portfolio",
+      href: "/portfolio",
     },
   },
 } as const;

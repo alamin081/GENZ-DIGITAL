@@ -359,7 +359,7 @@ export const homepageContent = {
       summary:
         "Enterprise software, structured office networks, smart meeting environments, and biometric access control.",
       focusAreas: "Enterprise IT, Access & BMS",
-      href: "/industries/corporate-business",
+      href: "/services/software-development",
       icon: "building-2",
     },
     {
@@ -367,7 +367,7 @@ export const homepageContent = {
       summary:
         "Factory floor telemetry, production software, perimeter CCTV, safety video analytics, and industrial networking.",
       focusAreas: "Industrial IoT, Vision & OT Security",
-      href: "/industries/manufacturing",
+      href: "/services/iot-solutions",
       icon: "factory",
     },
     {
@@ -375,7 +375,7 @@ export const homepageContent = {
       summary:
         "Campus-wide connectivity, digital administration portals, smart classrooms, and centralized campus surveillance.",
       focusAreas: "Campus Networks & Digital Portals",
-      href: "/industries/education",
+      href: "/services/network-infrastructure",
       icon: "graduation-cap",
     },
     {
@@ -383,7 +383,7 @@ export const homepageContent = {
       summary:
         "High-availability infrastructure, secure clinical portals, environmental monitoring, and controlled facility access.",
       focusAreas: "Resilient IT & Controlled Zones",
-      href: "/industries/healthcare",
+      href: "/services/it-infrastructure",
       icon: "heart-pulse",
     },
     {
@@ -391,7 +391,7 @@ export const homepageContent = {
       summary:
         "Multi-branch software, intelligent video analytics, parking and gate management, and resilient point-of-sale networks.",
       focusAreas: "Video Analytics & Branch IT",
-      href: "/industries/retail",
+      href: "/services/video-analytics",
       icon: "shopping-bag",
     },
     {
@@ -399,7 +399,7 @@ export const homepageContent = {
       summary:
         "Hardened network architecture, data center resilience, structured infrastructure, and enterprise physical access integration.",
       focusAreas: "Data Centers, Networks & Access",
-      href: "/industries/banking-finance",
+      href: "/services/data-center-solutions",
       icon: "landmark",
     },
     {
@@ -407,7 +407,7 @@ export const homepageContent = {
       summary:
         "Large-scale surveillance command centers, secure data infrastructure, digital service portals, and technical consultancy.",
       focusAreas: "Command Centers & Public Systems",
-      href: "/industries/government",
+      href: "/services/custom-cctv-solutions",
       icon: "building",
     },
     {
@@ -415,7 +415,7 @@ export const homepageContent = {
       summary:
         "Unified BMS automation, energy and air-quality telemetry, IP intercoms, turnstiles, and centralized facility dashboards.",
       focusAreas: "IoT BMS, Energy & Security",
-      href: "/industries/smart-buildings",
+      href: "/services/smart-automation",
       icon: "layers",
     },
   ] satisfies readonly IndustryItem[],

@@ -54,10 +54,10 @@ export const editableCompanyProfileFacts: readonly EditableCompanyFact[] = [
   },
   {
     id: "founder-leadership",
-    label: "Founder & Leadership",
-    value: `${siteConfig.companyProfile.founderName} — ${siteConfig.companyProfile.founderDesignation}`,
+    label: "Founders & Leadership",
+    value: `${siteConfig.companyProfile.founderName} (${siteConfig.companyProfile.founderDesignation}) & MD Husne Jaman Shahed (Co-Founder)`,
     isPlaceholder: false,
-    guidance: "Verified founder and executive designation.",
+    guidance: "Verified founders and executive designations.",
   },
   {
     id: "team-size",
@@ -566,7 +566,7 @@ export const aboutPageContent = {
     primaryHref: "/contact",
     secondaryLabel: "Explore Our Services",
     secondaryHref: "/services",
-    tertiaryLabel: "Explore Industries We Serve",
-    tertiaryHref: "/industries",
+    tertiaryLabel: "Explore Engineering Portfolio",
+    tertiaryHref: "/portfolio",
   },
 } as const;

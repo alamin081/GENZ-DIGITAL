@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 import { servicesConfig } from "@/config/services";
 import { getAllArticles } from "@/content/articles";
 import { getAllBlogCategorySlugs } from "@/content/blog/categories";
-import { getAllIndustries } from "@/content/industries";
-import { getAllCaseStudies, getAllProjects } from "@/content/projects";
+import { getAllProjects } from "@/content/projects";
 import { getAllIndividualServices } from "@/content/services";
 import { getAbsoluteUrl } from "@/lib/utils";
 
@@ -15,9 +14,7 @@ const STATIC_ROUTES: ReadonlyArray<{
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/industries", changeFrequency: "monthly", priority: 0.8 },
   { path: "/portfolio", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/case-studies", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
@@ -51,30 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  const industryEntries: MetadataRoute.Sitemap = getAllIndustries().map(
-    (industry) => ({
-      url: getAbsoluteUrl(industry.canonicalPath),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    }),
-  );
-
   const projectEntries: MetadataRoute.Sitemap = getAllProjects().map(
     (project) => ({
       url: getAbsoluteUrl(`/portfolio/${project.slug}`),
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
-    }),
-  );
-
-  const caseStudyEntries: MetadataRoute.Sitemap = getAllCaseStudies().map(
-    (study) => ({
-      url: getAbsoluteUrl(`/case-studies/${study.slug}`),
-      lastModified: new Date(study.publishedAt),
-      changeFrequency: "monthly",
-      priority: 0.75,
     }),
   );
 
@@ -99,9 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticEntries,
     ...serviceEntries,
     ...individualServiceEntries,
-    ...industryEntries,
     ...projectEntries,
-    ...caseStudyEntries,
     ...articleEntries,
     ...blogCategoryEntries,
   ];

@@ -450,7 +450,7 @@ export default function DesignSystemPage() {
               <ActionLink href="/services" withArrow>
                 Brand CTA Link
               </ActionLink>
-              <ActionLink href="/case-studies" variant="primary" withArrow>
+              <ActionLink href="/portfolio" variant="primary" withArrow>
                 Primary Link
               </ActionLink>
               <ActionLink href="/about" variant="inline">

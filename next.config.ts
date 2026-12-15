@@ -156,6 +156,26 @@ const canonicalRedirects = [
     destination: "/terms",
     permanent: true,
   },
+  {
+    source: "/industries",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/industries/:path*",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/case-studies",
+    destination: "/portfolio",
+    permanent: true,
+  },
+  {
+    source: "/case-studies/:path*",
+    destination: "/portfolio",
+    permanent: true,
+  },
 ];
 
 const nextConfig: NextConfig = {

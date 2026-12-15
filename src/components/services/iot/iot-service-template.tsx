@@ -504,8 +504,8 @@ export function IotServiceTemplate({ content }: IotServiceTemplateProps) {
           description={content.industryApplications.description}
           titleId="iot-industries-heading"
           action={
-            <ActionLink href="/industries" withArrow>
-              Explore all industries
+            <ActionLink href="/portfolio" withArrow>
+              Explore reference portfolio
             </ActionLink>
           }
           className="mb-12"

@@ -7,10 +7,8 @@ import { BrandLogo, Button, Container } from "@/components/ui";
 const RESPONSIVE_ITEM_VISIBILITY: Record<string, string> = {
   "/": "hidden xl:inline-flex",
   "/about": "hidden xl:inline-flex",
-  "/industries": "hidden lg:inline-flex",
   "/portfolio": "hidden lg:inline-flex",
-  "/case-studies": "hidden xl:inline-flex",
-  "/blog": "hidden xl:inline-flex",
+  "/blog": "hidden lg:inline-flex",
   "/contact": "hidden md:inline-flex",
 };
 
