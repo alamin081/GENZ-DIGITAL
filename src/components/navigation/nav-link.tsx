@@ -32,10 +32,10 @@ export function NavLink({
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "text-nav-item relative inline-flex items-center whitespace-nowrap rounded-md px-3 py-2 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "text-nav-item relative inline-flex items-center whitespace-nowrap rounded-lg px-3.5 py-2.5 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
-          ? "text-foreground"
-          : "text-foreground/80 hover:bg-black/[0.04] hover:text-foreground",
+          ? "text-brand-deep"
+          : "text-foreground/85 hover:bg-[#0F2547]/[0.06] hover:text-brand-deep",
         className,
       )}
     >

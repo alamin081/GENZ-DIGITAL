@@ -19,6 +19,11 @@ export {
   type PortfolioProjectShowcaseProps,
 } from "./portfolio-project-showcase";
 export {
+  PortfolioHeroCollage,
+  type PortfolioCollageItem,
+  type PortfolioHeroCollageProps,
+} from "./portfolio-hero-collage";
+export {
   PortfolioSpotlightStage,
   type PortfolioSpotlightStageProps,
 } from "./portfolio-spotlight-stage";

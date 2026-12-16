@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ChevronDown } from "lucide-react";
 import { DivisionPremiumIcon } from "@/components/sections/home/division-premium-icon";
 import { cn } from "@/lib/utils";
 import type { ServiceDivisionCatalog, ServiceSlug } from "@/types";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface ServicesCatalogBrowserProps {
   readonly divisions: readonly ServiceDivisionCatalog[];
@@ -16,6 +21,7 @@ const INITIAL_VISIBLE_SERVICES = 3;
 export function ServicesCatalogBrowser({
   divisions,
 }: ServicesCatalogBrowserProps) {
+  const catalogRef = useRef<HTMLDivElement>(null);
   const [activeDivision, setActiveDivision] = useState<"all" | ServiceSlug>(
     "all",
   );
@@ -93,6 +99,128 @@ export function ServicesCatalogBrowser({
     }));
   };
 
+  // Refresh downstream ScrollTrigger positions whenever a division expands/collapses
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [expandedDivisions]);
+
+  // Dynamic GSAP ScrollTrigger choreography for the interactive division banners & service cards
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const bindBatch = (
+          elements: HTMLElement[],
+          from: gsap.TweenVars,
+          to: gsap.TweenVars,
+          start = "top 91%",
+        ) => {
+          if (elements.length === 0) return;
+
+          gsap.set(elements, { ...from, force3D: true });
+
+          ScrollTrigger.batch(elements, {
+            start,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                ...to,
+                stagger: 0,
+                force3D: true,
+                overwrite: true,
+                clearProps: "transform,clipPath",
+              });
+            },
+            onEnterBack: (batch) => {
+              gsap.to(batch, {
+                ...to,
+                duration: 0.52,
+                stagger: 0,
+                force3D: true,
+                overwrite: true,
+                clearProps: "transform,clipPath",
+              });
+            },
+            onLeaveBack: (batch) => {
+              gsap.to(batch, {
+                ...from,
+                duration: 0.35,
+                stagger: 0,
+                ease: "power2.in",
+                force3D: true,
+                overwrite: true,
+              });
+            },
+          });
+        };
+
+        // Filter tab bar — crisp scale-settle
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-tabs"]'),
+          { scale: 0.95, y: 24, opacity: 0 },
+          { scale: 1, y: 0, opacity: 1, duration: 0.72, ease: "expo.out" },
+          "top 92%",
+        );
+
+        // Division banners — left text glides in from left, right media unveils with curtain clip-path + un-zoom
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-banner-copy"]'),
+          { x: -34, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.74, ease: "power3.out" },
+          "top 90%",
+        );
+
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-banner-media"]'),
+          {
+            clipPath: "inset(12% 0% 12% 0% round 12px)",
+            scale: 0.96,
+            opacity: 0,
+          },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 8px)",
+            scale: 1,
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.out",
+          },
+          "top 90%",
+        );
+
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-banner-img"]'),
+          { scale: 1.12 },
+          { scale: 1, duration: 1.0, ease: "power2.out" },
+          "top 90%",
+        );
+
+        // 3-Column Service Cards — synchronous bottom-up row reveal (all cards in a row rise together)
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-card"]'),
+          { y: 58, scale: 0.97, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.72, ease: "power3.out" },
+          "top 92%",
+        );
+
+        // See All toggle buttons — soft rise
+        bindBatch(
+          gsap.utils.toArray<HTMLElement>('[data-gsap="svc-toggle"]'),
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+          "top 94%",
+        );
+
+        ScrollTrigger.refresh();
+      });
+
+      return () => mm.revert();
+    },
+    { scope: catalogRef, dependencies: [activeDivision] },
+  );
+
   const totalServices = divisions.reduce(
     (sum, div) => sum + div.services.length,
     0,
@@ -104,11 +232,12 @@ export function ServicesCatalogBrowser({
       : divisions.filter((div) => div.slug === activeDivision);
 
   return (
-    <div className="space-y-12">
+    <div ref={catalogRef} className="space-y-12">
       {/* Home-Style Centered Tab Filter Bar */}
       <div
         role="tablist"
         aria-label="Filter services by engineering division"
+        data-gsap="svc-tabs"
         className="tech-tabs-card mx-auto max-w-5xl"
       >
         <div className="tech-tabs-bar">
@@ -168,8 +297,11 @@ export function ServicesCatalogBrowser({
               className="scroll-mt-32 space-y-8"
             >
               {/* Division Banner Header */}
-              <div className="grid items-center gap-6 rounded-2xl border border-border bg-white p-6 shadow-enterprise-xs lg:grid-cols-12 lg:gap-8 lg:p-8">
-                <div className="space-y-4 lg:col-span-7">
+              <div className="grid items-center gap-6 overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-enterprise-xs lg:grid-cols-12 lg:gap-8 lg:p-8">
+                <div
+                  data-gsap="svc-banner-copy"
+                  className="space-y-4 lg:col-span-7"
+                >
                   <div className="flex items-center gap-3">
                     <DivisionPremiumIcon
                       slug={division.slug}
@@ -191,13 +323,14 @@ export function ServicesCatalogBrowser({
                   </p>
                 </div>
 
-                <div className="lg:col-span-5">
+                <div data-gsap="svc-banner-media" className="lg:col-span-5">
                   <div className="capability-photo-card group relative block aspect-[16/10] w-full overflow-hidden border border-border bg-surface-subtle shadow-enterprise-xs">
                     <Image
                       src={division.visual.src}
                       alt={division.visual.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 440px"
+                      data-gsap="svc-banner-img"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
@@ -213,6 +346,9 @@ export function ServicesCatalogBrowser({
                   <article
                     key={service.slug}
                     id={`service-${service.slug}`}
+                    data-gsap={
+                      index < INITIAL_VISIBLE_SERVICES ? "svc-card" : undefined
+                    }
                     data-highlighted={
                       highlightedService === service.slug ? "true" : undefined
                     }
@@ -249,7 +385,7 @@ export function ServicesCatalogBrowser({
 
               {/* Inline See All / Show Less Toggle */}
               {hasMore ? (
-                <div className="flex justify-center pt-1">
+                <div data-gsap="svc-toggle" className="flex justify-center pt-1">
                   <button
                     type="button"
                     aria-expanded={isExpanded}

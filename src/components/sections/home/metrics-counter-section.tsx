@@ -1,40 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { companyDeliveryMetrics } from "@/config/metrics";
 
-interface CounterMetricItem {
-  readonly id: string;
-  readonly target: number;
-  readonly suffix: string;
-  readonly label: string;
-}
-
-const COUNTER_METRICS: readonly CounterMetricItem[] = [
-  {
-    id: "happy-clients",
-    target: 50,
-    suffix: "+",
-    label: "Happy clients",
-  },
-  {
-    id: "years-in-business",
-    target: 1,
-    suffix: "+",
-    label: "Years in business",
-  },
-  {
-    id: "projects",
-    target: 5,
-    suffix: "+",
-    label: "Enterprise projects",
-  },
-  {
-    id: "team-members",
-    target: 10,
-    suffix: "+",
-    label: "Specialists on the team",
-  },
-] as const;
+const COUNTER_METRICS = companyDeliveryMetrics;
 
 const ANIMATION_DURATION_MS = 1200;
 

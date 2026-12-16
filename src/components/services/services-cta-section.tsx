@@ -12,10 +12,11 @@ export function ServicesCtaSection() {
       className="bg-[#F8F8FC] py-16 sm:py-20 lg:py-24"
     >
       <Container>
-        <div className="cta-showcase-card">
+        <div data-gsap="svc-cta-card" className="cta-showcase-card">
           {/* Exact Home-Page Architectural Concentric Arcs */}
           <svg
             aria-hidden="true"
+            data-gsap="svc-cta-arcs"
             viewBox="0 0 1200 420"
             fill="none"
             preserveAspectRatio="none"

@@ -1,43 +1,29 @@
 import { Compass, Target } from "lucide-react";
 import { Container } from "@/components/ui";
+import { companyDeliveryMetrics } from "@/config/metrics";
 import { aboutPageContent } from "@/content/about";
 
-const STAT_TILES = [
-  {
-    value: "50+",
-    caption: "Happy clients supported across digital platforms and infrastructure",
-    tone: "about-stat-tile about-stat-tile-blue",
-  },
-  {
-    value: "1+",
-    caption: "Year of disciplined, engineering-first technology delivery",
-    tone: "about-stat-tile about-stat-tile-amber",
-  },
-  {
-    value: "5+",
-    caption: "Enterprise projects delivered across software, AI & infrastructure",
-    tone: "about-stat-tile about-stat-tile-teal",
-  },
-  {
-    value: "10+",
-    caption: "Dedicated engineers & specialists working under one roof",
-    tone: "about-stat-tile about-stat-tile-coral",
-  },
+const STAT_TILE_TONES = [
+  "about-stat-tile about-stat-tile-blue",
+  "about-stat-tile about-stat-tile-amber",
+  "about-stat-tile about-stat-tile-teal",
+  "about-stat-tile about-stat-tile-coral",
 ] as const;
 
 export function AboutCompanyIntro() {
   const { introduction, missionVision } = aboutPageContent;
 
   return (
-    <div className="about-editorial-canvas">
+    <div className="about-editorial-canvas overflow-x-clip">
       {/* Band 2: Left Editorial Statement + Right 2x2 Vibrant Color-Blocked Metrics */}
       <section
         aria-labelledby="about-company-intro-heading"
+        data-gsap="about-who-section"
         className="py-20 sm:py-24"
       >
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-6 lg:col-span-5">
+            <div data-gsap="about-who-left" className="space-y-6 lg:col-span-5">
               <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
                 Who We Are
               </p>
@@ -53,8 +39,12 @@ export function AboutCompanyIntro() {
                 {introduction.paragraphs[0]}
               </p>
 
-              {/* Editorial Architectural Systems Sketch (Matching Reference Bottom-Left Motif) */}
-              <div className="pt-4" aria-hidden="true">
+              {/* Editorial Architectural Systems Sketch */}
+              <div
+                data-gsap="about-who-sketch"
+                className="pt-4"
+                aria-hidden="true"
+              >
                 <svg
                   viewBox="0 0 320 150"
                   fill="none"
@@ -84,11 +74,29 @@ export function AboutCompanyIntro() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="about-stats-grid">
-                {STAT_TILES.map((tile) => (
-                  <div key={tile.value} className={tile.tone}>
-                    <p className="about-stat-number">{tile.value}</p>
-                    <p className="about-stat-caption">{tile.caption}</p>
+              <div
+                data-gsap="about-stats-grid"
+                className="about-stats-grid"
+              >
+                {companyDeliveryMetrics.map((metric, index) => (
+                  <div
+                    key={metric.id}
+                    data-gsap="about-stat-tile"
+                    className={
+                      STAT_TILE_TONES[index % STAT_TILE_TONES.length] ??
+                      STAT_TILE_TONES[0]
+                    }
+                  >
+                    <p
+                      data-gsap="about-stat-count"
+                      data-target={metric.target}
+                      data-suffix={metric.suffix}
+                      className="about-stat-number tabular-nums"
+                    >
+                      {metric.target}
+                      {metric.suffix}
+                    </p>
+                    <p className="about-stat-caption">{metric.aboutCaption}</p>
                   </div>
                 ))}
               </div>
@@ -104,8 +112,11 @@ export function AboutCompanyIntro() {
             Our Mission and Vision
           </h2>
 
-          <div className="about-mv-grid">
-            <article className="about-mv-mission">
+          <div data-gsap="about-mv-grid" className="about-mv-grid">
+            <article
+              data-gsap="about-mv-mission"
+              className="about-mv-mission"
+            >
               <span className="about-mv-badge" aria-hidden="true">
                 <Target className="size-5" strokeWidth={2} />
               </span>
@@ -123,7 +134,10 @@ export function AboutCompanyIntro() {
               </p>
             </article>
 
-            <article className="about-mv-vision">
+            <article
+              data-gsap="about-mv-vision"
+              className="about-mv-vision"
+            >
               <span className="about-mv-badge" aria-hidden="true">
                 <Compass className="size-5" strokeWidth={2} />
               </span>

@@ -1,11 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  ActionLink,
-  RevealOnScroll,
-  Section,
-} from "@/components/ui";
+import { ActionLink, Section } from "@/components/ui";
 import { servicesConfig } from "@/config/services";
 import { divisionVisualAssets } from "@/content/homepage";
 import type { ServiceDefinition } from "@/types";
@@ -42,7 +38,10 @@ export function DivisionsSection() {
       className="bg-[#F8F8FC]"
     >
       {/* Header Row: Left Larger Regular-Weight Title + Right Action Link */}
-      <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        data-gsap="section-heading"
+        className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
         <h2
           id="core-divisions-heading"
           className="text-section-display text-foreground"
@@ -64,19 +63,22 @@ export function DivisionsSection() {
       </div>
 
       {/* Exact 3x3 Alternating Checkerboard Grid */}
-      <div className="grid grid-cols-1 items-center gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-11">
-        {cells.map((cell, index) => {
+      <div
+        data-gsap="division-grid"
+        className="grid grid-cols-1 items-center gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-11"
+      >
+        {cells.map((cell) => {
           const { service } = cell;
 
           if (cell.kind === "photo") {
             const visual = divisionVisualAssets[service.slug];
             return (
-              <RevealOnScroll
+              <div
                 key={`photo-${service.slug}`}
-                delayMs={(index % 3) * 60}
+                data-gsap="division-photo-card"
               >
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={`/services/${service.slug}`}
                   aria-label={`Explore ${service.title}`}
                   className="capability-photo-card hover-tilt group block overflow-hidden border border-border bg-surface-subtle shadow-enterprise-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -86,27 +88,22 @@ export function DivisionsSection() {
                       alt={visual.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      data-gsap="division-photo"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </Link>
-              </RevealOnScroll>
+              </div>
             );
           }
 
           return (
-            <RevealOnScroll
-              key={`text-${service.slug}`}
-              delayMs={(index % 3) * 60}
-            >
+            <div key={`text-${service.slug}`} data-gsap="division-text-card">
               <Link
-                href={`/services#${service.slug}`}
+                href={`/services/${service.slug}`}
                 className="hover-tilt group block rounded-xl py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <DivisionPremiumIcon
-                  slug={service.slug}
-                  className="size-12"
-                />
+                <DivisionPremiumIcon slug={service.slug} className="size-12" />
 
                 <h3 className="text-capability-title mt-5 text-foreground">
                   {service.title}
@@ -124,7 +121,7 @@ export function DivisionsSection() {
                   />
                 </span>
               </Link>
-            </RevealOnScroll>
+            </div>
           );
         })}
       </div>

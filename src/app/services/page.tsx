@@ -4,6 +4,7 @@ import {
   ServicesCatalogBrowser,
   ServicesCtaSection,
   ServicesFaqSection,
+  ServicesGsapOrchestrator,
   ServicesHero,
   ServicesTechMarquee,
 } from "@/components/services";
@@ -50,48 +51,53 @@ export default function ServicesPage() {
     <>
       <JsonLd data={structuredData} />
 
-      {/* 1. Compact Services Hero */}
-      <ServicesHero />
+      <ServicesGsapOrchestrator>
+        {/* 1. Compact Services Hero */}
+        <ServicesHero />
 
-      {/* 2. Right-to-Left Original Brand Logo Tech Marquee */}
-      <ServicesTechMarquee />
+        {/* 2. Right-to-Left Original Brand Logo Tech Marquee */}
+        <ServicesTechMarquee />
 
-      {/* 3. Complete Interactive Service Catalog (All 5 Divisions & 34 Services) */}
-      <section
-        id="service-catalog"
-        aria-labelledby="services-catalog-heading"
-        className="border-b border-border bg-[#F8F8FC] py-20 sm:py-24"
-      >
-        <Container>
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-            <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
-              Complete Service Catalog
-            </p>
-            <h2
-              id="services-catalog-heading"
-              className="text-section-display mt-3 text-balance text-foreground"
+        {/* 3. Complete Interactive Service Catalog (All 5 Divisions & 34 Services) */}
+        <section
+          id="service-catalog"
+          aria-labelledby="services-catalog-heading"
+          className="overflow-x-clip border-b border-border bg-[#F8F8FC] py-20 sm:py-24"
+        >
+          <Container>
+            <div
+              data-gsap="svc-heading"
+              className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
             >
-              Explore All{" "}
-              <span className="text-brand">
-                {allServices.length} Specialized Services
-              </span>
-            </h2>
-            <p className="text-capability-desc mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Filter by engineering division or browse every individual
-              capability — each backed by clear deliverables and direct
-              architecture ownership.
-            </p>
-          </div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
+                Complete Service Catalog
+              </p>
+              <h2
+                id="services-catalog-heading"
+                className="text-section-display mt-3 text-balance text-foreground"
+              >
+                Explore All{" "}
+                <span className="text-brand">
+                  {allServices.length} Specialized Services
+                </span>
+              </h2>
+              <p className="text-capability-desc mx-auto mt-4 max-w-2xl text-muted-foreground">
+                Filter by engineering division or browse every individual
+                capability — each backed by clear deliverables and direct
+                architecture ownership.
+              </p>
+            </div>
 
-          <ServicesCatalogBrowser divisions={divisions} />
-        </Container>
-      </section>
+            <ServicesCatalogBrowser divisions={divisions} />
+          </Container>
+        </section>
 
-      {/* 4. Services FAQ */}
-      <ServicesFaqSection />
+        {/* 4. Services FAQ */}
+        <ServicesFaqSection />
 
-      {/* 5. Dark Rounded Showcase CTA Card */}
-      <ServicesCtaSection />
+        {/* 5. Dark Rounded Showcase CTA Card */}
+        <ServicesCtaSection />
+      </ServicesGsapOrchestrator>
     </>
   );
 }

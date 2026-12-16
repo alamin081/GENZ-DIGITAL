@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { PortfolioSpotlightStage } from "@/components/portfolio";
+import {
+  PortfolioHeroCollage,
+  PortfolioSpotlightStage,
+} from "@/components/portfolio";
 import { JsonLd } from "@/components/seo";
 import { Container } from "@/components/ui";
 import { siteConfig } from "@/config/site";
@@ -23,17 +25,17 @@ const PORTFOLIO_HERO_COLLAGE = [
   {
     src: "/images/portfolio/mimmart-grocery.jpg",
     alt: "MinMart online grocery e-commerce storefront",
-    className: "about-collage-card about-collage-left",
+    position: "left" as const,
   },
   {
     src: "/images/portfolio/kishwour-live.png",
     alt: "Kishwour live B2B export web platform for handmade Bangladeshi products",
-    className: "about-collage-card about-collage-center",
+    position: "center" as const,
   },
   {
     src: "/images/portfolio/us-export-house-live.png",
     alt: "US Export House live bilingual fashion e-commerce platform",
-    className: "about-collage-card about-collage-right",
+    position: "right" as const,
   },
 ] as const;
 
@@ -128,21 +130,8 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Signature 3-Photo Overlapping Collage Showcasing Live Projects */}
-          <div className="about-collage">
-            {PORTFOLIO_HERO_COLLAGE.map((photo, index) => (
-              <div key={photo.src} className={photo.className}>
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  priority={index === 1}
-                  sizes="(max-width: 768px) 92vw, 34vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            ))}
-          </div>
+          {/* Signature 3-Photo Overlapping Collage with Scroll Fan-Out Animation */}
+          <PortfolioHeroCollage items={PORTFOLIO_HERO_COLLAGE} />
         </Container>
       </section>
 
@@ -150,7 +139,7 @@ export default function PortfolioPage() {
       <section
         id="projects-showcase"
         aria-labelledby="portfolio-projects-heading"
-        className="bg-gradient-to-b from-[#F4F8FF] to-[#EEF5FF] py-16 md:py-24"
+        className="overflow-x-clip bg-gradient-to-b from-[#F4F8FF] to-[#EEF5FF] py-16 md:py-24"
       >
         <Container>
           <div className="rounded-[28px] border border-[#DCE8F8] bg-white p-6 text-[#0F2547] shadow-[0_18px_50px_-18px_rgba(15,37,71,0.1)] sm:p-10 lg:p-12">

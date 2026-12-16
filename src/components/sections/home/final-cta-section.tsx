@@ -10,12 +10,13 @@ export function FinalCtaSection() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="home-cta-band py-16 sm:py-20 lg:py-24"
+      data-gsap="cta-section"
+      className="home-cta-band overflow-x-clip py-16 sm:py-20 lg:py-24"
     >
       <Container>
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-12 md:grid-cols-12 lg:gap-16">
           {/* Left Column: Brand-Consistent Display Heading, Copy & Pill Actions */}
-          <div className="md:col-span-7 lg:col-span-6">
+          <div data-gsap="cta-left" className="md:col-span-7 lg:col-span-6">
             <h2
               id="final-cta-heading"
               className="text-section-display text-balance text-foreground"
@@ -59,7 +60,11 @@ export function FinalCtaSection() {
 
           {/* Right Column: Sculptural 3D Messenger-Blue Chat Bubble */}
           <div className="flex items-center justify-center md:col-span-5 md:justify-end lg:col-span-6 lg:justify-center">
-            <CtaChatBubbleSvg className="home-cta-bubble h-auto w-[240px] sm:w-[275px] lg:w-[310px]" />
+            <div data-gsap="cta-bubble">
+              <div data-gsap="cta-bubble-float">
+                <CtaChatBubbleSvg className="home-cta-bubble h-auto w-[240px] sm:w-[275px] lg:w-[310px]" />
+              </div>
+            </div>
           </div>
         </div>
       </Container>

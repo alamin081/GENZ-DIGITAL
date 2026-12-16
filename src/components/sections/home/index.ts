@@ -5,6 +5,7 @@ export { FeaturedProjectsSection } from "./featured-projects-section";
 export { FeaturedSolutionsSection } from "./featured-solutions-section";
 export { FinalCtaSection } from "./final-cta-section";
 export { HeroSection } from "./hero-section";
+export { HomeGsapOrchestrator } from "./home-gsap-orchestrator";
 export { IndustriesSection } from "./industries-section";
 export { InsightsSection } from "./insights-section";
 export { IntegratedApproachSection } from "./integrated-approach-section";

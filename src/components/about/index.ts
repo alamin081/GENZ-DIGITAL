@@ -3,6 +3,7 @@ export { AboutCompanyIntro } from "./about-company-intro";
 export { AboutDivisions } from "./about-divisions";
 export { AboutEngineeringGallery } from "./about-engineering-gallery";
 export { AboutExecutiveLeadership } from "./about-executive-leadership";
+export { AboutGsapOrchestrator } from "./about-gsap-orchestrator";
 export { AboutHero } from "./about-hero";
 export { AboutOfficeWorkspace } from "./about-office-workspace";
 export { AboutPhilosophyAndInnovation } from "./about-philosophy-innovation";

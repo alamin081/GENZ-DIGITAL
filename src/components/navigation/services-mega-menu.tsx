@@ -205,10 +205,10 @@ export function ServicesMegaMenu() {
           onKeyDown={handleTriggerKeyDown}
           onClick={() => setOpen(false)}
           className={cn(
-            "text-nav-item inline-flex items-center whitespace-nowrap rounded-l-md py-2 pr-1 pl-3 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "text-nav-item inline-flex items-center whitespace-nowrap rounded-l-lg py-2.5 pr-1.5 pl-3.5 transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             open || isServicesActive
-              ? "text-foreground"
-              : "text-foreground/80 hover:bg-black/[0.04] hover:text-foreground",
+              ? "text-brand-deep"
+              : "text-foreground/85 hover:bg-[#0F2547]/[0.06] hover:text-brand-deep",
           )}
         >
           Services
@@ -224,15 +224,15 @@ export function ServicesMegaMenu() {
           onClick={() => setOpen((prev) => !prev)}
           onKeyDown={handleTriggerKeyDown}
           className={cn(
-            "inline-flex cursor-pointer items-center rounded-r-md py-2 pr-2 pl-0.5 text-foreground/75 transition-enterprise hover:bg-black/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "inline-flex cursor-pointer items-center rounded-r-lg py-2.5 pr-2.5 pl-0.5 text-foreground/80 transition-enterprise hover:bg-[#0F2547]/[0.06] hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             open && "text-brand-deep",
           )}
         >
           <ChevronDown
             aria-hidden="true"
             className={cn(
-              "size-4 transition-transform duration-150",
-              open && "rotate-180 text-brand",
+              "size-[1.125rem] transition-transform duration-150",
+              open && "rotate-180 text-brand-deep",
             )}
           />
         </button>

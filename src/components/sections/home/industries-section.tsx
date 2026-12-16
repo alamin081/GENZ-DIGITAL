@@ -11,7 +11,7 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
-import { Container, RevealOnScroll } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { homepageContent, type IndustryItem } from "@/content/homepage";
 import { MetricsCounterSection } from "./metrics-counter-section";
 
@@ -41,17 +41,22 @@ export function IndustriesSection() {
   return (
     <section
       aria-labelledby="industries-heading"
+      data-gsap="industries-section"
       className="relative overflow-hidden bg-[#0E0E2C] pt-20 pb-0 sm:pt-24 lg:pt-28"
     >
       {/* Subtle Decorative Top-Right Pastel Accent Arc */}
       <span
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute -top-10 right-10 size-20 rounded-full bg-[#D8F8E8] opacity-90 sm:right-20"
       />
 
       <Container className="relative">
         {/* Centered Header Matching Core Capabilities Typography Scale */}
-        <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div
+          data-gsap="section-heading"
+          className="mx-auto mb-14 max-w-3xl text-center"
+        >
           <h2
             id="industries-heading"
             className="text-section-display text-balance text-white"
@@ -67,16 +72,16 @@ export function IndustriesSection() {
         </div>
 
         {/* 3-Column Generous Pastel Leaf-Shape Cards */}
-        <div className="industries-grid">
+        <div data-gsap="industry-grid" className="industries-grid">
           {homepageContent.industries.map((industry, index) => {
             const Icon = INDUSTRY_ICON_MAP[industry.icon];
             const pastelBg =
               PASTEL_CARD_BG[index % PASTEL_CARD_BG.length] ?? "bg-[#C5E5FC]";
 
             return (
-              <RevealOnScroll
+              <div
                 key={industry.title}
-                delayMs={(index % 3) * 50}
+                data-gsap="industry-card"
                 className="industries-grid-item"
               >
                 <Link
@@ -107,13 +112,15 @@ export function IndustriesSection() {
                     />
                   </span>
                 </Link>
-              </RevealOnScroll>
+              </div>
             );
           })}
         </div>
 
         {/* Docked Full-Width Brand Metrics Strip at Bottom Edge */}
-        <MetricsCounterSection />
+        <div data-gsap="metrics-wrap">
+          <MetricsCounterSection />
+        </div>
       </Container>
     </section>
   );

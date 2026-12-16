@@ -13,7 +13,7 @@ function FounderHorizontalCard({
   readonly dotColor: string;
 }) {
   return (
-    <article className="about-founder-card">
+    <article data-gsap="about-founder-card" className="about-founder-card">
       <div className="about-founder-photo">
         {leader.photo ? (
           <Image
@@ -22,6 +22,7 @@ function FounderHorizontalCard({
             fill
             quality={85}
             sizes="(max-width: 640px) 180px, 190px"
+            data-gsap="about-founder-photo"
             className={`object-cover ${leader.photo.objectPosition ?? "object-top"}`}
           />
         ) : null}
@@ -55,14 +56,18 @@ export function AboutExecutiveLeadership() {
   const { executive, coFounder } = companyPhotographyContent;
 
   return (
-    <div className="about-editorial-canvas">
+    <div className="about-editorial-canvas overflow-x-clip">
       {/* Wide, Compact 2-Column Side-by-Side Leadership Row */}
       <section
         aria-labelledby="about-executive-heading"
+        data-gsap="about-leadership-section"
         className="pt-14 pb-24 sm:pt-18 sm:pb-28"
       >
         <Container>
-          <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div
+            data-gsap="about-leadership-heading"
+            className="mx-auto mb-12 max-w-2xl text-center"
+          >
             <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
               Leadership
             </p>
@@ -78,7 +83,10 @@ export function AboutExecutiveLeadership() {
             </p>
           </div>
 
-          <div className="about-founders-grid">
+          <div
+            data-gsap="about-founders-grid"
+            className="about-founders-grid"
+          >
             <FounderHorizontalCard
               leader={executive}
               dotColor="bg-[#3B9AF2]"

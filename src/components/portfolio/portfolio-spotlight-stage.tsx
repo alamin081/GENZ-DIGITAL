@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
@@ -14,19 +17,55 @@ function getShortTitle(project: PortfolioProject): string {
 export function PortfolioSpotlightStage({
   projects,
 }: PortfolioSpotlightStageProps) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setIsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsRevealed(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.16,
+        rootMargin: "0px 0px -60px 0px",
+      },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   if (projects.length === 0) {
     return null;
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-      {projects.map((project) => {
+    <div
+      ref={gridRef}
+      data-revealed={isRevealed ? "true" : "false"}
+      className="portfolio-spotlight-grid grid grid-cols-1 gap-6 md:grid-cols-3"
+    >
+      {projects.map((project, index) => {
         const shortTitle = getShortTitle(project);
+        const side =
+          index === 0 ? "left" : index === 2 ? "right" : "center";
 
         return (
           <article
             key={project.slug}
-            className="group relative flex min-h-[400px] flex-col overflow-hidden rounded-2xl bg-[#0B1630] text-white shadow-enterprise-md sm:min-h-[430px]"
+            data-side={side}
+            className="portfolio-spotlight-card group relative flex min-h-[400px] flex-col overflow-hidden rounded-2xl bg-[#0B1630] text-white shadow-enterprise-md sm:min-h-[430px]"
           >
             <Image
               src={project.thumbnail.src}

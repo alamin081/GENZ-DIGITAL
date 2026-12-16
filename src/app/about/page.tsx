@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   AboutCompanyIntro,
   AboutExecutiveLeadership,
+  AboutGsapOrchestrator,
   AboutHero,
   AboutPurposeAndMission,
 } from "@/components/about";
@@ -46,17 +47,19 @@ export default function AboutPage() {
     <>
       <JsonLd data={structuredData} />
 
-      {/* 1. About GENZ DIGITAL Hero */}
-      <AboutHero />
+      <AboutGsapOrchestrator>
+        {/* 1. About GENZ DIGITAL Hero */}
+        <AboutHero />
 
-      {/* 2. Company Story & Verified Facts */}
-      <AboutCompanyIntro />
+        {/* 2. Company Story & Verified Facts */}
+        <AboutCompanyIntro />
 
-      {/* 3. Mission, Vision & Core Values */}
-      <AboutPurposeAndMission />
+        {/* 3. Mission, Vision & Core Values */}
+        <AboutPurposeAndMission />
 
-      {/* 4. Leadership + Full-Bleed Explore Banner */}
-      <AboutExecutiveLeadership />
+        {/* 4. Leadership + Full-Bleed Explore Banner */}
+        <AboutExecutiveLeadership />
+      </AboutGsapOrchestrator>
     </>
   );
 }

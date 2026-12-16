@@ -5,6 +5,7 @@ import {
   FaqSection,
   FinalCtaSection,
   HeroSection,
+  HomeGsapOrchestrator,
   IndustriesSection,
   TechnologyStackSection,
   WhyChooseSection,
@@ -44,14 +45,16 @@ export default function HomePage() {
       <JsonLd
         data={[buildOrganizationSchema(), buildWebSiteSchema()]}
       />
-      <HeroSection />
-      <CompanyIntroSection />
-      <DivisionsSection />
-      <IndustriesSection />
-      <WhyChooseSection />
-      <TechnologyStackSection />
-      <FaqSection />
-      <FinalCtaSection />
+      <HomeGsapOrchestrator>
+        <HeroSection />
+        <CompanyIntroSection />
+        <DivisionsSection />
+        <IndustriesSection />
+        <WhyChooseSection />
+        <TechnologyStackSection />
+        <FaqSection />
+        <FinalCtaSection />
+      </HomeGsapOrchestrator>
     </>
   );
 }

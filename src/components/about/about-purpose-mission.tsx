@@ -12,14 +12,18 @@ export function AboutPurposeAndMission() {
   const { missionVision } = aboutPageContent;
 
   return (
-    <div className="about-editorial-canvas">
+    <div className="about-editorial-canvas overflow-x-clip">
       {/* Band 4: Centered Story + Floating White Quote Card */}
       <section
         aria-labelledby="about-story-ring-heading"
+        data-gsap="about-story-section"
         className="py-14 sm:py-20"
       >
         <Container>
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+          <div
+            data-gsap="about-story-heading"
+            className="mx-auto mb-10 max-w-2xl text-center"
+          >
             <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
               Our Story
             </p>
@@ -36,12 +40,15 @@ export function AboutPurposeAndMission() {
           </div>
 
           {/* Floating Pure White Quote Card */}
-          <div className="about-quote-card">
+          <div data-gsap="about-quote-card" className="about-quote-card">
             <blockquote className="text-capability-title text-balance text-foreground">
               &ldquo;We started GENZ DIGITAL to build a technology partner that
               treats software and infrastructure as one dependable system.&rdquo;
             </blockquote>
-            <p className="mt-6 text-sm font-medium text-muted-foreground">
+            <p
+              data-gsap="about-quote-author"
+              className="mt-6 text-sm font-medium text-muted-foreground"
+            >
               MD AL AMIN &amp; MD Husne Jaman Shahed &mdash; Founders, GENZ DIGITAL
             </p>
           </div>
@@ -51,11 +58,12 @@ export function AboutPurposeAndMission() {
       {/* Band 5: "4 Things We Won't Compromise On" (Left Heading + Right 2x2 White Cards) */}
       <section
         aria-labelledby="about-values-heading"
+        data-gsap="about-values-section"
         className="py-16 sm:py-24"
       >
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-5 lg:col-span-5">
+            <div data-gsap="about-values-left" className="space-y-5 lg:col-span-5">
               <h2
                 id="about-values-heading"
                 className="text-section-display text-balance text-foreground"
@@ -68,8 +76,17 @@ export function AboutPurposeAndMission() {
               </p>
 
               {/* Editorial Brand Ring Accent (Matching Reference Bottom-Left Graphic) */}
-              <div className="pt-4" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" className="size-24">
+              <div
+                data-gsap="about-values-ring"
+                className="pt-4"
+                aria-hidden="true"
+              >
+                <svg
+                  data-gsap="about-values-ring-svg"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  className="size-24"
+                >
                   <circle
                     cx="60"
                     cy="60"
@@ -83,9 +100,16 @@ export function AboutPurposeAndMission() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div
+              data-gsap="about-values-grid"
+              className="grid gap-4 sm:grid-cols-2 lg:col-span-7"
+            >
               {missionVision.coreValues.slice(0, 4).map((value, index) => (
-                <article key={value} className="about-value-tile">
+                <article
+                  key={value}
+                  data-gsap="about-value-tile"
+                  className="about-value-tile"
+                >
                   <span className="font-heading text-sm font-semibold text-brand">
                     0{index + 1}
                   </span>

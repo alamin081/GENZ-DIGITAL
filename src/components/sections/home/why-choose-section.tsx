@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, RevealOnScroll, Section } from "@/components/ui";
+import { Button, Section } from "@/components/ui";
 import { homepageContent } from "@/content/homepage";
 
 const EXCELLENCE_TAGS = [
@@ -23,8 +23,11 @@ export function WhyChooseSection() {
     >
       {/* 2-Column Sticky Editorial Split */}
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-        {/* Left Sticky Column — Locks Early Below Header (top-36) & Balanced Content */}
-        <div className="space-y-6 lg:sticky lg:top-36 lg:col-span-5">
+        {/* Left Sticky Column — Locks Early Below Header (top-32) & Balanced Content */}
+        <div
+          data-gsap="excellence-left"
+          className="space-y-6 lg:sticky lg:top-32 lg:col-span-5"
+        >
           <h2
             id="why-choose-heading"
             className="text-section-display text-balance text-foreground"
@@ -52,13 +55,16 @@ export function WhyChooseSection() {
         {/* Right Numbered Editorial List with Larger Counting & Readable Typography */}
         <div className="divide-y divide-border lg:col-span-7">
           {whyChoose.map((item, index) => (
-            <RevealOnScroll
+            <div
               key={item.number}
-              delayMs={(index % 3) * 50}
+              data-gsap="excellence-item"
               className="py-9 first:pt-0 last:pb-0"
             >
               <div className="flex items-baseline gap-4">
-                <span className="text-excellence-num text-brand tabular-nums">
+                <span
+                  data-gsap="excellence-num"
+                  className="text-excellence-num text-brand tabular-nums"
+                >
                   {item.number}
                 </span>
                 <span className="text-base font-medium tracking-wide text-foreground/80 sm:text-lg">
@@ -73,7 +79,7 @@ export function WhyChooseSection() {
               <p className="text-capability-desc mt-3 max-w-2xl text-muted-foreground">
                 {item.description}
               </p>
-            </RevealOnScroll>
+            </div>
           ))}
         </div>
       </div>

@@ -64,9 +64,9 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls={drawerId}
         onClick={() => setOpen(true)}
-        className="gap-2 px-2.5 sm:px-3"
+        className="h-11 gap-2 rounded-full border-[#0F2547]/15 bg-white/75 px-3.5 text-[0.96875rem] font-medium backdrop-blur-md hover:border-brand/50 hover:bg-white sm:px-4"
       >
-        <Menu className="size-4" aria-hidden="true" />
+        <Menu className="size-5" aria-hidden="true" />
         <span className="hidden sm:inline">Menu</span>
       </Button>
 
@@ -89,11 +89,11 @@ export function MobileNav() {
         <div
           onClick={(event) => event.stopPropagation()}
           className={cn(
-            "flex h-dvh w-full max-w-md flex-col bg-card shadow-enterprise-lg transition-transform duration-200 ease-out",
+            "flex h-dvh w-full max-w-md flex-col bg-white/92 shadow-enterprise-lg backdrop-blur-xl transition-transform duration-200 ease-out",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
-          <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-border px-5">
+          <div className="flex h-[88px] shrink-0 items-center justify-between border-b border-border/80 px-5">
             <Link
               href="/"
               aria-label="GENZ DIGITAL — Home"

@@ -13,7 +13,10 @@ export function FaqSection() {
       <JsonLd data={buildFaqSchema(homepageContent.faqs)} />
 
       <Container>
-        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+        <div
+          data-gsap="section-heading"
+          className="mx-auto mb-12 max-w-2xl text-center sm:mb-14"
+        >
           <h2
             id="faq-heading"
             className="text-section-display text-balance text-foreground"
@@ -22,7 +25,7 @@ export function FaqSection() {
           </h2>
         </div>
 
-        <div className="mx-auto max-w-4xl">
+        <div data-gsap="faq-wrap" className="mx-auto max-w-4xl">
           <FaqAccordion items={homepageContent.faqs} />
         </div>
       </Container>

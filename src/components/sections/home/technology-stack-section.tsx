@@ -83,7 +83,10 @@ export function TechnologyStackSection() {
       className="border-b border-border bg-[#F8F8FC] py-20 sm:py-24"
     >
       <Container>
-        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+        <div
+          data-gsap="section-heading"
+          className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
+        >
           <h2
             id="technology-expertise-heading"
             className="text-section-display text-balance text-foreground"
@@ -97,7 +100,9 @@ export function TechnologyStackSection() {
           </p>
         </div>
 
-        <TechStackTabs tabs={TECH_SECTOR_TABS} />
+        <div data-gsap="tech-card">
+          <TechStackTabs tabs={TECH_SECTOR_TABS} />
+        </div>
       </Container>
     </section>
   );
