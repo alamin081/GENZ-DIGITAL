@@ -92,6 +92,11 @@ const canonicalRedirects = [
     permanent: true,
   },
   {
+    source: "/services/it-infrastructure-data-center",
+    destination: "/services/it-infrastructure-networking",
+    permanent: true,
+  },
+  {
     source: "/services/it-infrastructure-data-center/it-infrastructure-solutions",
     destination: "/services/it-infrastructure",
     permanent: true,
@@ -109,6 +114,42 @@ const canonicalRedirects = [
   },
   {
     source: "/services/it-infrastructure-data-center/cloud-infrastructure",
+    destination: "/services/cloud-infrastructure",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/server-storage-solutions",
+    destination: "/services/data-center-infrastructure/server-storage-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/infrastructure-monitoring",
+    destination: "/services/it-infrastructure-networking/infrastructure-monitoring",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-data-center/digital-transformation",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-networking/it-infrastructure-solutions",
+    destination: "/services/it-infrastructure",
+    permanent: true,
+  },
+  {
+    source: "/services/it-infrastructure-networking/network-infrastructure",
+    destination: "/services/network-infrastructure",
+    permanent: true,
+  },
+  {
+    source:
+      "/services/data-center-infrastructure/data-center-design-implementation",
+    destination: "/services/data-center-solutions",
+    permanent: true,
+  },
+  {
+    source: "/services/data-center-infrastructure/cloud-infrastructure",
     destination: "/services/cloud-infrastructure",
     permanent: true,
   },
@@ -143,8 +184,34 @@ const canonicalRedirects = [
     permanent: true,
   },
   {
-    source: "/services/cybersecurity-it-consultancy/it-consultancy",
-    destination: "/services/it-consultancy",
+    source: "/services/cybersecurity-it-consultancy",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/services/cybersecurity-it-consultancy/:path*",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/services/cybersecurity",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/services/it-consultancy",
+    destination: "/services",
+    permanent: true,
+  },
+  {
+    source: "/blog/category/cybersecurity",
+    destination: "/blog",
+    permanent: true,
+  },
+  {
+    source:
+      "/portfolio/enterprise-network-segmentation-and-security-hardening-blueprint",
+    destination: "/portfolio",
     permanent: true,
   },
   {

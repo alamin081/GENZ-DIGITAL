@@ -780,7 +780,7 @@ export function ServiceLandingTemplate({
             titleId="service-related-heading"
             action={
               <ActionLink href="/services" withArrow>
-                View all 38 services
+                View all services
               </ActionLink>
             }
             className="mb-10"

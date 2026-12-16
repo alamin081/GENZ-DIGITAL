@@ -517,7 +517,7 @@ export const cctvSolutionsContent: PhysicalSecurityPageContent = {
         serviceSlug: "intelligent-video-analytics",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
           ],

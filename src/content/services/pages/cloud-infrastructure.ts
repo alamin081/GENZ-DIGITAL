@@ -3,8 +3,8 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const cloudInfrastructureContent: InfrastructurePageContent = {
   slug: "cloud-infrastructure",
   canonicalPath: "/services/cloud-infrastructure",
-  divisionSlug: "it-infrastructure-data-center",
-  divisionTitle: "IT Infrastructure & Data Center",
+  divisionSlug: "data-center-infrastructure",
+  divisionTitle: "Data Center & Infrastructure Solutions",
   breadcrumbLabel: "Cloud Infrastructure",
   seo: {
     title: "Cloud Architecture, Migration Planning & Hybrid Cloud Solutions",
@@ -423,15 +423,15 @@ export const cloudInfrastructureContent: InfrastructurePageContent = {
       "Pair cloud and hybrid foundations with custom software, data centers, or security assessments.",
     refs: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {

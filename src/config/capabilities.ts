@@ -166,22 +166,12 @@ export const approvedCompanyCapabilities = {
       "Role-Based Operator Dashboards & Audit Logs",
     ],
   },
-  itConsultancy: {
-    consultancyFocus: [
-      "Enterprise IT Strategy & Roadmapping",
-      "Vendor-Neutral Technology Planning",
-      "Infrastructure & Network Readiness Assessment",
-      "Software Architecture Consultancy & Reviews",
-      "Phased Digital Transformation Planning",
-      "Multi-System Technology Integration Planning",
-    ],
-  },
   crossDivisionIntegrations: [
     "AI Automation & Document Pipelines",
     "Business Intelligence & Reporting",
-    "Enterprise IT Infrastructure & Data Centers",
+    "Enterprise IT Infrastructure & Networking",
+    "Data Center & Hybrid Cloud Solutions",
     "Biometric, RFID & Smart Attendance Systems",
     "IoT, MQTT & Hardware Middleware",
-    "Enterprise IT Strategy & Architecture Consultancy",
   ],
 } as const;

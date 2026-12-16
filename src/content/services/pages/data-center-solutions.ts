@@ -3,8 +3,8 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const dataCenterSolutionsContent: InfrastructurePageContent = {
   slug: "data-center-solutions",
   canonicalPath: "/services/data-center-solutions",
-  divisionSlug: "it-infrastructure-data-center",
-  divisionTitle: "IT Infrastructure & Data Center",
+  divisionSlug: "data-center-infrastructure",
+  divisionTitle: "Data Center & Infrastructure Solutions",
   breadcrumbLabel: "Data Center Solutions",
   seo: {
     title: "Data Center Planning, Server Rooms & Implementation in Bangladesh",
@@ -447,19 +447,19 @@ export const dataCenterSolutionsContent: InfrastructurePageContent = {
       "Pair data center implementation with structured networking, hybrid cloud, IoT monitoring, and physical security.",
     refs: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
       {

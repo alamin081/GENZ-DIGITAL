@@ -34,7 +34,7 @@ export function AboutPurposeAndMission() {
               How we built GENZ DIGITAL
             </h2>
             <p className="text-capability-desc mt-4 text-muted-foreground">
-              Five specialized engineering divisions united under one accountable
+              Six specialized engineering divisions united under one accountable
               technical roof in Bangladesh.
             </p>
           </div>

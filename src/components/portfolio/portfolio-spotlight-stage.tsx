@@ -25,8 +25,8 @@ export function PortfolioSpotlightStage({
     if (!node) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      setIsRevealed(true);
-      return;
+      const rafId = window.requestAnimationFrame(() => setIsRevealed(true));
+      return () => window.cancelAnimationFrame(rafId);
     }
 
     const observer = new IntersectionObserver(

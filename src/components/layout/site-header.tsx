@@ -8,13 +8,13 @@ const RESPONSIVE_ITEM_VISIBILITY: Record<string, string> = {
   "/about": "hidden xl:inline-flex",
   "/portfolio": "hidden lg:inline-flex",
   "/blog": "hidden lg:inline-flex",
-  "/contact": "hidden md:inline-flex",
+  "/contact": "hidden lg:inline-flex",
 };
 
 export function SiteHeader() {
   return (
     <header className="site-header-glass sticky top-0 z-40">
-      <Container className="flex h-[88px] items-center justify-between gap-5 lg:h-[96px]">
+      <Container className="flex h-[88px] items-center justify-between gap-3 lg:h-[96px] xl:gap-5">
         <Link
           href="/"
           aria-label="GENZ DIGITAL — Home"
@@ -45,12 +45,12 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden md:block">
             <Button
               asChild
               size="xl"
-              className="h-12 rounded-full bg-brand-deep px-7 font-heading text-[1.03125rem] font-medium text-white shadow-enterprise-xs transition-enterprise hover:-translate-y-px hover:bg-[#0F2547] hover:shadow-enterprise-md"
+              className="h-11 rounded-full bg-brand-deep px-5 font-heading text-sm font-medium text-white shadow-enterprise-xs transition-enterprise hover:-translate-y-px hover:bg-[#0F2547] hover:shadow-enterprise-md xl:h-12 xl:px-7 xl:text-[1.03125rem]"
             >
               <Link href={navigationConfig.cta.href}>
                 {navigationConfig.cta.title}

@@ -36,7 +36,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   "software-engineering": {
     divisionNumber: "01",
     visual: {
-      src: "/images/homepage/division-software.jpg",
+      src: "/images/services/div-software-engineering.webp",
       alt: "GENZ DIGITAL Software Engineering division architecture visual",
     },
     overview:
@@ -131,8 +131,8 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   "ai-intelligent-automation": {
     divisionNumber: "02",
     visual: {
-      src: "/images/homepage/division-ai.jpg",
-      alt: "GENZ DIGITAL AI and Intelligent Automation division visual",
+      src: "/images/services/div-ai-intelligent-automation.webp",
+      alt: "GENZ DIGITAL Artificial Intelligence and Intelligent Automation division visual",
     },
     overview:
       "Applied artificial intelligence engineered for measurable operational impact — from document automation and LLM integration to edge computer vision and executive analytics.",
@@ -221,14 +221,14 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
     ],
   },
 
-  "it-infrastructure-data-center": {
+  "it-infrastructure-networking": {
     divisionNumber: "03",
     visual: {
-      src: "/images/homepage/division-datacenter.jpg",
-      alt: "GENZ DIGITAL IT Infrastructure and Data Center corridor visual",
+      src: "/images/services/svc-network-infrastructure.webp",
+      alt: "GENZ DIGITAL IT Infrastructure and Networking enterprise switch and cabling visual",
     },
     overview:
-      "Resilient physical and virtual IT foundations engineered for continuous operation — covering structured networking, enterprise servers, data center builds, hybrid cloud, and proactive monitoring.",
+      "Resilient enterprise networking and core IT foundations engineered for continuous connectivity — covering structured Cat6A/fiber cabling, L2/L3 switching, enterprise Wi-Fi, VLAN segmentation, and proactive monitoring.",
     services: [
       {
         slug: "it-infrastructure-solutions",
@@ -247,6 +247,51 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
           "enterprise IT modernization",
         ],
       },
+      {
+        slug: "network-infrastructure",
+        dedicatedHref: "/services/network-infrastructure",
+        title: "Network Infrastructure",
+        shortSummary:
+          "Structured Cat6A and fiber-optic cabling, L2/L3 core switching with VLAN segmentation, redundant routing, and high-density enterprise Wi-Fi.",
+        focusTag: "Networking",
+        deliverables: [
+          "Structured fiber & copper cabling implementation",
+          "Core/distribution switching & VLAN segmentation",
+          "High-density enterprise Wi-Fi planning & tuning",
+        ],
+        keywords: [
+          "enterprise network infrastructure Bangladesh",
+          "structured fiber cabling",
+        ],
+      },
+      {
+        slug: "infrastructure-monitoring",
+        title: "Infrastructure Monitoring",
+        shortSummary:
+          "Centralized SNMP, server health, bandwidth, and rack power/temperature telemetry dashboards with proactive alerting and incident escalation.",
+        focusTag: "Observability & NOC",
+        deliverables: [
+          "SNMP, server health & bandwidth telemetry dashboards",
+          "Threshold alerting & incident escalation workflows",
+          "Rack power & temperature monitoring integration",
+        ],
+        keywords: [
+          "IT infrastructure monitoring",
+          "NOC observability solutions",
+        ],
+      },
+    ],
+  },
+
+  "data-center-infrastructure": {
+    divisionNumber: "04",
+    visual: {
+      src: "/images/services/div-it-infrastructure-data-center.webp",
+      alt: "GENZ DIGITAL Data Center and Infrastructure Solutions server corridor visual",
+    },
+    overview:
+      "High-availability server rooms, enterprise data center builds, redundant compute and storage clusters, hybrid cloud architectures, and tested power/cooling continuity.",
+    services: [
       {
         slug: "data-center-design-implementation",
         dedicatedHref: "/services/data-center-solutions",
@@ -281,23 +326,6 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         ],
       },
       {
-        slug: "network-infrastructure",
-        dedicatedHref: "/services/network-infrastructure",
-        title: "Network Infrastructure",
-        shortSummary:
-          "Structured Cat6A and fiber-optic cabling, L2/L3 core switching with VLAN segmentation, redundant routing, and high-density enterprise Wi-Fi.",
-        focusTag: "Networking",
-        deliverables: [
-          "Structured fiber & copper cabling implementation",
-          "Core/distribution switching & VLAN segmentation",
-          "High-density enterprise Wi-Fi planning & tuning",
-        ],
-        keywords: [
-          "enterprise network infrastructure Bangladesh",
-          "structured fiber cabling",
-        ],
-      },
-      {
         slug: "cloud-infrastructure",
         dedicatedHref: "/services/cloud-infrastructure",
         title: "Cloud Infrastructure",
@@ -314,63 +342,14 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
           "hybrid cloud solutions Bangladesh",
         ],
       },
-      {
-        slug: "infrastructure-monitoring",
-        title: "Infrastructure Monitoring",
-        shortSummary:
-          "Centralized SNMP, server health, bandwidth, and rack power/temperature telemetry dashboards with proactive alerting and incident escalation.",
-        focusTag: "Observability & NOC",
-        deliverables: [
-          "SNMP, server health & bandwidth telemetry dashboards",
-          "Threshold alerting & incident escalation workflows",
-          "Rack power & temperature monitoring integration",
-        ],
-        keywords: [
-          "IT infrastructure monitoring",
-          "NOC observability solutions",
-        ],
-      },
-      {
-        slug: "it-consultancy",
-        dedicatedHref: "/services/it-consultancy",
-        title: "IT Consultancy",
-        shortSummary:
-          "Vendor-neutral IT strategy, multi-year technology planning, software and infrastructure architecture reviews, and system integration roadmaps.",
-        focusTag: "Technical Advisory",
-        deliverables: [
-          "IT strategy & multi-year technology planning",
-          "Infrastructure & software architecture assessments",
-          "Digital transformation & system integration roadmaps",
-        ],
-        keywords: [
-          "IT consultancy Bangladesh",
-          "enterprise technology advisory",
-        ],
-      },
-      {
-        slug: "digital-transformation",
-        title: "Digital Transformation",
-        shortSummary:
-          "Phased modernization diagnostics and cross-division roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facilities.",
-        focusTag: "Modernization Roadmap",
-        deliverables: [
-          "Current-state operational & systems diagnostic",
-          "Phased digital + infrastructure transformation plan",
-          "Cross-division execution governance & change support",
-        ],
-        keywords: [
-          "digital transformation consultancy Bangladesh",
-          "enterprise modernization roadmap",
-        ],
-      },
     ],
   },
 
   "physical-security-surveillance": {
-    divisionNumber: "04",
+    divisionNumber: "05",
     visual: {
-      src: "/images/homepage/division-security.jpg",
-      alt: "GENZ DIGITAL Physical Security and Intelligent Surveillance installation visual",
+      src: "/images/services/div-physical-security-surveillance.webp",
+      alt: "GENZ DIGITAL Physical Security and Surveillance installation visual",
     },
     overview:
       "Site-engineered electronic security uniting enterprise IP CCTV, AI video intelligence, biometric and RFID access control, attendance automation, and centralized security management.",
@@ -556,10 +535,10 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
   },
 
   "iot-smart-automation": {
-    divisionNumber: "05",
+    divisionNumber: "06",
     visual: {
-      src: "/images/homepage/division-iot.jpg",
-      alt: "GENZ DIGITAL IoT and Smart Automation edge telemetry visual",
+      src: "/images/services/div-iot-smart-automation.webp",
+      alt: "GENZ DIGITAL IoT and Smart Systems edge telemetry visual",
     },
     overview:
       "Connected edge hardware, industrial telemetry, smart building automation, and custom software bridges that turn physical facility signals into real-time operational control.",
@@ -671,7 +650,7 @@ function buildDivisionCatalog(
     ...division,
     divisionNumber: ext.divisionNumber,
     visual: {
-      src: `/images/services/div-${division.slug}.webp`,
+      src: ext.visual.src,
       alt: ext.visual.alt,
     },
     overview: ext.overview,

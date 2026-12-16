@@ -68,10 +68,10 @@ export function buildOrganizationSchema(): JsonLdDocument {
       "Software Engineering",
       "Artificial Intelligence & Intelligent Automation",
       "Computer Vision & Video Analytics",
-      "IT Infrastructure & Data Center Solutions",
-      "Physical Security, CCTV & Access Control",
-      "IoT & Smart Automation",
-      "IT Consultancy",
+      "IT Infrastructure & Networking",
+      "Data Center & Infrastructure Solutions",
+      "Physical Security & Surveillance",
+      "IoT & Smart Systems",
     ],
   };
 }
@@ -183,13 +183,17 @@ export function buildServiceCatalogSchema(
     }>;
   }>,
 ): JsonLdDocument {
+  const totalServices = divisions.reduce(
+    (sum, division) => sum + division.services.length,
+    0,
+  );
+
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: `${siteConfig.name} Technology Engineering Services`,
     url: getAbsoluteUrl("/services"),
-    description:
-      "Complete catalog of GENZ DIGITAL's six business divisions and thirty-eight specialized engineering services.",
+    description: `Complete catalog of GENZ DIGITAL's ${divisions.length} core solution divisions and ${totalServices} specialized engineering services.`,
     mainEntity: {
       "@type": "OfferCatalog",
       name: "GENZ DIGITAL Service Divisions",

@@ -3,8 +3,8 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const itInfrastructureContent: InfrastructurePageContent = {
   slug: "it-infrastructure",
   canonicalPath: "/services/it-infrastructure",
-  divisionSlug: "it-infrastructure-data-center",
-  divisionTitle: "IT Infrastructure & Data Center",
+  divisionSlug: "it-infrastructure-networking",
+  divisionTitle: "IT Infrastructure & Networking",
   breadcrumbLabel: "IT Infrastructure",
   seo: {
     title: "Enterprise IT Infrastructure Planning, Integration & Upgrades in Bangladesh",
@@ -402,7 +402,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
         question:
           "Can you coordinate our IT infrastructure with our software applications and CCTV/access systems?",
         answer:
-          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure, physical security, and IT consultancy, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
+          "Yes. Because GENZ DIGITAL spans software engineering, IT infrastructure and networking, data centers, physical security, and IoT, we ensure all systems share clean VLAN boundaries, adequate bandwidth, and compatible compute resources.",
       },
       {
         question:
@@ -421,27 +421,27 @@ export const itInfrastructureContent: InfrastructurePageContent = {
     eyebrow: "Related Infrastructure & Security Services",
     title: "Complete Your Enterprise Infrastructure Stack",
     description:
-      "Explore specialized data center, networking, cloud, and IT consultancy capabilities.",
+      "Explore specialized data center, networking, cloud, and server storage capabilities.",
     refs: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
-            {
-        divisionSlug: "it-infrastructure-data-center",
-        serviceSlug: "it-consultancy",
+      {
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "infrastructure-monitoring",
       },
     ],
   },
@@ -451,7 +451,7 @@ export const itInfrastructureContent: InfrastructurePageContent = {
     description:
       "Discuss your site layout, workload capacity, or upgrade roadmap with GENZ DIGITAL's infrastructure engineering team.",
     primaryLabel: "Get a Free Consultation",
-    secondaryLabel: "Explore IT Infrastructure & Data Center Division",
-    secondaryHref: "/services/it-infrastructure-data-center",
+    secondaryLabel: "Explore IT Infrastructure & Networking Division",
+    secondaryHref: "/services/it-infrastructure-networking",
   },
 };

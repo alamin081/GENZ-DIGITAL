@@ -199,7 +199,7 @@ export const aiSolutionsContent: ServiceLandingPageContent = {
         technologies: [
           "Business Intelligence & Reporting",
           "Enterprise IT Infrastructure & Data Centers",
-          "Cybersecurity Hardening & Security Assessments",
+          "VLAN Segmentation & Access Governance",
         ],
       },
     ],

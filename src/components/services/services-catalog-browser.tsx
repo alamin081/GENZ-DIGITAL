@@ -240,14 +240,14 @@ export function ServicesCatalogBrowser({
         data-gsap="svc-tabs"
         className="tech-tabs-card mx-auto max-w-5xl"
       >
-        <div className="tech-tabs-bar">
+        <div className="tech-tabs-bar flex-nowrap justify-start overflow-x-auto sm:flex-wrap sm:justify-center">
           <button
             type="button"
             role="tab"
             aria-selected={activeDivision === "all"}
             onClick={() => setActiveDivision("all")}
             className={cn(
-              "cursor-pointer px-4 py-3.5 text-xs font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:text-sm",
+              "shrink-0 cursor-pointer whitespace-nowrap px-4 py-3.5 text-xs font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:text-sm",
               activeDivision === "all"
                 ? "border-b-2 border-brand bg-brand-tint/60 text-brand-deep"
                 : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
@@ -266,7 +266,7 @@ export function ServicesCatalogBrowser({
                 aria-selected={isActive}
                 onClick={() => setActiveDivision(division.slug)}
                 className={cn(
-                  "cursor-pointer px-4 py-3.5 text-xs font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:text-sm",
+                  "shrink-0 cursor-pointer whitespace-nowrap px-4 py-3.5 text-xs font-medium transition-enterprise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5 sm:text-sm",
                   isActive
                     ? "border-b-2 border-brand bg-brand-tint/60 text-brand-deep"
                     : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",

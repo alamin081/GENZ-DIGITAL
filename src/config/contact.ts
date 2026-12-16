@@ -1,12 +1,12 @@
 import { siteConfig } from "./site";
 
 export const contactServiceOptions = [
-  "Software",
+  "Software Engineering",
   "AI & Automation",
-  "IT Infrastructure",
-  "Security & CCTV",
-  "IoT Solutions",
-  "Consultancy",
+  "IT Infrastructure & Networking",
+  "Data Center Solutions",
+  "Physical Security & CCTV",
+  "IoT & Smart Systems",
   "Other",
 ] as const;
 
@@ -63,13 +63,13 @@ export const contactPageContent = {
   seo: {
     title: "Contact Us — Get in Touch with GENZ DIGITAL",
     description:
-      "Contact GENZ DIGITAL in Bangladesh via email, phone, or WhatsApp for software engineering, AI automation, IT infrastructure, data centers, CCTV, access control, IoT, or IT consultancy.",
+      "Contact GENZ DIGITAL in Bangladesh via email, phone, or WhatsApp for software engineering, AI automation, IT infrastructure and networking, data centers, CCTV, access control, or IoT smart systems.",
     keywords: [
       "Contact GENZ DIGITAL",
-      "free IT consultation Bangladesh",
+      "free technology consultation Bangladesh",
       "software and infrastructure inquiry Bangladesh",
       "data center and CCTV consultation",
-      "IT consultancy and AI engineering inquiry",
+      "AI and IoT engineering inquiry",
     ],
   },
   hero: {

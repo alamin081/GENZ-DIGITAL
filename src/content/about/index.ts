@@ -114,14 +114,14 @@ export const aboutPageContent = {
   seo: {
     title: "About Us — Multidisciplinary Technology Engineering in Bangladesh",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company uniting software, AI automation, IT infrastructure, data centers, security, IoT, and IT consultancy.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company uniting software engineering, AI automation, IT infrastructure and networking, data centers, physical security and surveillance, and IoT smart systems.",
     keywords: [
       "About GENZ DIGITAL",
       "Bangladesh technology engineering company",
       "enterprise software and infrastructure engineering Bangladesh",
       "AI automation and computer vision company Bangladesh",
       "data center and physical security integration Bangladesh",
-      "IoT and IT consultancy consultancy Bangladesh",
+      "IoT and smart systems engineering Bangladesh",
     ],
   },
 
@@ -129,7 +129,7 @@ export const aboutPageContent = {
     eyebrow: "About GENZ DIGITAL • Bangladesh Technology Engineering",
     h1: "Multidisciplinary Technology Engineering Built for Organizations That Cannot Afford Fragmented Systems.",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company working across custom software, AI and intelligent automation, IT infrastructure, data center solutions, intelligent physical security, IoT, and IT consultancy.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company working across custom software, AI and intelligent automation, IT infrastructure and networking, data center solutions, physical security and surveillance, and IoT smart systems.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -143,11 +143,11 @@ export const aboutPageContent = {
       alt: "Abstract architectural visualization of GENZ DIGITAL integrated software, AI, infrastructure, and security engineering layers",
       captionTitle: "Integrated Digital & Physical Systems Architecture",
       captionSubtitle:
-        "Software • AI • Infrastructure • Security • IoT • IT Consultancy",
+        "Software • AI • Networking • Data Center • Security • IoT",
     },
     structuralHighlights: [
       { label: "Core Divisions", value: "06" },
-      { label: "Specialized Services", value: "38" },
+      { label: "Specialized Services", value: "32" },
       { label: "Target Sectors", value: "08" },
       { label: "Engineering Base", value: "Bangladesh" },
     ],
@@ -160,7 +160,7 @@ export const aboutPageContent = {
     paragraphs: [
       siteConfig.companyProfile.background,
       "Modern organizations rarely struggle because of a single isolated tool. They struggle because their business software, AI workflows, network backbones, server rooms, surveillance systems, and facility sensors are planned and delivered by disconnected vendors who never speak the same technical language.",
-      "Based in Bangladesh and led by Founder & CEO MD AL AMIN, GENZ DIGITAL brings software, applied AI, IT infrastructure, data centers, physical security, IoT, and IT consultancy disciplines together under unified architectural standards — serving both local on-site operations and global remote clients.",
+      "Based in Bangladesh and led by Founder & CEO MD AL AMIN, GENZ DIGITAL brings software, applied AI, IT infrastructure and networking, data centers, physical security, and IoT smart systems together under unified architectural standards — serving both local on-site operations and global remote clients.",
     ],
     visual: {
       src: "/images/services/infra-enterprise.jpg",
@@ -528,23 +528,21 @@ export const aboutPageContent = {
         ],
       },
       {
-        id: "iot-IT consultancy",
-        title: "IoT, Smart Automation & IT Consultancy",
+        id: "iot-smart-systems",
+        title: "IoT & Smart Systems",
         subtitle:
-          "Industrial telemetry, smart building controls, security architecture, and vendor-neutral IT consultancy.",
+          "Industrial telemetry, smart building controls, electrical sub-metering, and segmented OT/IT edge gateways.",
         href: "/services/iot-solutions",
-        linkLabel: "Explore IoT & IT Consultancy",
+        linkLabel: "Explore IoT & Smart Systems",
         items: [
           ...approvedCompanyCapabilities.iotAndSmartAutomation.protocolsAndStandards.slice(
             0,
-            3,
+            4,
           ),
           "Linux-Based Industrial Edge Gateways",
           "OT / IT VLAN & Firewall Segmentation",
-          ...approvedCompanyCapabilities.itConsultancy.consultancyFocus.slice(
-            0,
-            4,
-          ),
+          "Manual Override & Hardware Fail-Safe Preservation",
+          "Role-Based Operator Dashboards & Audit Logs",
         ],
       },
     ] satisfies readonly CapabilityDomainBlock[],
@@ -561,7 +559,7 @@ export const aboutPageContent = {
     eyebrow: "Start a Technical Conversation",
     title: "Looking for an Engineering Partner Built for Long-Term Reliability?",
     description:
-      "Whether you are scoping a custom software platform, planning a data center or network upgrade, integrating intelligent security and IoT, or seeking independent IT consultancy, let's discuss your requirements.",
+      "Whether you are scoping a custom software platform, planning a network or data center upgrade, or integrating physical security and IoT smart systems, let's discuss your requirements.",
     primaryLabel: "Get a Free Consultation",
     primaryHref: "/contact",
     secondaryLabel: "Explore Our Services",
