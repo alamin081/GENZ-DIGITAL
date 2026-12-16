@@ -268,10 +268,10 @@
   }
 
   .text-nav-item {
-    font-size: 1.09375rem;
+    font-size: 1.15625rem;
     line-height: 1.35;
     font-weight: 500;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.01em;
   }
 
   .hero-stage {
@@ -464,7 +464,7 @@
     flex-direction: column;
     overflow: hidden;
     isolation: isolate;
-    background: #0b1a33;
+    background: #f4f8fd;
   }
 
   .hero-video-layer {
@@ -472,23 +472,19 @@
     inset: -8% 0 0 0;
     z-index: 0;
     overflow: hidden;
-    background: #0b1a33;
+    background: #f4f8fd;
   }
 
   .hero-bg-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transform: scale(1.04);
-    transition:
-      opacity 900ms ease,
-      transform 5500ms var(--ease-decelerate);
-    will-change: opacity, transform;
+    transition: opacity 750ms ease;
+    will-change: opacity;
   }
 
   .hero-bg-slide[data-active="true"] {
     opacity: 1;
-    transform: scale(1);
   }
 
   .hero-video-scrim {
@@ -496,9 +492,11 @@
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgb(8 16 38 / 0.82) 0%,
-      rgb(8 16 38 / 0.56) 52%,
-      rgb(8 16 38 / 0.24) 100%
+      rgb(248 250 252 / 0.96) 0%,
+      rgb(248 250 252 / 0.92) 26%,
+      rgb(248 250 252 / 0.72) 40%,
+      rgb(248 250 252 / 0.26) 50%,
+      rgb(248 250 252 / 0) 58%
     );
   }
 
@@ -532,17 +530,17 @@
   }
 
   .hero-slide-copy {
-    max-width: 54rem;
+    max-width: 40rem;
   }
 
   .hero-video-title {
-    color: #ffffff;
+    color: #0b1220;
   }
 
   .hero-video-sub {
     margin-top: 1.25rem;
-    max-width: 42rem;
-    color: rgb(255 255 255 / 0.9);
+    max-width: 36rem;
+    color: #1e293b;
   }
 
   .hero-video-dots {
@@ -563,13 +561,13 @@
     padding: 0;
     border: 0;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.45);
+    background: rgb(15 23 42 / 0.28);
     cursor: pointer;
     transition: background-color 250ms ease, transform 250ms ease;
   }
 
   .hero-video-dot:hover {
-    background: rgb(255 255 255 / 0.8);
+    background: rgb(15 23 42 / 0.6);
   }
 
   .hero-video-dot[aria-selected="true"] {
@@ -1760,45 +1758,29 @@
     }
   }
 
-  /* Portfolio "Projects that drive results" scroll side-entrance */
-  .portfolio-spotlight-card {
+  /* Portfolio "Projects that drive results" 1-per-row scroll side-entrance */
+  .portfolio-row-card {
     transition:
-      transform 880ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 640ms var(--ease-decelerate);
+      transform 860ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 620ms var(--ease-decelerate),
+      border-color 300ms var(--ease-standard),
+      box-shadow 300ms var(--ease-standard);
     will-change: transform, opacity;
   }
 
-  .portfolio-spotlight-grid[data-revealed="false"]
-    .portfolio-spotlight-card[data-side="left"] {
+  .portfolio-row-card[data-revealed="false"][data-side="left"] {
     opacity: 0;
-    transform: translate3d(-92px, 0, 0);
+    transform: translate3d(-72px, 0, 0);
   }
 
-  .portfolio-spotlight-grid[data-revealed="false"]
-    .portfolio-spotlight-card[data-side="center"] {
+  .portfolio-row-card[data-revealed="false"][data-side="right"] {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
+    transform: translate3d(72px, 0, 0);
   }
 
-  .portfolio-spotlight-grid[data-revealed="false"]
-    .portfolio-spotlight-card[data-side="right"] {
-    opacity: 0;
-    transform: translate3d(92px, 0, 0);
-  }
-
-  .portfolio-spotlight-grid[data-revealed="true"]
-    .portfolio-spotlight-card[data-side="left"],
-  .portfolio-spotlight-grid[data-revealed="true"]
-    .portfolio-spotlight-card[data-side="right"] {
+  .portfolio-row-card[data-revealed="true"] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-delay: 90ms;
-  }
-
-  .portfolio-spotlight-grid[data-revealed="true"]
-    .portfolio-spotlight-card[data-side="center"] {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .about-stats-grid {
@@ -2904,7 +2886,7 @@
   .genz-reveal[data-reveal-state="pending"],
   .portfolio-hero-collage[data-fanned="false"] .portfolio-collage-left,
   .portfolio-hero-collage[data-fanned="false"] .portfolio-collage-right,
-  .portfolio-spotlight-grid[data-revealed="false"] .portfolio-spotlight-card {
+  .portfolio-row-card[data-revealed="false"] {
     opacity: 1 !important;
     transform: none !important;
     will-change: auto !important;

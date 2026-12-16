@@ -49,8 +49,7 @@ export function SiteHeader() {
           <div className="hidden md:block">
             <Button
               asChild
-              size="xl"
-              className="h-12 rounded-full bg-brand-deep px-7 font-heading text-[1.03125rem] font-medium text-white shadow-enterprise-xs transition-enterprise hover:-translate-y-px hover:bg-[#0F2547] hover:shadow-enterprise-md"
+              className="h-[50px] rounded-full bg-brand-deep px-7 font-heading text-[1.125rem] font-medium text-white shadow-enterprise-xs transition-enterprise hover:-translate-y-px hover:bg-[#0F2547] hover:shadow-enterprise-md"
             >
               <Link href={navigationConfig.cta.href}>
                 {navigationConfig.cta.title}

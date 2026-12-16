@@ -8,7 +8,7 @@ export function HeroSection() {
     <section
       aria-labelledby="hero-heading"
       data-gsap="hero-section"
-      className="hero-stage relative -mt-[88px] flex flex-col overflow-hidden bg-[#0b1a33] lg:-mt-[96px]"
+      className="hero-stage relative -mt-[88px] flex flex-col overflow-hidden bg-[#f4f8fd] lg:-mt-[96px]"
     >
       <HeroCarousel slides={hero.slides} />
 

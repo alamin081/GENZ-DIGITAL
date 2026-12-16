@@ -135,34 +135,31 @@ export default function PortfolioPage() {
         </Container>
       </section>
 
-      {/* 2. "Projects that drive results" (Right After Hero on Soft Light Azure-Porcelain Canvas) */}
+      {/* 2. "Projects that drive results" on Full-Bleed #E7F6FD Sky Canvas */}
       <section
         id="projects-showcase"
         aria-labelledby="portfolio-projects-heading"
-        className="overflow-x-clip bg-gradient-to-b from-[#F4F8FF] to-[#EEF5FF] py-16 md:py-24"
+        className="overflow-x-clip bg-[#E7F6FD] py-16 md:py-24"
       >
         <Container>
-          <div className="rounded-[28px] border border-[#DCE8F8] bg-white p-6 text-[#0F2547] shadow-[0_18px_50px_-18px_rgba(15,37,71,0.1)] sm:p-10 lg:p-12">
-            {/* Top Header Row inside Light Container */}
-            <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <h2
-                id="portfolio-projects-heading"
-                className="font-heading text-3xl font-normal leading-[1.06] tracking-[-0.03em] text-[#0F2547] sm:text-4xl lg:text-[48px]"
-              >
-                <span className="pl-6 text-[#1D63D8] sm:pl-10">Projects</span>{" "}
-                that
-                <br />
-                drive results
-              </h2>
+          {/* Top Header Row */}
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-12">
+            <h2
+              id="portfolio-projects-heading"
+              className="font-heading text-3xl font-normal leading-[1.1] tracking-[-0.025em] text-[#0F2547] sm:text-4xl lg:text-[48px]"
+            >
+              <span className="text-[#1D63D8]">Projects</span> that
+              <br />
+              drive results
+            </h2>
 
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#DCE8F8] bg-[#F4F8FF] px-4 py-1.5 text-xs font-medium text-[#1668B8]">
-                <ArrowDown className="size-3" aria-hidden="true" />
-                <span>{liveCount} Live Projects</span>
-              </span>
-            </div>
-
-            <PortfolioSpotlightStage projects={liveProjects} />
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/80 bg-white/85 px-4 py-1.5 text-xs font-medium text-[#0F2547] shadow-[0_4px_14px_-6px_rgba(15,37,71,0.16)] backdrop-blur-xs">
+              <ArrowDown className="size-3 text-brand-deep" aria-hidden="true" />
+              <span>{liveCount} Live Projects</span>
+            </span>
           </div>
+
+          <PortfolioSpotlightStage projects={liveProjects} />
         </Container>
       </section>
     </>
