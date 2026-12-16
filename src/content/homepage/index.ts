@@ -4,6 +4,7 @@ export interface HeroSlideItem {
   readonly id: string;
   readonly eyebrow: string;
   readonly headline: string;
+  readonly highlightWord?: string;
   readonly description: string;
   readonly ctaLabel: string;
   readonly ctaHref: string;
@@ -152,6 +153,7 @@ export const homepageContent = {
         id: "software-engineering",
         eyebrow: "Software Engineering",
         headline: "Enterprise Software Engineered to Scale with Your Business.",
+        highlightWord: "Software",
         description:
           "Custom web, mobile, and API platforms built with clean architecture, rigorous testing, and long-term maintainability.",
         ctaLabel: "Explore Software Development",
@@ -165,6 +167,7 @@ export const homepageContent = {
         id: "ai-automation",
         eyebrow: "AI & Intelligent Automation",
         headline: "Applied AI & Intelligent Automation for Real Operations.",
+        highlightWord: "AI",
         description:
           "Production AI workflows, computer vision, and process automation engineered around verifiable business logic.",
         ctaLabel: "Explore AI Solutions",
@@ -175,9 +178,10 @@ export const homepageContent = {
         },
       },
       {
-        id: "it-infrastructure-networking",
-        eyebrow: "IT Infrastructure & Networking",
-        headline: "Enterprise IT Infrastructure & Networks Built for Uptime.",
+        id: "it-infrastructure",
+        eyebrow: "IT Infrastructure & Data Center",
+        headline: "Enterprise IT Infrastructure Built for Continuous Uptime.",
+        highlightWord: "Infrastructure",
         description:
           "Structured Cat6A and fiber-optic networks, managed switching, VLAN segmentation, and proactive infrastructure monitoring.",
         ctaLabel: "Explore IT & Networking",
@@ -204,6 +208,7 @@ export const homepageContent = {
         id: "physical-security-surveillance",
         eyebrow: "Physical Security & Surveillance",
         headline: "Intelligent CCTV & Access Control for Modern Facilities.",
+        highlightWord: "CCTV",
         description:
           "Site-engineered IP surveillance, AI video analytics, biometric access control, and centralized command monitoring.",
         ctaLabel: "Explore Security Systems",
@@ -215,8 +220,9 @@ export const homepageContent = {
       },
       {
         id: "iot-smart-automation",
-        eyebrow: "IoT & Smart Systems",
-        headline: "Connected IoT & Smart Systems Built for Scale.",
+        eyebrow: "IoT & Smart Automation",
+        headline: "Connected IoT & Smart Automation Built for Scale.",
+        highlightWord: "IoT",
         description:
           "Industrial telemetry, smart building BMS controls, environmental sensors, and real-time energy dashboards across sites.",
         ctaLabel: "Explore IoT Systems",

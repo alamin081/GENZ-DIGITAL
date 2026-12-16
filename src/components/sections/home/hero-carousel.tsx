@@ -19,6 +19,19 @@ interface HeroCarouselProps {
 const SWIPE_THRESHOLD_PX = 50;
 const AUTO_ADVANCE_MS = 5500;
 
+function renderHighlightedHeadline(headline: string, highlightWord?: string) {
+  if (!highlightWord) return headline;
+  const idx = headline.indexOf(highlightWord);
+  if (idx === -1) return headline;
+  return (
+    <>
+      {headline.slice(0, idx)}
+      <span className="text-brand">{highlightWord}</span>
+      {headline.slice(idx + highlightWord.length)}
+    </>
+  );
+}
+
 /**
  * Full-bleed high-definition image-background hero carousel covering all five
  * GENZ DIGITAL engineering divisions.
@@ -140,17 +153,23 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   {index === 0 ? (
                     <h1
                       id="hero-heading"
-                      className="hero-video-title text-hero-title text-balance"
+                      className="hero-video-title text-hero-title text-balance text-[#0B1220]"
                     >
-                      {slide.headline}
+                      {renderHighlightedHeadline(
+                        slide.headline,
+                        slide.highlightWord,
+                      )}
                     </h1>
                   ) : (
-                    <h2 className="hero-video-title text-hero-title text-balance">
-                      {slide.headline}
+                    <h2 className="hero-video-title text-hero-title text-balance text-[#0B1220]">
+                      {renderHighlightedHeadline(
+                        slide.headline,
+                        slide.highlightWord,
+                      )}
                     </h2>
                   )}
 
-                  <p className="hero-video-sub text-hero-subtitle text-pretty">
+                  <p className="hero-video-sub text-hero-subtitle text-pretty text-slate-800">
                     {slide.description}
                   </p>
 
