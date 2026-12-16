@@ -22,16 +22,16 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Technology Engineering, AI, Infrastructure & Security Services",
   description:
-    "Explore GENZ DIGITAL's five engineering divisions and 34 specialized services across software engineering, AI automation, IT infrastructure, data centers, CCTV surveillance, access control, IoT, and IT consultancy in Bangladesh.",
+    "Explore GENZ DIGITAL's six core engineering divisions and 32 specialized services across software engineering, AI automation, IT infrastructure and networking, data centers, physical security and CCTV surveillance, access control, and IoT smart systems in Bangladesh.",
   path: "/services",
   keywords: [
     "GENZ DIGITAL services",
     "software engineering services Bangladesh",
     "AI and intelligent automation services",
-    "IT infrastructure and data center solutions Bangladesh",
+    "IT infrastructure and networking Bangladesh",
+    "data center solutions Bangladesh",
     "CCTV and biometric access control Bangladesh",
-    "IoT smart building automation",
-    "IT consultancy Bangladesh",
+    "IoT smart systems Bangladesh",
   ],
 });
 
@@ -58,7 +58,7 @@ export default function ServicesPage() {
         {/* 2. Right-to-Left Original Brand Logo Tech Marquee */}
         <ServicesTechMarquee />
 
-        {/* 3. Complete Interactive Service Catalog (All 5 Divisions & 34 Services) */}
+        {/* 3. Complete Interactive Service Catalog (All 6 Divisions & 32 Services) */}
         <section
           id="service-catalog"
           aria-labelledby="services-catalog-heading"

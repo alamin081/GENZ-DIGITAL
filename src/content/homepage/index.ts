@@ -105,7 +105,11 @@ export const divisionVisualAssets: Record<
     src: "/images/homepage/division-ai.webp",
     alt: "Applied artificial intelligence and optical workflow automation visual",
   },
-  "it-infrastructure-data-center": {
+  "it-infrastructure-networking": {
+    src: "/images/homepage/hero-infrastructure-real.webp",
+    alt: "Structured Cat6A enterprise network cabling, fiber uplinks, and managed switching rack",
+  },
+  "data-center-infrastructure": {
     src: "/images/homepage/division-datacenter.webp",
     alt: "Modern high-availability enterprise data center server racks with structured fiber cabling",
   },
@@ -125,7 +129,7 @@ export const homepageContent = {
     headline:
       "Software, AI, and Mission-Critical Infrastructure Engineered as One System.",
     description:
-      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, data centers, intelligent surveillance, IoT, and IT consultancy.",
+      "GENZ DIGITAL partners with startups, SMEs, industrial enterprises, and international organizations to design and deliver custom software, applied AI, IT infrastructure and networking, data centers, physical security and surveillance, and IoT smart systems.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -140,9 +144,9 @@ export const homepageContent = {
     },
     scopeHighlights: [
       "Custom Software & Applied AI",
-      "Data Centers & Enterprise Networks",
-      "Intelligent Surveillance & Access",
-      "IoT Automation & IT Consultancy",
+      "IT Infrastructure & Networking",
+      "Data Centers & Resilient Compute",
+      "Physical Security, CCTV & IoT Systems",
     ],
     slides: [
       {
@@ -153,7 +157,7 @@ export const homepageContent = {
         description:
           "Custom web, mobile, and API platforms built with clean architecture, rigorous testing, and long-term maintainability.",
         ctaLabel: "Explore Software Development",
-        ctaHref: "/services#software-engineering",
+        ctaHref: "/services/software-engineering",
         image: {
           src: "/images/homepage/hero-software-real.webp",
           alt: "Real close-up photograph of clean software engineering code on a dark laptop display",
@@ -167,7 +171,7 @@ export const homepageContent = {
         description:
           "Production AI workflows, computer vision, and process automation engineered around verifiable business logic.",
         ctaLabel: "Explore AI Solutions",
-        ctaHref: "/services#ai-intelligent-automation",
+        ctaHref: "/services/ai-intelligent-automation",
         image: {
           src: "/images/homepage/hero-ai.webp",
           alt: "Next-generation AI compute core with glowing blue optical neural pathways",
@@ -179,12 +183,25 @@ export const homepageContent = {
         headline: "Enterprise IT Infrastructure Built for Continuous Uptime.",
         highlightWord: "Infrastructure",
         description:
-          "Structured networks, resilient server rooms, and hybrid cloud foundations designed, installed, and monitored end to end.",
-        ctaLabel: "Explore IT Infrastructure",
-        ctaHref: "/services#it-infrastructure-data-center",
+          "Structured Cat6A and fiber-optic networks, managed switching, VLAN segmentation, and proactive infrastructure monitoring.",
+        ctaLabel: "Explore IT & Networking",
+        ctaHref: "/services/it-infrastructure-networking",
         image: {
           src: "/images/homepage/hero-infrastructure-real.webp",
           alt: "Real photograph of structured enterprise Cat6A network cabling and numbered server rack patch panel",
+        },
+      },
+      {
+        id: "data-center-infrastructure",
+        eyebrow: "Data Center & Infrastructure Solutions",
+        headline: "High-Availability Data Centers & Hybrid Cloud Foundations.",
+        description:
+          "Turnkey server rooms, redundant compute and storage clusters, precision cooling, and hybrid cloud architectures.",
+        ctaLabel: "Explore Data Center Solutions",
+        ctaHref: "/services/data-center-infrastructure",
+        image: {
+          src: "/images/homepage/division-datacenter.webp",
+          alt: "Modern high-availability enterprise data center server racks with structured fiber cabling",
         },
       },
       {
@@ -195,7 +212,7 @@ export const homepageContent = {
         description:
           "Site-engineered IP surveillance, AI video analytics, biometric access control, and centralized command monitoring.",
         ctaLabel: "Explore Security Systems",
-        ctaHref: "/services#physical-security-surveillance",
+        ctaHref: "/services/physical-security-surveillance",
         image: {
           src: "/images/homepage/hero-security-cctv.webp",
           alt: "Enterprise IP bullet and dome CCTV surveillance cameras mounted on a modern corporate glass facade",
@@ -208,8 +225,8 @@ export const homepageContent = {
         highlightWord: "IoT",
         description:
           "Industrial telemetry, smart building BMS controls, environmental sensors, and real-time energy dashboards across sites.",
-        ctaLabel: "Explore IoT Solutions",
-        ctaHref: "/services#iot-smart-automation",
+        ctaLabel: "Explore IoT Systems",
+        ctaHref: "/services/iot-smart-automation",
         image: {
           src: "/images/homepage/hero-iot-real.webp",
           alt: "Real photograph of an engineer assembling a precision blue embedded IoT circuit board and microchip",
@@ -224,7 +241,7 @@ export const homepageContent = {
       "Built for organizations that need software precision and physical infrastructure reliability.",
     paragraphs: [
       "GENZ DIGITAL is a digital-focused company established to help businesses build, improve, and grow their digital presence through modern technology and creative digital solutions. Modern organizations rarely face purely digital or purely physical challenges — they depend on custom software and AI workflows running on resilient networks, servers, sensors, and security systems.",
-      "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings five specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, infrastructure architects, and physical security integrators.",
+      "Based in Bangladesh and built to serve local and international clients, GENZ DIGITAL brings six specialized engineering divisions under one accountable technical roof — eliminating handoff gaps between application developers, network and data center architects, and physical security integrators.",
     ],
     pillars: [
       {
@@ -310,13 +327,13 @@ export const homepageContent = {
       icon: "cpu",
     },
     {
-      id: "it-consultancy",
-      title: "IT Consultancy & Architecture",
+      id: "network-infrastructure",
+      title: "Enterprise Network Infrastructure",
       summary:
-        "Vendor-neutral IT strategy, infrastructure readiness reviews, software architecture planning, and phased digital transformation roadmaps.",
-      focus: "Strategy & Technical Advisory",
-      href: "/services#service-it-consultancy",
-      icon: "shield-check",
+        "Structured Cat6A and optical fiber backbones, redundant L2/L3 switching, segmented VLANs, and high-density campus wireless engineering.",
+      focus: "Structured Cabling & Core Networking",
+      href: "/services/network-infrastructure",
+      icon: "server",
     },
   ] satisfies readonly FeaturedSolutionItem[],
 
@@ -411,7 +428,7 @@ export const homepageContent = {
     {
       title: "Government & Public Infrastructure",
       summary:
-        "Large-scale surveillance command centers, secure data infrastructure, digital service portals, and technical consultancy.",
+        "Large-scale surveillance command centers, secure data infrastructure, digital service portals, and resilient campus networks.",
       focusAreas: "Command Centers & Public Systems",
       href: "/services#service-customized-cctv-solutions",
       icon: "building",
@@ -623,8 +640,8 @@ export const homepageContent = {
       },
       {
         code: "CROSS-CUTTING",
-        title: "Architecture & IT Consultancy",
-        elements: "Systems integration planning, VLAN segmentation, documentation & governance",
+        title: "Unified Systems Architecture & Governance",
+        elements: "Cross-division systems integration, VLAN segmentation, documentation & operational handover",
         role: "Aligns every digital application, server rack, camera, and sensor under one maintainable blueprint.",
       },
     ] satisfies readonly IntegratedLayer[],
@@ -670,7 +687,7 @@ export const homepageContent = {
     {
       question: "What types of organizations does GENZ DIGITAL work with?",
       answer:
-        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure, physical security, IoT, or IT consultancy.",
+        "GENZ DIGITAL serves startups, growing SMEs, large enterprises, industrial facilities, commercial buildings, institutions, and international organizations seeking reliable software engineering, AI automation, IT infrastructure and networking, data centers, physical security, and IoT smart systems.",
     },
     {
       question:
@@ -682,7 +699,7 @@ export const homepageContent = {
       question:
         "How does GENZ DIGITAL handle both Bangladesh-based and international projects?",
       answer:
-        "For software engineering, AI automation, cloud architecture, and IT consultancy, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
+        "For software engineering, AI automation, and cloud architecture, we collaborate remotely with clients worldwide using structured milestones and transparent documentation. For physical infrastructure, networking, data centers, surveillance, access control, and IoT hardware deployments, we execute on-site engineering and integration across Bangladesh.",
     },
     {
       question:

@@ -47,7 +47,7 @@ export const portfolioCategories: readonly PortfolioCategory[] = [
     shortLabel: "IT Infrastructure",
     description:
       "Multi-site enterprise networking, structured cabling, fiber backbones, and hybrid IT systems.",
-    divisionSlug: "it-infrastructure-data-center",
+    divisionSlug: "it-infrastructure-networking",
   },
   {
     slug: "data-center",
@@ -55,7 +55,7 @@ export const portfolioCategories: readonly PortfolioCategory[] = [
     shortLabel: "Data Center",
     description:
       "On-premise server rooms, redundant compute/storage racks, power/cooling coordination, and DC monitoring.",
-    divisionSlug: "it-infrastructure-data-center",
+    divisionSlug: "data-center-infrastructure",
   },
   {
     slug: "cctv-surveillance",

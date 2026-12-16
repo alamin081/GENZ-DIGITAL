@@ -3,8 +3,8 @@ import type { InfrastructurePageContent } from "@/components/services/infrastruc
 export const networkInfrastructureContent: InfrastructurePageContent = {
   slug: "network-infrastructure",
   canonicalPath: "/services/network-infrastructure",
-  divisionSlug: "it-infrastructure-data-center",
-  divisionTitle: "IT Infrastructure & Data Center",
+  divisionSlug: "it-infrastructure-networking",
+  divisionTitle: "IT Infrastructure & Networking",
   breadcrumbLabel: "Network Infrastructure",
   seo: {
     title: "Enterprise Network Infrastructure, Structured Cabling & Wi-Fi in Bangladesh",
@@ -425,7 +425,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
       {
         question: "Do you integrate firewalls and network security alongside cabling?",
         answer:
-          "Yes. Our Network Infrastructure and Cybersecurity divisions work jointly to ensure perimeter firewalls, VPNs, VLAN ACLs, and monitoring are configured cohesively.",
+          "Yes. Our Network Infrastructure and Data Center engineers configure perimeter firewalls, VPNs, VLAN ACLs, and NOC monitoring cohesively as part of every enterprise network rollout.",
       },
     ],
   },
@@ -433,22 +433,18 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
     eyebrow: "Related Infrastructure & Integration Services",
     title: "Build End-to-End Connectivity & Reliability",
     description:
-      "Pair enterprise networking with IT consultancy, data centers, cloud interconnects, or IP surveillance.",
+      "Pair enterprise networking with data centers, cloud interconnects, IT infrastructure, or IP surveillance.",
     refs: [
       {
-        divisionSlug: "it-infrastructure-data-center",
-        serviceSlug: "it-consultancy",
-      },
-      {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
       {
@@ -456,7 +452,7 @@ export const networkInfrastructureContent: InfrastructurePageContent = {
         serviceSlug: "ip-camera-nvr-systems",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "infrastructure-monitoring",
       },
     ],

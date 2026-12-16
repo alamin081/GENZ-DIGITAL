@@ -816,11 +816,21 @@
 
   .tech-tabs-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: stretch;
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-x: auto;
     background: #dde3ec;
     border-bottom: 1px solid #d5dce6;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (min-width: 640px) {
+    .tech-tabs-bar {
+      flex-wrap: wrap;
+      justify-content: center;
+      overflow-x: visible;
+    }
   }
 
   .tech-tab-btn {
@@ -1270,7 +1280,14 @@
 
   @media (min-width: 1024px) {
     .mega-menu-columns {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 1.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .mega-menu-columns {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 0;
     }
   }
@@ -1280,9 +1297,9 @@
     flex-direction: column;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1280px) {
     .mega-menu-col {
-      padding-inline: 1.5rem;
+      padding-inline: 1.125rem;
       border-left: 1px solid rgb(15 37 71 / 0.09);
     }
 

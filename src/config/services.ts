@@ -5,13 +5,13 @@ export const servicePillars = [
     id: "digital-intelligence",
     title: "Digital & Intelligent Systems",
     description:
-      "Custom software, applied AI, and strategic IT consultancy.",
+      "Custom software platforms, applied AI workflows, computer vision, and intelligent automation.",
   },
   {
     id: "infrastructure-security",
     title: "Infrastructure, Edge & Security",
     description:
-      "Data centers, intelligent surveillance, access control, and industrial IoT.",
+      "Enterprise networks, data centers, intelligent surveillance, access control, and industrial IoT.",
   },
 ] as const;
 
@@ -30,27 +30,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "Custom Software Development",
         slug: "custom-software-development",
-        href: "/services#service-custom-software-development",
+        href: "/services/software-development",
       },
       {
         title: "Web Development",
         slug: "web-development",
-        href: "/services#service-web-development",
+        href: "/services/web-development",
       },
       {
         title: "Mobile App Development",
         slug: "mobile-app-development",
-        href: "/services#service-mobile-app-development",
+        href: "/services/mobile-app-development",
       },
       {
         title: "Enterprise Software Solutions",
         slug: "enterprise-software-solutions",
-        href: "/services#service-enterprise-software-solutions",
+        href: "/services/software-engineering/enterprise-software-solutions",
       },
       {
         title: "API & System Integration",
         slug: "api-system-integration",
-        href: "/services#service-api-system-integration",
+        href: "/services/software-engineering/api-system-integration",
       },
     ],
     keywords: [
@@ -63,7 +63,7 @@ export const servicesConfig: readonly ServiceDefinition[] = [
     order: 2,
     slug: "ai-intelligent-automation",
     pillar: "digital-intelligence",
-    title: "AI & Intelligent Automation",
+    title: "Artificial Intelligence & Intelligent Automation",
     shortTitle: "AI & Intelligent Automation",
     category: "Applied Intelligence",
     icon: "brain-circuit",
@@ -73,27 +73,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "AI Solutions",
         slug: "ai-solutions",
-        href: "/services#service-ai-solutions",
+        href: "/services/ai-solutions",
       },
       {
         title: "AI Automation",
         slug: "ai-automation",
-        href: "/services#service-ai-automation",
+        href: "/services/ai-automation",
       },
       {
         title: "Computer Vision",
         slug: "computer-vision",
-        href: "/services#service-computer-vision",
+        href: "/services/computer-vision",
       },
       {
         title: "Video Analytics",
         slug: "intelligent-video-analytics",
-        href: "/services#service-intelligent-video-analytics",
+        href: "/services/video-analytics",
       },
       {
         title: "Business Intelligence",
         slug: "business-intelligence",
-        href: "/services#service-business-intelligence",
+        href: "/services/ai-intelligent-automation/business-intelligence",
       },
     ],
     keywords: [
@@ -104,87 +104,105 @@ export const servicesConfig: readonly ServiceDefinition[] = [
   },
   {
     order: 3,
-    slug: "it-infrastructure-data-center",
+    slug: "it-infrastructure-networking",
     pillar: "infrastructure-security",
-    title: "IT Infrastructure & Data Center",
-    shortTitle: "IT Infrastructure & Data Center",
-    category: "Core Infrastructure",
-    icon: "server",
+    title: "IT Infrastructure & Networking",
+    shortTitle: "IT Infrastructure & Networking",
+    category: "Enterprise Networking",
+    icon: "network",
     summary:
-      "End-to-end data center design, structured networking, virtualization, high-availability server architecture, and resilient power and cooling integration.",
+      "Structured Cat6A and fiber-optic networking, L2/L3 switching, enterprise wireless, VLAN segmentation, and proactive NOC monitoring.",
     subServices: [
       {
         title: "IT Infrastructure",
         slug: "it-infrastructure-solutions",
-        href: "/services#service-it-infrastructure-solutions",
-      },
-      {
-        title: "Data Center Solutions",
-        slug: "data-center-design-implementation",
-        href: "/services#service-data-center-design-implementation",
-      },
-      {
-        title: "Server & Storage Solutions",
-        slug: "server-storage-solutions",
-        href: "/services#service-server-storage-solutions",
+        href: "/services/it-infrastructure",
       },
       {
         title: "Network Infrastructure",
         slug: "network-infrastructure",
-        href: "/services#service-network-infrastructure",
+        href: "/services/network-infrastructure",
       },
       {
-        title: "Cloud Infrastructure",
-        slug: "cloud-infrastructure",
-        href: "/services#service-cloud-infrastructure",
-      },
-      {
-        title: "IT Consultancy",
-        slug: "it-consultancy",
-        href: "/services#service-it-consultancy",
+        title: "Infrastructure Monitoring",
+        slug: "infrastructure-monitoring",
+        href: "/services/it-infrastructure-networking/infrastructure-monitoring",
       },
     ],
     keywords: [
-      "data center solutions Bangladesh",
-      "enterprise network engineering",
+      "enterprise network engineering Bangladesh",
       "IT infrastructure modernization",
+      "structured cabling and fiber optic networks",
     ],
   },
   {
     order: 4,
+    slug: "data-center-infrastructure",
+    pillar: "infrastructure-security",
+    title: "Data Center & Infrastructure Solutions",
+    shortTitle: "Data Center Solutions",
+    category: "Core Compute & Cloud",
+    icon: "server",
+    summary:
+      "High-availability server rooms, rack and cooling discipline, virtualization clusters, SAN/NAS storage, hybrid cloud, and backup continuity.",
+    subServices: [
+      {
+        title: "Data Center Solutions",
+        slug: "data-center-design-implementation",
+        href: "/services/data-center-solutions",
+      },
+      {
+        title: "Server & Storage Solutions",
+        slug: "server-storage-solutions",
+        href: "/services/data-center-infrastructure/server-storage-solutions",
+      },
+      {
+        title: "Cloud Infrastructure",
+        slug: "cloud-infrastructure",
+        href: "/services/cloud-infrastructure",
+      },
+    ],
+    keywords: [
+      "data center solutions Bangladesh",
+      "server room design and storage",
+      "hybrid cloud infrastructure Bangladesh",
+    ],
+  },
+  {
+    order: 5,
     slug: "physical-security-surveillance",
     pillar: "infrastructure-security",
-    title: "Physical Security & Intelligent Surveillance",
-    shortTitle: "Physical Security & Intelligent Surveillance",
+    title: "Physical Security & Surveillance",
+    shortTitle: "Physical Security & Surveillance",
     category: "Smart Security",
     icon: "shield-alert",
     summary:
-      "AI-assisted IP video surveillance, access control, perimeter protection, and centralized command-center integration for mission-critical facilities.",
+      "AI-assisted IP video surveillance, biometric and RFID access control, perimeter protection, and centralized command-center integration.",
     subServices: [
       {
         title: "CCTV Camera Solutions",
         slug: "cctv-camera-solutions",
-        href: "/services#service-cctv-camera-solutions",
+        href: "/services/cctv-solutions",
       },
       {
         title: "Customized CCTV Solutions",
         slug: "customized-cctv-solutions",
-        href: "/services#service-customized-cctv-solutions",
+        href: "/services/custom-cctv-solutions",
       },
       {
         title: "Access Control Systems",
         slug: "access-control-systems",
-        href: "/services#service-access-control-systems",
+        href: "/services/access-control-systems",
       },
       {
         title: "Biometric Access Control",
         slug: "biometric-access-control",
-        href: "/services#service-biometric-access-control",
+        href: "/services/biometric-access-control",
       },
       {
         title: "Integrated Security Management",
         slug: "integrated-security-management",
-        href: "/services#service-integrated-security-management",
+        href: "/services/physical-security-surveillance/integrated-security-management",
       },
     ],
     keywords: [
@@ -194,11 +212,11 @@ export const servicesConfig: readonly ServiceDefinition[] = [
     ],
   },
   {
-    order: 5,
+    order: 6,
     slug: "iot-smart-automation",
     pillar: "infrastructure-security",
-    title: "IoT & Smart Automation",
-    shortTitle: "IoT & Smart Automation",
+    title: "IoT & Smart Systems",
+    shortTitle: "IoT & Smart Systems",
     category: "Connected Systems",
     icon: "cpu",
     summary:
@@ -207,27 +225,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "IoT Solutions",
         slug: "iot-solutions",
-        href: "/services#service-iot-solutions",
+        href: "/services/iot-solutions",
       },
       {
         title: "Industrial IoT",
         slug: "industrial-iot",
-        href: "/services#service-industrial-iot",
+        href: "/services/iot-smart-automation/industrial-iot",
       },
       {
         title: "Smart Automation",
         slug: "smart-building-automation",
-        href: "/services#service-smart-building-automation",
+        href: "/services/smart-automation",
       },
       {
         title: "Smart Monitoring Systems",
         slug: "smart-monitoring-systems",
-        href: "/services#service-smart-monitoring-systems",
+        href: "/services/iot-smart-automation/smart-monitoring-systems",
       },
       {
         title: "Hardware & Software Integration",
         slug: "hardware-software-integration",
-        href: "/services#service-hardware-software-integration",
+        href: "/services/iot-smart-automation/hardware-software-integration",
       },
     ],
     keywords: [

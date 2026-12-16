@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui";
-import { servicesPageContent } from "@/content/services";
+import { getAllIndividualServices, servicesPageContent } from "@/content/services";
 
 export function ServicesHero() {
   const { hero } = servicesPageContent;
+  const totalServices = getAllIndividualServices().length;
 
   return (
     <section
@@ -21,7 +22,7 @@ export function ServicesHero() {
             id="services-hero-heading"
             className="services-hero-title mt-3 text-balance"
           >
-            Five engineering divisions built for systems your business depends on
+            Six engineering divisions built for systems your business depends on
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg">
@@ -41,7 +42,7 @@ export function ServicesHero() {
               href="#service-catalog"
               className="inline-flex h-11 items-center justify-center rounded-full border border-white/65 px-7 text-sm font-medium text-white transition-enterprise hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
             >
-              Explore All 34 Services
+              Explore All {totalServices} Services
             </a>
           </div>
         </div>

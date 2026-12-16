@@ -1,13 +1,15 @@
 export type ServiceSlug =
   | "software-engineering"
   | "ai-intelligent-automation"
-  | "it-infrastructure-data-center"
+  | "it-infrastructure-networking"
+  | "data-center-infrastructure"
   | "physical-security-surveillance"
   | "iot-smart-automation";
 
 export type ServiceIconName =
   | "code-2"
   | "brain-circuit"
+  | "network"
   | "server"
   | "shield-alert"
   | "cpu"

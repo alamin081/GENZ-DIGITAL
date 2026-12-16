@@ -13,14 +13,14 @@ export const metadata: Metadata = createPageMetadata({
   title:
     "Engineering Blog & Insights — Software, AI, Infrastructure, Security & IoT",
   description:
-    "Original, practical engineering articles from GENZ DIGITAL covering enterprise software, AI automation, computer vision, video analytics, data centers, networking, CCTV, access control, IoT, and IT consultancy.",
+    "Original, practical engineering articles from GENZ DIGITAL covering enterprise software, AI automation, computer vision, video analytics, IT infrastructure, data centers, networking, CCTV, access control, and IoT smart systems.",
   path: "/blog",
   keywords: [
     "GENZ DIGITAL blog",
     "software engineering insights Bangladesh",
     "AI automation and computer vision articles",
     "data center and IT infrastructure guides",
-    "CCTV access control and IT consultancy blog",
+    "CCTV access control and IoT engineering blog",
   ],
 });
 

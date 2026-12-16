@@ -390,9 +390,9 @@ export const webDevelopmentContent: ServiceLandingPageContent = {
         divisionSlug: "ai-intelligent-automation",
         serviceSlug: "business-intelligence",
       },
-            {
-        divisionSlug: "it-infrastructure-data-center",
-        serviceSlug: "digital-transformation",
+      {
+        divisionSlug: "data-center-infrastructure",
+        serviceSlug: "cloud-infrastructure",
       },
     ],
   },

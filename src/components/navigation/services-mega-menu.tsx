@@ -54,14 +54,26 @@ function MegaMenuIcon({ slug }: { readonly slug: ServiceSlug }) {
         </svg>
       );
 
-    /* IT Infrastructure & Data Center — enterprise cloud-linked server & network bus */
-    case "it-infrastructure-data-center":
+    /* IT Infrastructure & Networking — structured enterprise network topology */
+    case "it-infrastructure-networking":
       return (
         <svg {...props}>
-          <path d="M6.5 16H17.5A3.5 3.5 0 0 0 18.2 9.1A5.25 5.25 0 0 0 8.1 7.5A4 4 0 0 0 6.5 16Z" />
-          <path d="M12 16V20.5" />
-          <path d="M7.5 20.5H16.5" />
-          <circle cx="12" cy="20.5" r="1.25" fill="#111827" stroke="none" />
+          <rect x="9" y="3.5" width="6" height="4.5" rx="1" />
+          <rect x="3" y="16" width="6" height="4.5" rx="1" />
+          <rect x="15" y="16" width="6" height="4.5" rx="1" />
+          <path d="M12 8V12M6 16V12H18V16" />
+        </svg>
+      );
+
+    /* Data Center & Infrastructure Solutions — enterprise server racks & cloud bus */
+    case "data-center-infrastructure":
+      return (
+        <svg {...props}>
+          <rect x="4" y="4" width="16" height="6.5" rx="1.5" />
+          <rect x="4" y="13.5" width="16" height="6.5" rx="1.5" />
+          <circle cx="8" cy="7.25" r="0.9" fill="#111827" stroke="none" />
+          <circle cx="8" cy="16.75" r="0.9" fill="#111827" stroke="none" />
+          <path d="M11.5 7.25H16.5M11.5 16.75H16.5" />
         </svg>
       );
 
@@ -262,7 +274,7 @@ export function ServicesMegaMenu() {
               {servicesConfig.map((service) => (
                 <div key={service.slug} className="mega-menu-col">
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     onClick={() => setOpen(false)}
                     className="mega-menu-heading-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -296,8 +308,8 @@ export function ServicesMegaMenu() {
           <div className="mega-menu-footer-bar">
             <Container className="mega-menu-footer-inner flex flex-wrap items-center justify-between gap-4">
               <p className="text-xs text-[#6B7280] sm:text-sm">
-                Five integrated engineering divisions — Software, AI,
-                Infrastructure, Security &amp; IoT.
+                Six integrated engineering divisions — Software, AI, Networking,
+                Data Center, Security &amp; IoT.
               </p>
 
               <div className="flex items-center gap-6">

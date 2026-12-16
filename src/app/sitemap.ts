@@ -74,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.65,
     }));
 
-  return [
+  const combinedEntries: MetadataRoute.Sitemap = [
     ...staticEntries,
     ...serviceEntries,
     ...individualServiceEntries,
@@ -82,4 +82,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articleEntries,
     ...blogCategoryEntries,
   ];
+
+  const seenUrls = new Set<string>();
+  return combinedEntries.filter((entry) => {
+    if (seenUrls.has(entry.url)) {
+      return false;
+    }
+    seenUrls.add(entry.url);
+    return true;
+  });
 }

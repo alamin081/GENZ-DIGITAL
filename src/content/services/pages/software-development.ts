@@ -386,7 +386,7 @@ export const softwareDevelopmentContent: ServiceLandingPageContent = {
         serviceSlug: "mobile-app-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "cloud-infrastructure",
       },
           ],

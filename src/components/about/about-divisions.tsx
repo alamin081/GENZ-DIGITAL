@@ -17,6 +17,7 @@ import {
 import { servicesConfig } from "@/config/services";
 import { aboutPageContent } from "@/content/about";
 import { divisionVisualAssets } from "@/content/homepage";
+import { getAllIndividualServices } from "@/content/services";
 
 const DIVISION_NUMBERS = ["01", "02", "03", "04", "05", "06"] as const;
 
@@ -37,7 +38,7 @@ export function AboutDivisions() {
         titleId="about-divisions-heading"
         action={
           <ActionLink href="/services" withArrow>
-            Explore all 38 services
+            Explore all {getAllIndividualServices().length} services
           </ActionLink>
         }
         className="mb-12"

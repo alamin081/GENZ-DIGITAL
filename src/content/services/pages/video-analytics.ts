@@ -226,7 +226,7 @@ export const videoAnalyticsContent: ServiceLandingPageContent = {
           "Enterprise IT Infrastructure & Data Centers",
           "Biometric, RFID & Smart Attendance Systems",
           "IoT, MQTT & Hardware Middleware",
-          "IT Consultancy Hardening & Security Assessments",
+          "Surveillance VLAN Isolation & Access Governance",
         ],
       },
     ],
