@@ -76,7 +76,7 @@ export function DivisionsSection() {
                 delayMs={(index % 3) * 60}
               >
                 <Link
-                  href={`/services/${service.slug}`}
+                  href={`/services#${service.slug}`}
                   aria-label={`Explore ${service.title}`}
                   className="capability-photo-card hover-tilt group block overflow-hidden border border-border bg-surface-subtle shadow-enterprise-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -100,7 +100,7 @@ export function DivisionsSection() {
               delayMs={(index % 3) * 60}
             >
               <Link
-                href={`/services/${service.slug}`}
+                href={`/services#${service.slug}`}
                 className="hover-tilt group block rounded-xl py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <DivisionPremiumIcon

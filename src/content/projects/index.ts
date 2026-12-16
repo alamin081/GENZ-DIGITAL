@@ -6,16 +6,17 @@ import type {
 } from "@/types";
 import { portfolioCategories } from "./categories";
 import { infraAndSecurityDemoProjects } from "./infra-security-projects";
+import { liveClientProjects } from "./live-projects";
 import { softwareAndAiDemoProjects } from "./software-ai-projects";
 
 export { portfolioCategories };
 
 /**
- * Clearly labeled demonstration portfolio projects spanning GENZ DIGITAL
- * engineering categories. Replace or augment with client-approved project records
- * as real deployments are authorized for public showcase.
+ * Portfolio catalog combining live deployed projects and clearly labeled
+ * reference demonstration architectures across GENZ DIGITAL's engineering domains.
  */
 export const portfolioProjects: readonly PortfolioProject[] = [
+  ...liveClientProjects,
   ...softwareAndAiDemoProjects,
   ...infraAndSecurityDemoProjects,
 ];

@@ -262,7 +262,7 @@ export function ServicesMegaMenu() {
               {servicesConfig.map((service) => (
                 <div key={service.slug} className="mega-menu-col">
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/services#${service.slug}`}
                     onClick={() => setOpen(false)}
                     className="mega-menu-heading-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >

@@ -19,6 +19,10 @@ export {
   type PortfolioProjectShowcaseProps,
 } from "./portfolio-project-showcase";
 export {
+  PortfolioSpotlightStage,
+  type PortfolioSpotlightStageProps,
+} from "./portfolio-spotlight-stage";
+export {
   PortfolioStoriesCarousel,
   type PortfolioStoriesCarouselProps,
 } from "./portfolio-stories-carousel";

@@ -6,6 +6,7 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
+  ExternalLink,
   Info,
   Layers,
   ShieldAlert,
@@ -48,7 +49,9 @@ export function ProjectDetailTemplate({
     {
       "@context": "https://schema.org" as const,
       "@type": "CreativeWork",
-      name: `${project.title} (Demonstration Project)`,
+      name: project.isDemonstration
+        ? `${project.title} (Demonstration Project)`
+        : project.title,
       description: project.seo.description,
       url: getAbsoluteUrl(project.canonicalPath),
       genre: project.categoryLabel,
@@ -109,7 +112,9 @@ export function ProjectDetailTemplate({
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <div className="mb-5 flex flex-wrap items-center gap-2">
-              <Badge variant="warning">{project.demonstrationLabel}</Badge>
+              <Badge variant={project.isDemonstration ? "warning" : "success"}>
+                {project.demonstrationLabel}
+              </Badge>
               <Badge variant="dark-tech">{project.categoryLabel}</Badge>
             </div>
 
@@ -130,7 +135,9 @@ export function ProjectDetailTemplate({
                   Project Status
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-surface-dark-foreground">
-                  Reference Demonstration
+                  {project.isDemonstration
+                    ? "Reference Demonstration"
+                    : "Live Production Deployment"}
                 </dd>
               </div>
               <div>
@@ -152,9 +159,21 @@ export function ProjectDetailTemplate({
             </dl>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
+              {project.liveUrl ? (
+                <Button asChild size="lg" variant="brand">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Live Website
+                    <ExternalLink aria-hidden="true" />
+                  </a>
+                </Button>
+              ) : null}
               <Button asChild size="lg">
                 <Link href="/contact">
-                  Discuss a Similar Architecture
+                  Discuss a Similar Project
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
@@ -166,7 +185,7 @@ export function ProjectDetailTemplate({
               >
                 <Link href="/portfolio">
                   <ArrowLeft aria-hidden="true" />
-                  All Portfolio Demos
+                  All Portfolio Projects
                 </Link>
               </Button>
             </div>
@@ -203,24 +222,27 @@ export function ProjectDetailTemplate({
         bordered="bottom"
         aria-labelledby="project-objectives-heading"
       >
-        <Panel
-          variant="subtle"
-          className="mb-12 flex items-start gap-3 border-status-warning/35 bg-status-warning-subtle/40 p-4 sm:px-5 sm:py-4"
-        >
-          <Info
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-status-warning"
-          />
-          <p className="text-xs leading-relaxed text-foreground/90">
-            <strong className="font-semibold text-foreground">
-              Demonstration Architecture Notice:
-            </strong>{" "}
-            {project.representativeEnvironment}. This entry is a clearly labeled
-            demonstration project illustrating GENZ DIGITAL&apos;s engineering
-            methodology and approved technology capabilities. It does not
-            represent a named client contract or fabricated performance metrics.
-          </p>
-        </Panel>
+        {project.isDemonstration ? (
+          <Panel
+            variant="subtle"
+            className="mb-12 flex items-start gap-3 border-status-warning/35 bg-status-warning-subtle/40 p-4 sm:px-5 sm:py-4"
+          >
+            <Info
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-status-warning"
+            />
+            <p className="text-xs leading-relaxed text-foreground/90">
+              <strong className="font-semibold text-foreground">
+                Demonstration Architecture Notice:
+              </strong>{" "}
+              {project.representativeEnvironment}. This entry is a clearly
+              labeled demonstration project illustrating GENZ DIGITAL&apos;s
+              engineering methodology and approved technology capabilities. It
+              does not represent a named client contract or fabricated
+              performance metrics.
+            </p>
+          </Panel>
+        ) : null}
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Overview + Technology Tags */}

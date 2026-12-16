@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArticleCard } from "@/components/blog";
 import { JsonLd } from "@/components/seo";
-import {
-  ActionLink,
-  Badge,
-  Button,
-  Panel,
-  Section,
-  SectionHeader,
-} from "@/components/ui";
+import { Container } from "@/components/ui";
 import { siteConfig } from "@/config/site";
 import {
   blogCategories,
@@ -21,7 +14,7 @@ import {
 import { getBlogPostsByCategory } from "@/lib/blog";
 import { createPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/structured-data";
-import { cn, getAbsoluteUrl } from "@/lib/utils";
+import { getAbsoluteUrl } from "@/lib/utils";
 
 interface BlogCategoryPageProps {
   readonly params: Promise<{
@@ -109,185 +102,100 @@ export default async function BlogCategoryPage({
     <>
       <JsonLd data={structuredData} />
 
-      {/* 1. Category Hero */}
-      <Section
-        surface="dark"
-        pattern="grid-radial"
-        spacing="default"
-        bordered="bottom"
+      {/* 1. Compact Blue Hero Consistent with Blog & Services Pages */}
+      <section
         aria-labelledby="category-hero-heading"
+        className="services-hero-compact"
       >
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex flex-wrap items-center gap-1.5 text-xs text-surface-dark-muted"
-        >
-          <Link
-            href="/"
-            className="transition-enterprise hover:text-surface-dark-foreground"
-          >
-            Home
-          </Link>
-          <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
-          <Link
-            href="/blog"
-            className="transition-enterprise hover:text-surface-dark-foreground"
-          >
-            Blog
-          </Link>
-          <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
-          <span className="text-surface-dark-foreground" aria-current="page">
-            {category.label}
-          </span>
-        </nav>
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+              Blog Category
+            </p>
 
-        <div className="max-w-3xl">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Badge variant="dark-tech">Blog Category</Badge>
-            <Badge variant="dark">
-              {combined.length}{" "}
-              {combined.length === 1 ? "Relevant Guide" : "Relevant Guides"}
-            </Badge>
-          </div>
-
-          <h1
-            id="category-hero-heading"
-            className="text-balance text-3xl font-semibold tracking-tight text-surface-dark-foreground sm:text-4xl lg:text-5xl"
-          >
-            {category.label} Insights &amp; Engineering Guides
-          </h1>
-
-          <p className="mt-4 text-base leading-relaxed text-surface-dark-muted sm:text-lg">
-            {category.description}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
-              <Link href={category.primaryServiceHref}>
-                Explore {category.primaryServiceLabel}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-surface-dark-border bg-transparent text-surface-dark-foreground hover:bg-white/10 hover:text-surface-dark-foreground"
+            <h1
+              id="category-hero-heading"
+              className="services-hero-title mt-3 text-balance"
             >
-              <Link href="/blog">
-                <ArrowLeft aria-hidden="true" />
-                All Blog Articles
+              {category.label}
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg">
+              {category.description}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+              <Link
+                href={category.primaryServiceHref}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-[#0F2547] shadow-enterprise-md transition-enterprise hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
+              >
+                <span>Explore {category.primaryServiceLabel}</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-            </Button>
+
+              <Link
+                href="/blog"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/65 px-7 text-sm font-medium text-white transition-enterprise hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+                <span>All Articles</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
       {/* 2. Matching Articles */}
-      <Section
-        surface="canvas"
-        spacing="default"
-        bordered="bottom"
+      <section
         aria-labelledby="category-articles-heading"
+        className="bg-[#F8F8FC] py-16 sm:py-20"
       >
-        <SectionHeader
-          eyebrow={category.label}
-          title="Published Guides Covering This Domain"
-          description="Includes dedicated articles filed directly under this topic along with cross-disciplinary engineering guides covering adjacent architecture layers."
-          titleId="category-articles-heading"
-          className="mb-10"
-        />
+        <Container>
+          <h2 id="category-articles-heading" className="sr-only">
+            Published {category.label} Articles
+          </h2>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {primary.map((post) => (
-            <ArticleCard key={post.slug} post={post} />
-          ))}
-          {crossDisciplinary.map((post) => (
-            <ArticleCard
-              key={post.slug}
-              post={post}
-              secondaryLabel="Cross-Disciplinary"
-            />
-          ))}
-        </div>
-      </Section>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {primary.map((post, index) => (
+              <ArticleCard
+                key={post.slug}
+                post={post}
+                priority={index === 0}
+              />
+            ))}
+            {crossDisciplinary.map((post) => (
+              <ArticleCard
+                key={post.slug}
+                post={post}
+                secondaryLabel="Related Topic"
+              />
+            ))}
+          </div>
 
-      {/* 3. All 12 Category Navigation Strip */}
-      <Section
-        surface="subtle"
-        spacing="compact"
-        bordered="bottom"
-        aria-labelledby="category-switcher-heading"
-      >
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
-              id="category-switcher-heading"
-              className="text-lg font-semibold text-foreground"
-            >
-              Explore All 12 Blog Categories
+          {/* Compact Topic Switcher */}
+          <div className="mt-14 border-t border-border pt-10">
+            <h2 className="font-heading text-lg font-medium text-[#0f2547]">
+              Browse Other Topics
             </h2>
-            <ActionLink href="/blog" withArrow size="sm">
-              Back to Blog Home
-            </ActionLink>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {blogCategories.map((item) => {
+                const isCurrent = item.slug === category.slug;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={`/blog/category/${item.slug}`}
+                    aria-current={isCurrent ? "page" : undefined}
+                    data-selected={isCurrent ? "true" : "false"}
+                    className="contact-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="contact-pill-label">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-
-          <div className="flex flex-wrap gap-2">
-            {blogCategories.map((item) => {
-              const isCurrent = item.slug === category.slug;
-              return (
-                <Link
-                  key={item.slug}
-                  href={`/blog/category/${item.slug}`}
-                  aria-current={isCurrent ? "page" : undefined}
-                  className={cn(
-                    "inline-flex items-center rounded-md border px-3 py-1.5 text-xs font-medium transition-enterprise",
-                    isCurrent
-                      ? "border-brand bg-brand text-brand-foreground"
-                      : "border-border bg-card text-foreground hover:border-brand/40 hover:text-brand",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
-
-      {/* 4. Service Connection + Consultation CTA */}
-      <Section
-        surface="canvas"
-        spacing="default"
-        aria-labelledby="category-service-cta-heading"
-      >
-        <Panel
-          variant="dark"
-          className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"
-        >
-          <div className="max-w-2xl space-y-2">
-            <Badge variant="dark-tech">Applied Engineering</Badge>
-            <h2
-              id="category-service-cta-heading"
-              className="text-xl font-semibold text-surface-dark-foreground sm:text-2xl"
-            >
-              Need Hands-On Support with {category.label}?
-            </h2>
-            <p className="text-sm leading-relaxed text-surface-dark-muted">
-              Explore our {category.primaryServiceLabel} practice or schedule a
-              technical consultation with GENZ DIGITAL&apos;s engineers.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
-              <Link href="/contact">
-                Get a Free Consultation
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </Panel>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }

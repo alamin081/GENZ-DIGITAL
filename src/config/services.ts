@@ -30,27 +30,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "Custom Software Development",
         slug: "custom-software-development",
-        href: "/services/software-development",
+        href: "/services#service-custom-software-development",
       },
       {
         title: "Web Development",
         slug: "web-development",
-        href: "/services/web-development",
+        href: "/services#service-web-development",
       },
       {
         title: "Mobile App Development",
         slug: "mobile-app-development",
-        href: "/services/mobile-app-development",
+        href: "/services#service-mobile-app-development",
       },
       {
         title: "Enterprise Software Solutions",
         slug: "enterprise-software-solutions",
-        href: "/services/software-engineering/enterprise-software-solutions",
+        href: "/services#service-enterprise-software-solutions",
       },
       {
         title: "API & System Integration",
         slug: "api-system-integration",
-        href: "/services/software-engineering/api-system-integration",
+        href: "/services#service-api-system-integration",
       },
     ],
     keywords: [
@@ -73,27 +73,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "AI Solutions",
         slug: "ai-solutions",
-        href: "/services/ai-solutions",
+        href: "/services#service-ai-solutions",
       },
       {
         title: "AI Automation",
         slug: "ai-automation",
-        href: "/services/ai-automation",
+        href: "/services#service-ai-automation",
       },
       {
         title: "Computer Vision",
         slug: "computer-vision",
-        href: "/services/computer-vision",
+        href: "/services#service-computer-vision",
       },
       {
         title: "Video Analytics",
         slug: "intelligent-video-analytics",
-        href: "/services/video-analytics",
+        href: "/services#service-intelligent-video-analytics",
       },
       {
         title: "Business Intelligence",
         slug: "business-intelligence",
-        href: "/services/ai-intelligent-automation/business-intelligence",
+        href: "/services#service-business-intelligence",
       },
     ],
     keywords: [
@@ -116,32 +116,32 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "IT Infrastructure",
         slug: "it-infrastructure-solutions",
-        href: "/services/it-infrastructure",
+        href: "/services#service-it-infrastructure-solutions",
       },
       {
         title: "Data Center Solutions",
         slug: "data-center-design-implementation",
-        href: "/services/data-center-solutions",
+        href: "/services#service-data-center-design-implementation",
       },
       {
         title: "Server & Storage Solutions",
         slug: "server-storage-solutions",
-        href: "/services/it-infrastructure-data-center/server-storage-solutions",
+        href: "/services#service-server-storage-solutions",
       },
       {
         title: "Network Infrastructure",
         slug: "network-infrastructure",
-        href: "/services/network-infrastructure",
+        href: "/services#service-network-infrastructure",
       },
       {
         title: "Cloud Infrastructure",
         slug: "cloud-infrastructure",
-        href: "/services/cloud-infrastructure",
+        href: "/services#service-cloud-infrastructure",
       },
       {
         title: "IT Consultancy",
         slug: "it-consultancy",
-        href: "/services/it-consultancy",
+        href: "/services#service-it-consultancy",
       },
     ],
     keywords: [
@@ -164,27 +164,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "CCTV Camera Solutions",
         slug: "cctv-camera-solutions",
-        href: "/services/cctv-solutions",
+        href: "/services#service-cctv-camera-solutions",
       },
       {
         title: "Customized CCTV Solutions",
         slug: "customized-cctv-solutions",
-        href: "/services/custom-cctv-solutions",
+        href: "/services#service-customized-cctv-solutions",
       },
       {
         title: "Access Control Systems",
         slug: "access-control-systems",
-        href: "/services/access-control-systems",
+        href: "/services#service-access-control-systems",
       },
       {
         title: "Biometric Access Control",
         slug: "biometric-access-control",
-        href: "/services/biometric-access-control",
+        href: "/services#service-biometric-access-control",
       },
       {
         title: "Integrated Security Management",
         slug: "integrated-security-management",
-        href: "/services/physical-security-surveillance/integrated-security-management",
+        href: "/services#service-integrated-security-management",
       },
     ],
     keywords: [
@@ -207,27 +207,27 @@ export const servicesConfig: readonly ServiceDefinition[] = [
       {
         title: "IoT Solutions",
         slug: "iot-solutions",
-        href: "/services/iot-solutions",
+        href: "/services#service-iot-solutions",
       },
       {
         title: "Industrial IoT",
         slug: "industrial-iot",
-        href: "/services/iot-smart-automation/industrial-iot",
+        href: "/services#service-industrial-iot",
       },
       {
         title: "Smart Automation",
         slug: "smart-building-automation",
-        href: "/services/smart-automation",
+        href: "/services#service-smart-building-automation",
       },
       {
         title: "Smart Monitoring Systems",
         slug: "smart-monitoring-systems",
-        href: "/services/iot-smart-automation/smart-monitoring-systems",
+        href: "/services#service-smart-monitoring-systems",
       },
       {
         title: "Hardware & Software Integration",
         slug: "hardware-software-integration",
-        href: "/services/iot-smart-automation/hardware-software-integration",
+        href: "/services#service-hardware-software-integration",
       },
     ],
     keywords: [

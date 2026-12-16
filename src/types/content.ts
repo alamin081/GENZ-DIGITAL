@@ -43,8 +43,9 @@ export interface ProjectSummary {
 
 export interface PortfolioProject extends ProjectSummary {
   readonly canonicalPath: string;
-  readonly isDemonstration: true;
+  readonly isDemonstration: boolean;
   readonly demonstrationLabel: string;
+  readonly liveUrl?: string;
   readonly category: PortfolioCategorySlug;
   readonly categoryLabel: string;
   readonly representativeEnvironment: string;

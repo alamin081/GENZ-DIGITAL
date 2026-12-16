@@ -9,7 +9,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Read original software engineering guides from GENZ DIGITAL covering enterprise architecture, web platforms, API integration, and maintainable system design.",
     divisionSlug: "software-engineering",
-    primaryServiceHref: "/services/software-development",
+    primaryServiceHref: "/services#service-custom-software-development",
     primaryServiceLabel: "Custom Software Development",
   },
   {
@@ -20,7 +20,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Explore practical Artificial Intelligence articles by GENZ DIGITAL covering applied ML systems, private LLM integration, and responsible enterprise AI architecture.",
     divisionSlug: "ai-intelligent-automation",
-    primaryServiceHref: "/services/ai-solutions",
+    primaryServiceHref: "/services#service-ai-solutions",
     primaryServiceLabel: "AI Solutions",
   },
   {
@@ -31,7 +31,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Learn how to engineer reliable AI automation workflows, document extraction pipelines, and human-in-the-loop review systems with GENZ DIGITAL.",
     divisionSlug: "ai-intelligent-automation",
-    primaryServiceHref: "/services/ai-automation",
+    primaryServiceHref: "/services#service-ai-automation",
     primaryServiceLabel: "AI Automation",
   },
   {
@@ -42,7 +42,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Technical computer vision guides from GENZ DIGITAL covering visual inspection pilots, OpenCV, ONNX Runtime, and on-premise edge inference.",
     divisionSlug: "ai-intelligent-automation",
-    primaryServiceHref: "/services/computer-vision",
+    primaryServiceHref: "/services#service-computer-vision",
     primaryServiceLabel: "Computer Vision",
   },
   {
@@ -53,7 +53,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Read practical video analytics engineering guides on people counting, queue monitoring, ONVIF streams, and privacy masking from GENZ DIGITAL.",
     divisionSlug: "ai-intelligent-automation",
-    primaryServiceHref: "/services/video-analytics",
+    primaryServiceHref: "/services#service-intelligent-video-analytics",
     primaryServiceLabel: "Intelligent Video Analytics",
   },
   {
@@ -64,7 +64,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "IT infrastructure engineering articles covering enterprise networking, fiber cabling, virtualization, and infrastructure monitoring in Bangladesh.",
     divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services/it-infrastructure",
+    primaryServiceHref: "/services#service-it-infrastructure-solutions",
     primaryServiceLabel: "IT Infrastructure Solutions",
   },
   {
@@ -75,7 +75,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Practical data center technology insights covering server room design, airflow, power continuity, storage redundancy, and environmental monitoring.",
     divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services/data-center-solutions",
+    primaryServiceHref: "/services#service-data-center-design-implementation",
     primaryServiceLabel: "Data Center Solutions",
   },
   {
@@ -86,7 +86,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Engineering guides on IP CCTV architecture, VMS design, RAID recording retention, and hardened surveillance networking from GENZ DIGITAL.",
     divisionSlug: "physical-security-surveillance",
-    primaryServiceHref: "/services/cctv-solutions",
+    primaryServiceHref: "/services#service-cctv-camera-solutions",
     primaryServiceLabel: "CCTV Camera Solutions",
   },
   {
@@ -97,7 +97,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Technical guides on zoned access control, encrypted smart cards, biometric privacy, and fail-safe emergency egress integration by GENZ DIGITAL.",
     divisionSlug: "physical-security-surveillance",
-    primaryServiceHref: "/services/access-control-systems",
+    primaryServiceHref: "/services#service-access-control-systems",
     primaryServiceLabel: "Access Control Systems",
   },
   {
@@ -108,7 +108,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Explore IoT and smart building automation engineering guides on Modbus, MQTT, edge gateways, energy sub-metering, and OT/IT security.",
     divisionSlug: "iot-smart-automation",
-    primaryServiceHref: "/services/iot-solutions",
+    primaryServiceHref: "/services#service-iot-solutions",
     primaryServiceLabel: "IoT Solutions",
   },
   {
@@ -119,7 +119,7 @@ export const blogCategories: readonly BlogCategory[] = [
     seoDescription:
       "Grounded enterprise technology trend analyses from GENZ DIGITAL examining software-infrastructure convergence, edge AI, and digital transformation.",
     divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services/it-consultancy",
+    primaryServiceHref: "/services#service-it-consultancy",
     primaryServiceLabel: "IT Consultancy",
   },
 ] as const;

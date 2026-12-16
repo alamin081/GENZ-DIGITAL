@@ -47,7 +47,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/software-development",
         title: "Custom Software Development",
         shortSummary:
-          "Bespoke operational platforms and core business applications engineered around your exact workflows and domain rules.",
+          "Bespoke operational platforms and core business applications engineered with modular TypeScript, Python, or Go backends, automated testing, and CI/CD pipelines.",
         focusTag: "Core Engineering",
         deliverables: [
           "Requirements engineering & architecture specification",
@@ -64,7 +64,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/web-development",
         title: "Web Development",
         shortSummary:
-          "High-performance corporate websites, SaaS web applications, and customer portals optimized for speed, SEO, and accessibility.",
+          "High-performance Next.js and React websites, SaaS platforms, and customer portals optimized for Core Web Vitals, accessibility, and technical SEO.",
         focusTag: "Web Platforms",
         deliverables: [
           "Modern Next.js & React frontend architecture",
@@ -81,7 +81,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/mobile-app-development",
         title: "Mobile App Development",
         shortSummary:
-          "Reliable iOS and Android applications for customer engagement, field operations, and workforce mobility.",
+          "Native and cross-platform iOS and Android apps built with offline-resilient sync, secure API authentication, and production app-store readiness.",
         focusTag: "iOS & Android",
         deliverables: [
           "Cross-platform & native mobile architectures",
@@ -97,7 +97,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "enterprise-software-solutions",
         title: "Enterprise Software Solutions",
         shortSummary:
-          "Multi-department ERP extensions, inventory, HR, operations dashboards, and role-governed internal platforms built for scale.",
+          "Scalable ERP extensions, inventory, HR, and multi-branch dashboards featuring role-based access, audit logs, and on-premise or private-cloud deployment.",
         focusTag: "Enterprise Systems",
         deliverables: [
           "Role-based access control & audit logging",
@@ -113,7 +113,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "api-system-integration",
         title: "API & System Integration",
         shortSummary:
-          "Secure REST, GraphQL, webhook, and middleware integrations connecting ERP, CRM, hardware controllers, and third-party services.",
+          "Versioned REST, GraphQL, webhook, and event-queue middleware connecting ERP, CRM, hardware controllers, and legacy systems with full observability.",
         focusTag: "Interoperability",
         deliverables: [
           "Versioned REST & GraphQL API design",
@@ -142,7 +142,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/ai-solutions",
         title: "AI Solutions",
         shortSummary:
-          "Custom applied machine learning, enterprise knowledge assistants, and domain-tuned AI models aligned with real data governance.",
+          "Domain-tuned machine learning, private-cloud or on-premise LLM/RAG pipelines, and enterprise knowledge assistants engineered with strict data governance.",
         focusTag: "Applied AI",
         deliverables: [
           "AI feasibility assessment & data readiness review",
@@ -156,7 +156,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/ai-automation",
         title: "AI Automation",
         shortSummary:
-          "Intelligent workflow orchestration that automates document extraction, routing, approvals, and repetitive back-office tasks.",
+          "OCR document extraction, human-in-the-loop approvals, and intelligent ERP/portal connectors that automate repetitive back-office workflows end to end.",
         focusTag: "Workflow Automation",
         deliverables: [
           "OCR & structured document extraction pipelines",
@@ -173,7 +173,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/computer-vision",
         title: "Computer Vision",
         shortSummary:
-          "Production visual inspection, object detection, safety compliance monitoring, and automated counting across industrial environments.",
+          "Edge-optimized ONNX and GPU vision pipelines for automated visual inspection, object detection, safety compliance, and industrial counting.",
         focusTag: "Visual AI",
         deliverables: [
           "Custom detection & classification model pipelines",
@@ -190,7 +190,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/video-analytics",
         title: "Video Analytics",
         shortSummary:
-          "Real-time analytics over live camera streams for people counting, occupancy monitoring, intrusion detection, queue insights, and traffic analytics.",
+          "Real-time RTSP/ONVIF stream analytics for people counting, zone occupancy, perimeter intrusion alerts, and privacy-conscious operator dashboards.",
         focusTag: "Video Intelligence",
         deliverables: [
           "Real-time RTSP / ONVIF stream analytics",
@@ -206,7 +206,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "business-intelligence",
         title: "Business Intelligence",
         shortSummary:
-          "Unified data pipelines, warehouse modeling, and executive KPI dashboards turning fragmented records into operational clarity.",
+          "Automated ETL pipelines, clean analytical data warehouses, and interactive executive KPI dashboards turning fragmented data into clear forecasts.",
         focusTag: "Data & BI",
         deliverables: [
           "Automated ETL & clean analytical data models",
@@ -235,7 +235,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/it-infrastructure",
         title: "IT Infrastructure Solutions",
         shortSummary:
-          "Complete enterprise IT modernization spanning core connectivity, workstation standardization, backup strategy, and branch integration.",
+          "End-to-end enterprise IT audits, multi-site campus rollouts, workstation standardization, backup architecture, and complete asset documentation.",
         focusTag: "Core IT",
         deliverables: [
           "End-to-end IT infrastructure audit & roadmap",
@@ -252,7 +252,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/data-center-solutions",
         title: "Data Center Design & Implementation",
         shortSummary:
-          "Turnkey server rooms and data center builds integrating racks, raised flooring, redundant UPS power, precision cooling, and fire safety readiness.",
+          "Turnkey server rooms and data centers integrating rack architecture, hot/cold aisle cooling, redundant UPS power, fiber trays, and thermal telemetry.",
         focusTag: "Data Center Build",
         deliverables: [
           "Rack layout, power redundancy & thermal engineering",
@@ -268,7 +268,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "server-storage-solutions",
         title: "Server & Storage Solutions",
         shortSummary:
-          "High-availability compute clusters, enterprise virtualization, SAN/NAS storage arrays, and resilient backup architectures.",
+          "High-availability virtualization clusters, redundant SAN/NAS storage arrays, snapshot policies, and tested disaster-recovery failover architectures.",
         focusTag: "Compute & Storage",
         deliverables: [
           "Server sizing, virtualization & HA cluster setup",
@@ -285,7 +285,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/network-infrastructure",
         title: "Network Infrastructure",
         shortSummary:
-          "Structured Cat6A and fiber-optic cabling, L2/L3 managed switching, redundant routing, and enterprise-grade wireless coverage.",
+          "Structured Cat6A and fiber-optic cabling, L2/L3 core switching with VLAN segmentation, redundant routing, and high-density enterprise Wi-Fi.",
         focusTag: "Networking",
         deliverables: [
           "Structured fiber & copper cabling implementation",
@@ -302,7 +302,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/cloud-infrastructure",
         title: "Cloud Infrastructure",
         shortSummary:
-          "Hybrid and cloud-native infrastructure engineering with infrastructure-as-code, container orchestration, and cost governance.",
+          "Hybrid and cloud-native architecture, workload migrations, Kubernetes/Docker orchestration, automated backups, and continuous cloud cost governance.",
         focusTag: "Cloud & Hybrid",
         deliverables: [
           "Cloud architecture design & workload migration",
@@ -318,7 +318,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "infrastructure-monitoring",
         title: "Infrastructure Monitoring",
         shortSummary:
-          "Centralized telemetry, uptime alerting, log aggregation, and capacity visibility across servers, switches, power, and links.",
+          "Centralized SNMP, server health, bandwidth, and rack power/temperature telemetry dashboards with proactive alerting and incident escalation.",
         focusTag: "Observability & NOC",
         deliverables: [
           "SNMP, server health & bandwidth telemetry dashboards",
@@ -335,7 +335,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/it-consultancy",
         title: "IT Consultancy",
         shortSummary:
-          "Vendor-neutral IT strategy, technology planning, infrastructure and software architecture reviews, and phased digital transformation advisory.",
+          "Vendor-neutral IT strategy, multi-year technology planning, software and infrastructure architecture reviews, and system integration roadmaps.",
         focusTag: "Technical Advisory",
         deliverables: [
           "IT strategy & multi-year technology planning",
@@ -351,7 +351,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "digital-transformation",
         title: "Digital Transformation",
         shortSummary:
-          "Phased modernization roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facility infrastructure.",
+          "Phased modernization diagnostics and cross-division roadmaps unifying legacy software upgrades, AI automation, cloud adoption, and smart facilities.",
         focusTag: "Modernization Roadmap",
         deliverables: [
           "Current-state operational & systems diagnostic",
@@ -380,7 +380,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/cctv-solutions",
         title: "CCTV Camera Solutions",
         shortSummary:
-          "Reliable indoor, outdoor, low-light, and perimeter surveillance camera deployments engineered for commercial and industrial properties.",
+          "Site-mapped commercial and weather-rated indoor, outdoor, and low-light surveillance camera deployments with surge protection and clean commissioning.",
         focusTag: "Surveillance Core",
         deliverables: [
           "Site coverage mapping & blind-spot elimination",
@@ -397,7 +397,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/custom-cctv-solutions",
         title: "Customized CCTV Solutions",
         shortSummary:
-          "Tailored multi-building, factory, warehouse, and campus surveillance architectures built around site-specific security policies.",
+          "Bespoke optical design, fiber uplinks, retention sizing, and perimeter alarm integration tailored for multi-building campuses, factories, and warehouses.",
         focusTag: "Custom Architecture",
         deliverables: [
           "Bespoke optical & retention-period engineering",
@@ -413,7 +413,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "ip-camera-nvr-systems",
         title: "IP Camera & NVR Systems",
         shortSummary:
-          "High-resolution ONVIF IP cameras, PoE switching, enterprise NVR arrays, and redundant long-term video storage.",
+          "High-resolution ONVIF IP cameras on segmented PoE networks with RAID-backed NVR/VMS storage and encrypted local or remote viewing governance.",
         focusTag: "IP Video & Storage",
         deliverables: [
           "Dedicated PoE surveillance network segmentation",
@@ -426,7 +426,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "intelligent-video-surveillance",
         title: "Intelligent Video Surveillance",
         shortSummary:
-          "Proactive surveillance combining smart cameras, VMS rule engines, and operator workflows to detect incidents as they unfold.",
+          "Event-driven surveillance combining smart cameras, multi-site VMS video walls, instant alert triage, and audit-ready footage search controls.",
         focusTag: "Smart Surveillance",
         deliverables: [
           "Event-driven recording & instant alert triage",
@@ -442,7 +442,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "ai-powered-video-analytics",
         title: "AI-Powered Video Analytics",
         shortSummary:
-          "Automated perimeter breach detection, license plate recognition (ANPR), crowd density alerts, and PPE/safety monitoring.",
+          "Automated perimeter intrusion detection, ANPR license-plate gate triggers, crowd density monitoring, and restricted-zone PPE/safety alerts.",
         focusTag: "Security AI",
         deliverables: [
           "Perimeter intrusion & line-crossing intelligence",
@@ -459,7 +459,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/access-control-systems",
         title: "Access Control Systems",
         shortSummary:
-          "Structured door controllers, electromagnetic locks, turnstiles, and zone-based permissions governing physical facility entry.",
+          "Zone-governed door controllers, fail-safe locks, turnstiles, scheduled access rules, real-time entry logs, and emergency muster reporting.",
         focusTag: "Physical Access",
         deliverables: [
           "Zone hierarchy & time-schedule access policies",
@@ -476,7 +476,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/biometric-access-control",
         title: "Biometric Access Control",
         shortSummary:
-          "High-accuracy fingerprint, palm, and multi-factor biometric terminals for server rooms, corporate offices, and restricted zones.",
+          "Multi-factor fingerprint, palm, and PIN/card biometric terminals with encrypted template storage for server rooms, vaults, and restricted zones.",
         focusTag: "Biometrics",
         deliverables: [
           "Multi-factor biometric + PIN/card authentication",
@@ -492,7 +492,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "face-recognition-systems",
         title: "Face Recognition Systems",
         shortSummary:
-          "Touchless facial verification terminals and speed-gate integration engineered for fast, auditable lobby and staff entry.",
+          "Anti-spoofing touchless facial verification terminals integrated with turnstiles and glass speed-gates for fast, auditable lobby and staff entry.",
         focusTag: "Touchless Entry",
         deliverables: [
           "Anti-spoofing liveness verification terminals",
@@ -508,7 +508,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "rfid-access-control",
         title: "RFID Access Control",
         shortSummary:
-          "Encrypted smart-card, keyfob, and long-range UHF RFID access solutions for corporate badges, parking barriers, and logistics gates.",
+          "Encrypted MIFARE/DESFire smart cards and long-range UHF RFID readers with centralized badge issuance for corporate doors and vehicle barriers.",
         focusTag: "Smart Card & UHF",
         deliverables: [
           "Encrypted MIFARE/DESFire credential architecture",
@@ -524,7 +524,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "smart-attendance-systems",
         title: "Smart Attendance Systems",
         shortSummary:
-          "Automated multi-branch biometric and RFID attendance terminals synchronized cleanly with HR and payroll software.",
+          "Multi-branch biometric and RFID attendance terminals syncing shift rules, overtime logs, and audit views directly with HR and payroll software.",
         focusTag: "Workforce Sync",
         deliverables: [
           "Multi-location real-time attendance synchronization",
@@ -540,7 +540,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "integrated-security-management",
         title: "Integrated Security Management",
         shortSummary:
-          "Unified command-center integration linking CCTV, access control, alarms, intercoms, and incident workflows on one console.",
+          "Single-pane command centers and video walls correlating CCTV, access control, alarms, intercoms, and automated incident escalation workflows.",
         focusTag: "Command & PSIM",
         deliverables: [
           "Single-pane alarm, video & door event correlation",
@@ -569,7 +569,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/iot-solutions",
         title: "IoT Solutions",
         shortSummary:
-          "End-to-end connected device architectures spanning sensor selection, secure edge gateways, cloud ingestion, and operator dashboards.",
+          "End-to-end connected hardware architectures uniting sensor selection, secure MQTT edge gateways, cloud ingestion, and real-time alert dashboards.",
         focusTag: "Connected Architecture",
         deliverables: [
           "Sensor & gateway hardware specification",
@@ -582,7 +582,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "industrial-iot",
         title: "Industrial IoT",
         shortSummary:
-          "Factory-floor telemetry for machinery status, power consumption, production counters, and environmental safety monitoring.",
+          "Segmented OT/IT factory-floor telemetry integrating PLC/Modbus sensors for machine uptime, power consumption, production counters, and safety.",
         focusTag: "IIoT & Telemetry",
         deliverables: [
           "PLC / Modbus / industrial sensor integration",
@@ -599,7 +599,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         dedicatedHref: "/services/smart-automation",
         title: "Smart Building Automation",
         shortSummary:
-          "Integrated BMS control across HVAC, lighting schedules, occupancy sensing, and energy efficiency for commercial towers and campuses.",
+          "BACnet and BMS building control portals automating HVAC, lighting schedules, occupancy zones, and energy optimization across commercial facilities.",
         focusTag: "Smart BMS",
         deliverables: [
           "BACnet / BMS controller integration & scheduling",
@@ -615,7 +615,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "smart-monitoring-systems",
         title: "Smart Monitoring Systems",
         shortSummary:
-          "Continuous environmental, cold-chain, water-level, air-quality, and server-room power/thermal monitoring with instant alerting.",
+          "Continuous temperature, humidity, leak, air-quality, and server-room power sensor grids with multi-channel threshold alerts and compliance logs.",
         focusTag: "Live Monitoring",
         deliverables: [
           "Temperature, humidity, leak & power sensor grids",
@@ -631,7 +631,7 @@ const DIVISION_EXTENSIONS: Record<ServiceSlug, RawDivisionExtension> = {
         slug: "hardware-software-integration",
         title: "Hardware & Software Integration",
         shortSummary:
-          "Custom middleware, drivers, and API bridges connecting physical controllers, industrial sensors, gates, and meters to enterprise apps.",
+          "Custom edge daemons, protocol adapters, and bi-directional APIs bridging physical controllers, gates, and industrial meters with enterprise apps.",
         focusTag: "Edge-to-App Bridges",
         deliverables: [
           "Custom edge daemon & protocol adapter engineering",
@@ -657,6 +657,10 @@ function buildDivisionCatalog(
     title: item.title,
     shortSummary: item.shortSummary,
     focusTag: item.focusTag,
+    visual: {
+      src: `/images/services/svc-${item.slug}.webp`,
+      alt: `${item.title} engineering solution by GENZ DIGITAL`,
+    },
     deliverables: item.deliverables,
     keywords: item.keywords,
     href: item.dedicatedHref ?? `/services/${division.slug}/${item.slug}`,
@@ -666,7 +670,10 @@ function buildDivisionCatalog(
   return {
     ...division,
     divisionNumber: ext.divisionNumber,
-    visual: ext.visual,
+    visual: {
+      src: `/images/services/div-${division.slug}.webp`,
+      alt: ext.visual.alt,
+    },
     overview: ext.overview,
     services,
   };

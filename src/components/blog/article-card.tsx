@@ -1,21 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Clock } from "lucide-react";
-import {
-  ActionLink,
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui";
+import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/types";
 
 export interface ArticleCardProps {
   readonly post: BlogPost;
   readonly secondaryLabel?: string;
+  readonly priority?: boolean;
 }
 
 export function formatArticleDate(isoDate: string): string {
@@ -31,90 +22,73 @@ export function formatArticleDate(isoDate: string): string {
   }).format(parsed);
 }
 
-export function ArticleCard({ post, secondaryLabel }: ArticleCardProps) {
+export function ArticleCard({
+  post,
+  secondaryLabel,
+  priority = false,
+}: ArticleCardProps) {
+  const displayDate = post.updatedAt ?? post.publishedAt;
+
   return (
-    <Card
-      variant="interactive"
-      className="group flex h-full flex-col overflow-hidden"
-    >
-      <Link
-        href={post.canonicalPath}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-dark"
-      >
-        <Image
-          src={post.featuredImage.src}
-          alt={post.featuredImage.alt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/70 via-transparent to-transparent"
-        />
-        {secondaryLabel ? (
-          <div className="absolute top-3 left-3">
-            <Badge variant="dark-tech">{secondaryLabel}</Badge>
-          </div>
-        ) : null}
-      </Link>
+    <article className="service-catalog-card group/card">
+      <div className="relative">
+        <Link
+          href={post.canonicalPath}
+          aria-label={`Read ${post.title}`}
+          className="service-catalog-media"
+        >
+          <Image
+            src={post.featuredImage.src}
+            alt={post.featuredImage.alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+          />
+        </Link>
 
-      <div className="flex flex-1 flex-col justify-between">
+        <Link
+          href={`/blog/category/${post.categorySlug}`}
+          className="service-catalog-pill transition-colors duration-200 hover:bg-white hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {secondaryLabel ?? post.category}
+        </Link>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
-          <CardHeader className="space-y-3 pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Link
-                href={`/blog/category/${post.categorySlug}`}
-                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
-              >
-                <Badge variant="brand">{post.category}</Badge>
-              </Link>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                <Clock className="size-3" aria-hidden="true" />
-                {post.readingTimeMinutes} min read
-              </span>
-            </div>
+          <p className="font-mono text-xs text-slate-500">
+            <time dateTime={displayDate}>{formatArticleDate(displayDate)}</time>
+            <span aria-hidden="true"> · </span>
+            <span>{post.readingTimeMinutes} min read</span>
+          </p>
 
-            <CardTitle className="leading-snug">
-              <Link
-                href={post.canonicalPath}
-                className="transition-enterprise hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {post.title}
-              </Link>
-            </CardTitle>
+          <h3 className="mt-2.5 font-heading text-[1.1875rem] font-medium leading-snug tracking-[-0.018em] text-[#0f2547] transition-colors duration-200 group-hover/card:text-brand-deep">
+            <Link
+              href={post.canonicalPath}
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {post.title}
+            </Link>
+          </h3>
 
-            <CardDescription>{post.excerpt}</CardDescription>
-          </CardHeader>
-
-          <CardContent className="pb-5">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-3.5" aria-hidden="true" />
-                <time dateTime={post.publishedAt}>
-                  {formatArticleDate(post.publishedAt)}
-                </time>
-              </span>
-              {post.updatedAt ? (
-                <span className="font-mono text-[11px] text-brand">
-                  Updated {formatArticleDate(post.updatedAt)}
-                </span>
-              ) : null}
-            </div>
-            <p className="mt-2 text-xs font-medium text-foreground/80">
-              {post.author.name}
-            </p>
-          </CardContent>
+          <p className="mt-2.5 line-clamp-3 text-[0.895rem] leading-[1.65] text-slate-600">
+            {post.excerpt}
+          </p>
         </div>
 
-        <CardFooter className="border-t border-border/70 pt-4">
-          <ActionLink href={post.canonicalPath} withArrow size="sm">
-            Read Article
-          </ActionLink>
-        </CardFooter>
+        <div className="mt-5 border-t border-slate-100 pt-4">
+          <Link
+            href={post.canonicalPath}
+            className="flex items-center justify-between text-sm font-medium text-[#0f2547] transition-colors duration-200 group-hover/card:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span>Read Article</span>
+            <span className="service-catalog-arrow">
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
       </div>
-    </Card>
+    </article>
   );
 }

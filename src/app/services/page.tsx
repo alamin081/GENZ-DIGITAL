@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import {
-  IndustriesSection,
-  IntegratedApproachSection,
-  ProcessSection,
-} from "@/components/sections/home";
 import { JsonLd } from "@/components/seo";
 import {
-  ServiceDivisionSection,
+  ServicesCatalogBrowser,
   ServicesCtaSection,
   ServicesFaqSection,
   ServicesHero,
-  ServicesIntro,
+  ServicesTechMarquee,
 } from "@/components/services";
-import { getAllDivisionsCatalog } from "@/content/services";
+import { Container } from "@/components/ui";
+import {
+  getAllDivisionsCatalog,
+  getAllIndividualServices,
+} from "@/content/services";
 import { createPageMetadata } from "@/lib/seo";
 import {
   buildBreadcrumbSchema,
@@ -22,7 +21,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: "Technology Engineering, AI, Infrastructure & Security Services",
   description:
-    "Explore GENZ DIGITAL's six engineering divisions and 38 specialized services across software engineering, AI automation, IT infrastructure, data centers, CCTV surveillance, access control, IoT, and IT consultancy in Bangladesh.",
+    "Explore GENZ DIGITAL's five engineering divisions and 34 specialized services across software engineering, AI automation, IT infrastructure, data centers, CCTV surveillance, access control, IoT, and IT consultancy in Bangladesh.",
   path: "/services",
   keywords: [
     "GENZ DIGITAL services",
@@ -31,12 +30,13 @@ export const metadata: Metadata = createPageMetadata({
     "IT infrastructure and data center solutions Bangladesh",
     "CCTV and biometric access control Bangladesh",
     "IoT smart building automation",
-    "IT consultancy and IT consultancy Bangladesh",
+    "IT consultancy Bangladesh",
   ],
 });
 
 export default function ServicesPage() {
   const divisions = getAllDivisionsCatalog();
+  const allServices = getAllIndividualServices();
 
   const structuredData = [
     buildBreadcrumbSchema([
@@ -50,34 +50,47 @@ export default function ServicesPage() {
     <>
       <JsonLd data={structuredData} />
 
-      {/* 1. SEO-Focused Hero */}
+      {/* 1. Compact Services Hero */}
       <ServicesHero />
 
-      {/* 2. Introduction to Our Services */}
-      <ServicesIntro />
+      {/* 2. Right-to-Left Original Brand Logo Tech Marquee */}
+      <ServicesTechMarquee />
 
-      {/* 3 & 4. Six Main Service Divisions & 38 Individual Service Cards */}
-      {divisions.map((division, index) => (
-        <ServiceDivisionSection
-          key={division.slug}
-          division={division}
-          surface={index % 2 === 0 ? "subtle" : "canvas"}
-        />
-      ))}
+      {/* 3. Complete Interactive Service Catalog (All 5 Divisions & 34 Services) */}
+      <section
+        id="service-catalog"
+        aria-labelledby="services-catalog-heading"
+        className="border-b border-border bg-[#F8F8FC] py-20 sm:py-24"
+      >
+        <Container>
+          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+            <p className="text-xs font-semibold tracking-[0.14em] text-brand-deep uppercase">
+              Complete Service Catalog
+            </p>
+            <h2
+              id="services-catalog-heading"
+              className="text-section-display mt-3 text-balance text-foreground"
+            >
+              Explore All{" "}
+              <span className="text-brand">
+                {allServices.length} Specialized Services
+              </span>
+            </h2>
+            <p className="text-capability-desc mx-auto mt-4 max-w-2xl text-muted-foreground">
+              Filter by engineering division or browse every individual
+              capability — each backed by clear deliverables and direct
+              architecture ownership.
+            </p>
+          </div>
 
-      {/* 5. Integrated Technology Solutions */}
-      <IntegratedApproachSection />
+          <ServicesCatalogBrowser divisions={divisions} />
+        </Container>
+      </section>
 
-      {/* 6. Industries Served */}
-      <IndustriesSection />
-
-      {/* 7. Implementation Process */}
-      <ProcessSection />
-
-      {/* 8. Frequently Asked Questions */}
+      {/* 4. Services FAQ */}
       <ServicesFaqSection />
 
-      {/* 9. Consultation CTA */}
+      {/* 5. Dark Rounded Showcase CTA Card */}
       <ServicesCtaSection />
     </>
   );

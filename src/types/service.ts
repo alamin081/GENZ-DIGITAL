@@ -27,6 +27,10 @@ export interface ServiceItemDetail {
   readonly title: string;
   readonly shortSummary: string;
   readonly focusTag: string;
+  readonly visual: {
+    readonly src: string;
+    readonly alt: string;
+  };
   readonly deliverables: readonly string[];
   readonly keywords: readonly string[];
   readonly href: string;

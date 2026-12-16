@@ -151,7 +151,7 @@ export const homepageContent = {
         description:
           "Custom web, mobile, and API platforms built with clean architecture, rigorous testing, and long-term maintainability.",
         ctaLabel: "Explore Software Development",
-        ctaHref: "/services/software-development",
+        ctaHref: "/services#software-engineering",
         image: {
           src: "/images/homepage/hero-software-real.webp",
           alt: "Real close-up photograph of clean software engineering code on a dark laptop display",
@@ -164,7 +164,7 @@ export const homepageContent = {
         description:
           "Production AI workflows, computer vision, and process automation engineered around verifiable business logic.",
         ctaLabel: "Explore AI Solutions",
-        ctaHref: "/services/ai-solutions",
+        ctaHref: "/services#ai-intelligent-automation",
         image: {
           src: "/images/homepage/hero-ai.webp",
           alt: "Next-generation AI compute core with glowing blue optical neural pathways",
@@ -177,7 +177,7 @@ export const homepageContent = {
         description:
           "Structured networks, resilient server rooms, and hybrid cloud foundations designed, installed, and monitored end to end.",
         ctaLabel: "Explore IT Infrastructure",
-        ctaHref: "/services/it-infrastructure",
+        ctaHref: "/services#it-infrastructure-data-center",
         image: {
           src: "/images/homepage/hero-infrastructure-real.webp",
           alt: "Real photograph of structured enterprise Cat6A network cabling and numbered server rack patch panel",
@@ -190,7 +190,7 @@ export const homepageContent = {
         description:
           "Site-engineered IP surveillance, AI video analytics, biometric access control, and centralized command monitoring.",
         ctaLabel: "Explore Security Systems",
-        ctaHref: "/services/physical-security-surveillance",
+        ctaHref: "/services#physical-security-surveillance",
         image: {
           src: "/images/homepage/hero-security-cctv.webp",
           alt: "Enterprise IP bullet and dome CCTV surveillance cameras mounted on a modern corporate glass facade",
@@ -203,7 +203,7 @@ export const homepageContent = {
         description:
           "Industrial telemetry, smart building BMS controls, environmental sensors, and real-time energy dashboards across sites.",
         ctaLabel: "Explore IoT Solutions",
-        ctaHref: "/services/iot-solutions",
+        ctaHref: "/services#iot-smart-automation",
         image: {
           src: "/images/homepage/hero-iot-real.webp",
           alt: "Real photograph of an engineer assembling a precision blue embedded IoT circuit board and microchip",
@@ -246,7 +246,7 @@ export const homepageContent = {
       summary:
         "Tailored web portals, enterprise operations platforms, mobile applications, and resilient API ecosystems built for maintainability.",
       focus: "Web, Mobile & Cloud Platforms",
-      href: "/services/software-development",
+      href: "/services#service-custom-software-development",
       icon: "code-2",
     },
     {
@@ -255,7 +255,7 @@ export const homepageContent = {
       summary:
         "Document processing, intelligent workflow orchestration, and LLM-powered internal tools designed around verifiable business logic.",
       focus: "Applied AI & Process Automation",
-      href: "/services/ai-automation",
+      href: "/services#service-ai-automation",
       icon: "workflow",
     },
     {
@@ -264,7 +264,7 @@ export const homepageContent = {
       summary:
         "Structured cabling, high-availability server architecture, virtualization, precision cooling, and power continuity for enterprise facilities.",
       focus: "Core Compute & Power Redundancy",
-      href: "/services/data-center-solutions",
+      href: "/services#service-data-center-design-implementation",
       icon: "server",
     },
     {
@@ -273,7 +273,7 @@ export const homepageContent = {
       summary:
         "Site-engineered IP camera coverage, resilient NVR/VMS storage topologies, and centralized monitoring rooms tailored to facility layouts.",
       focus: "Enterprise IP Video Surveillance",
-      href: "/services/custom-cctv-solutions",
+      href: "/services#service-customized-cctv-solutions",
       icon: "cctv",
     },
     {
@@ -282,7 +282,7 @@ export const homepageContent = {
       summary:
         "Real-time perimeter intrusion alerts, ANPR vehicle recognition, occupancy insights, and automated safety compliance monitoring.",
       focus: "Edge & Server Computer Vision",
-      href: "/services/physical-security-surveillance/ai-powered-video-analytics",
+      href: "/services#service-ai-powered-video-analytics",
       icon: "scan-eye",
     },
     {
@@ -291,7 +291,7 @@ export const homepageContent = {
       summary:
         "Biometric terminals, RFID credentials, turnstile barriers, visitor management, and auditable zone-level physical access policies.",
       focus: "Biometric, RFID & Gate Control",
-      href: "/services/access-control-systems",
+      href: "/services#service-access-control-systems",
       icon: "fingerprint",
     },
     {
@@ -300,7 +300,7 @@ export const homepageContent = {
       summary:
         "Industrial telemetry, smart HVAC and lighting automation, environmental sensors, and real-time energy dashboards across sites.",
       focus: "Smart Buildings & Industrial Telemetry",
-      href: "/services/iot-solutions",
+      href: "/services#service-iot-solutions",
       icon: "cpu",
     },
     {
@@ -309,7 +309,7 @@ export const homepageContent = {
       summary:
         "Vendor-neutral IT strategy, infrastructure readiness reviews, software architecture planning, and phased digital transformation roadmaps.",
       focus: "Strategy & Technical Advisory",
-      href: "/services/it-consultancy",
+      href: "/services#service-it-consultancy",
       icon: "shield-check",
     },
   ] satisfies readonly FeaturedSolutionItem[],
@@ -359,7 +359,7 @@ export const homepageContent = {
       summary:
         "Enterprise software, structured office networks, smart meeting environments, and biometric access control.",
       focusAreas: "Enterprise IT, Access & BMS",
-      href: "/services/software-development",
+      href: "/services#service-custom-software-development",
       icon: "building-2",
     },
     {
@@ -367,7 +367,7 @@ export const homepageContent = {
       summary:
         "Factory floor telemetry, production software, perimeter CCTV, safety video analytics, and industrial networking.",
       focusAreas: "Industrial IoT, Vision & OT Security",
-      href: "/services/iot-solutions",
+      href: "/services#service-iot-solutions",
       icon: "factory",
     },
     {
@@ -375,7 +375,7 @@ export const homepageContent = {
       summary:
         "Campus-wide connectivity, digital administration portals, smart classrooms, and centralized campus surveillance.",
       focusAreas: "Campus Networks & Digital Portals",
-      href: "/services/network-infrastructure",
+      href: "/services#service-network-infrastructure",
       icon: "graduation-cap",
     },
     {
@@ -383,7 +383,7 @@ export const homepageContent = {
       summary:
         "High-availability infrastructure, secure clinical portals, environmental monitoring, and controlled facility access.",
       focusAreas: "Resilient IT & Controlled Zones",
-      href: "/services/it-infrastructure",
+      href: "/services#service-it-infrastructure-solutions",
       icon: "heart-pulse",
     },
     {
@@ -391,7 +391,7 @@ export const homepageContent = {
       summary:
         "Multi-branch software, intelligent video analytics, parking and gate management, and resilient point-of-sale networks.",
       focusAreas: "Video Analytics & Branch IT",
-      href: "/services/video-analytics",
+      href: "/services#service-intelligent-video-analytics",
       icon: "shopping-bag",
     },
     {
@@ -399,7 +399,7 @@ export const homepageContent = {
       summary:
         "Hardened network architecture, data center resilience, structured infrastructure, and enterprise physical access integration.",
       focusAreas: "Data Centers, Networks & Access",
-      href: "/services/data-center-solutions",
+      href: "/services#service-data-center-design-implementation",
       icon: "landmark",
     },
     {
@@ -407,7 +407,7 @@ export const homepageContent = {
       summary:
         "Large-scale surveillance command centers, secure data infrastructure, digital service portals, and technical consultancy.",
       focusAreas: "Command Centers & Public Systems",
-      href: "/services/custom-cctv-solutions",
+      href: "/services#service-customized-cctv-solutions",
       icon: "building",
     },
     {
@@ -415,7 +415,7 @@ export const homepageContent = {
       summary:
         "Unified BMS automation, energy and air-quality telemetry, IP intercoms, turnstiles, and centralized facility dashboards.",
       focusAreas: "IoT BMS, Energy & Security",
-      href: "/services/smart-automation",
+      href: "/services#service-smart-building-automation",
       icon: "layers",
     },
   ] satisfies readonly IndustryItem[],
@@ -699,17 +699,15 @@ export const homepageContent = {
   ] satisfies readonly FaqItem[],
 
   finalCta: {
-    eyebrow: "Start a Technical Conversation",
-    title: "Ready to Scope Your Next Software, AI, or Infrastructure Project?",
+    titleLine1: "Feeling Stuck?",
+    titleLine2: "Reach Out",
     description:
-      "Share your operational goals, architectural challenges, or facility requirements with our engineering team for a focused, no-obligation technical consultation.",
+      "Whatever your need is, our engineering solutions are geared to serve you anywhere and anytime.",
     primaryCta: {
-      label: "Get a Free Consultation",
-      href: "/contact",
+      label: "Start Chatting Now",
     },
     secondaryCta: {
-      label: "Explore All Services",
-      href: "/services",
+      label: "Call Now",
     },
   },
 } as const;

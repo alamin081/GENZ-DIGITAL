@@ -8,16 +8,12 @@ import {
   Copy,
   Info,
   Mail,
-  Send,
-  ShieldCheck,
 } from "lucide-react";
-import { Badge, Button, Panel } from "@/components/ui";
+import { Button } from "@/components/ui";
 import {
   contactServiceOptions,
-  preferredContactMethods,
   type ContactDeliveryConfig,
   type ContactServiceOption,
-  type PreferredContactMethod,
 } from "@/config/contact";
 import { cn } from "@/lib/utils";
 
@@ -26,11 +22,11 @@ export interface ProjectInquiryFormProps {
 }
 
 interface FormValues {
-  name: string;
-  email: string;
+  firstName: string;
+  lastName: string;
   company: string;
   phone: string;
-  preferredContact: PreferredContactMethod;
+  email: string;
   services: ContactServiceOption[];
   description: string;
   // Spam honeypot field — must stay empty
@@ -38,7 +34,7 @@ interface FormValues {
 }
 
 type FieldErrorKey =
-  | "name"
+  | "firstName"
   | "email"
   | "phone"
   | "services"
@@ -64,11 +60,11 @@ type SubmissionOutcome =
     };
 
 const INITIAL_VALUES: FormValues = {
-  name: "",
-  email: "",
+  firstName: "",
+  lastName: "",
   company: "",
   phone: "",
-  preferredContact: "email",
+  email: "",
   services: [],
   description: "",
   companyWebsite: "",
@@ -79,30 +75,32 @@ const PHONE_PATTERN = /^[+\d\s().-]{7,25}$/;
 const MIN_DWELL_MS = 1800;
 const SUBMIT_COOLDOWN_MS = 8000;
 
-function formatInquiryBrief(values: FormValues): string {
-  const methodLabel =
-    preferredContactMethods.find((m) => m.id === values.preferredContact)
-      ?.label ?? values.preferredContact;
+function getFullName(values: FormValues): string {
+  return [values.firstName.trim(), values.lastName.trim()]
+    .filter(Boolean)
+    .join(" ");
+}
 
+function formatInquiryBrief(values: FormValues): string {
   return [
-    "GENZ DIGITAL — Project Consultation Inquiry",
-    "-------------------------------------------",
-    `Name: ${values.name.trim()}`,
-    `Business Email: ${values.email.trim()}`,
+    "GENZ DIGITAL — Contact Inquiry",
+    "------------------------------",
+    `Name: ${getFullName(values)}`,
+    `Email: ${values.email.trim()}`,
+    `Phone: ${values.phone.trim() || "Not specified"}`,
     `Company / Organization: ${values.company.trim() || "Not specified"}`,
-    `Phone Number: ${values.phone.trim() || "Not specified"}`,
-    `Preferred Contact Method: ${methodLabel}`,
-    `Selected Services: ${values.services.join(", ")}`,
+    `Type of Inquiry: ${values.services.join(", ")}`,
     "",
-    "Project Description:",
+    "Message:",
     values.description.trim(),
   ].join("\n");
 }
 
 function buildMailtoHref(address: string, values: FormValues): string {
-  const primaryService = values.services[0] ?? "Project Consultation";
+  const primaryService = values.services[0] ?? "Project Inquiry";
+  const senderLabel = values.company.trim() || getFullName(values);
   const subject = encodeURIComponent(
-    `[GENZ DIGITAL Inquiry] ${primaryService} — ${values.company.trim() || values.name.trim()}`,
+    `[GENZ DIGITAL Inquiry] ${primaryService} — ${senderLabel}`,
   );
   const body = encodeURIComponent(formatInquiryBrief(values));
   return `mailto:${address}?subject=${subject}&body=${body}`;
@@ -137,30 +135,26 @@ export function ProjectInquiryForm({
   function validate(current: FormValues): FieldErrors {
     const nextErrors: FieldErrors = {};
 
-    if (current.services.length === 0) {
-      nextErrors.services = "Please select at least one service area.";
-    }
-
-    if (current.name.trim().length < 2) {
-      nextErrors.name = "Please enter your full name (at least 2 characters).";
+    if (current.firstName.trim().length < 2) {
+      nextErrors.firstName = "Please enter your first name.";
     }
 
     if (!EMAIL_PATTERN.test(current.email.trim())) {
-      nextErrors.email = "Please enter a valid business email address.";
+      nextErrors.email = "Please enter a valid email address.";
     }
 
     const trimmedPhone = current.phone.trim();
-    if (current.preferredContact === "phone" && !trimmedPhone) {
-      nextErrors.phone =
-        "Please provide a phone number when Phone Call is selected.";
-    } else if (trimmedPhone && !PHONE_PATTERN.test(trimmedPhone)) {
-      nextErrors.phone =
-        "Please enter a valid phone number (digits, spaces, +, -, or parentheses).";
+    if (trimmedPhone && !PHONE_PATTERN.test(trimmedPhone)) {
+      nextErrors.phone = "Please enter a valid phone number.";
     }
 
-    if (current.description.trim().length < 20) {
+    if (current.services.length === 0) {
+      nextErrors.services = "Please select at least one inquiry type.";
+    }
+
+    if (current.description.trim().length < 15) {
       nextErrors.description =
-        "Please include at least 20 characters describing your objectives, scope, or site context.";
+        "Please include at least 15 characters describing your inquiry.";
     }
 
     return nextErrors;
@@ -179,28 +173,25 @@ export function ProjectInquiryForm({
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Spam check 1: Hidden honeypot must remain empty
     if (values.companyWebsite.trim().length > 0) {
       return;
     }
 
     const now = Date.now();
 
-    // Spam check 2: Guard against instant scripted submission
     if (now - mountedAtRef.current < MIN_DWELL_MS) {
       setErrors({
-        form: "Please take a moment to review your inquiry details before submitting.",
+        form: "Please take a moment to review your message before submitting.",
       });
       return;
     }
 
-    // Spam check 3: Client-side cooldown between rapid submissions
     if (
       lastSubmitAtRef.current > 0 &&
       now - lastSubmitAtRef.current < SUBMIT_COOLDOWN_MS
     ) {
       setErrors({
-        form: "Please wait a few seconds before submitting another inquiry.",
+        form: "Please wait a few seconds before submitting again.",
       });
       return;
     }
@@ -216,7 +207,6 @@ export function ProjectInquiryForm({
     lastSubmitAtRef.current = now;
     const summary = formatInquiryBrief(values);
 
-    // Mode A: Explicitly configured external static form endpoint
     if (
       deliveryConfig.mode === "external-endpoint" &&
       deliveryConfig.externalEndpoint
@@ -230,11 +220,10 @@ export function ProjectInquiryForm({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            name: values.name.trim(),
+            name: getFullName(values),
             email: values.email.trim(),
             company: values.company.trim(),
             phone: values.phone.trim(),
-            preferredContact: values.preferredContact,
             services: values.services,
             description: values.description.trim(),
             source: "genz-digital-contact-page",
@@ -244,7 +233,7 @@ export function ProjectInquiryForm({
         if (!response.ok) {
           setOutcome({
             kind: "delivery-error",
-            message: `The configured form service returned HTTP ${response.status}. Your inquiry was not confirmed as delivered — you can retry or copy the formatted brief below.`,
+            message: `The form service returned HTTP ${response.status}. Your message was not confirmed as delivered — you can retry or copy it below.`,
             summary,
           });
           return;
@@ -256,94 +245,44 @@ export function ProjectInquiryForm({
         setOutcome({
           kind: "delivery-error",
           message:
-            "Could not reach the configured external form service. Nothing was stored locally — please retry or copy your formatted inquiry brief below.",
+            "Could not reach the form service. Please retry or copy your formatted message below.",
           summary,
         });
       }
       return;
     }
 
-    // Mode B: Explicitly configured corporate mailto address
     if (deliveryConfig.mode === "mailto" && deliveryConfig.mailtoAddress) {
       const mailtoHref = buildMailtoHref(deliveryConfig.mailtoAddress, values);
       setOutcome({ kind: "ready-mailto", mailtoHref, summary });
       return;
     }
 
-    // Mode C: No external service or inbox configured yet — NEVER pretend delivery!
     setOutcome({ kind: "validated-draft", summary });
   }
 
   const submitLabel =
     deliveryConfig.mode === "external-endpoint"
       ? outcome.kind === "submitting"
-        ? "Sending Inquiry..."
-        : "Submit Project Inquiry"
-      : deliveryConfig.mode === "mailto"
-        ? "Prepare Email Inquiry"
-        : "Validate & Format Inquiry Brief";
+        ? "Sending..."
+        : "Submit"
+      : "Submit";
 
   return (
-    <Panel variant="default" className="space-y-6 p-6 sm:p-8">
-      <div className="space-y-2 border-b border-border pb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            Project Inquiry Form
-          </h2>
-          <Badge
-            variant={
-              deliveryConfig.mode === "external-endpoint"
-                ? "success"
-                : deliveryConfig.mode === "mailto"
-                  ? "info"
-                  : "warning"
-            }
-          >
-            {deliveryConfig.mode === "external-endpoint"
-              ? "External Form Connected"
-              : deliveryConfig.mode === "mailto"
-                ? "Email Client Handoff"
-                : "Delivery Endpoint Pending Configuration"}
-          </Badge>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Complete the fields below to outline your project scope. Fields marked
-          with <span className="font-semibold text-foreground">*</span> are
-          required.
+    <div className="rounded-[24px] bg-white p-6 shadow-[0_28px_68px_-22px_rgba(7,20,48,0.45)] sm:p-8 lg:p-10">
+      <div className="mb-7 space-y-1.5">
+        <h2
+          id="contact-form-heading"
+          className="text-2xl font-semibold tracking-tight text-[#0F2547] sm:text-[26px]"
+        >
+          Tell Us What You Need
+        </h2>
+        <p className="text-sm text-[#526071]">
+          Our team is ready to assist you with every detail, big or small.
         </p>
       </div>
 
-      {/* Explicit Transparency Notice when no external submission service is configured */}
-      {deliveryConfig.mode === "draft-only" ? (
-        <div
-          role="note"
-          className="flex items-start gap-3 rounded-md border border-status-warning/35 bg-status-warning-subtle/40 p-4"
-        >
-          <Info
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-status-warning"
-          />
-          <p className="text-xs leading-relaxed text-foreground/90">
-            <strong className="font-semibold text-foreground">
-              Static Site Notice:
-            </strong>{" "}
-            Direct submission is not yet connected to a live email inbox or
-            external form service. Submitting this form validates your details
-            and prepares a copy-ready project brief without transmitting or
-            storing your data. Configure{" "}
-            <code className="rounded-sm bg-card px-1 py-0.5 font-mono text-[11px]">
-              NEXT_PUBLIC_CONTACT_FORM_ENDPOINT
-            </code>{" "}
-            or{" "}
-            <code className="rounded-sm bg-card px-1 py-0.5 font-mono text-[11px]">
-              NEXT_PUBLIC_CONTACT_EMAIL
-            </code>{" "}
-            to enable live delivery.
-          </p>
-        </div>
-      ) : null}
-
-      <form onSubmit={handleSubmit} noValidate className="space-y-7">
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Spam-conscious hidden honeypot field */}
         <div
           aria-hidden="true"
@@ -366,115 +305,137 @@ export function ProjectInquiryForm({
           />
         </div>
 
-        {/* Form-level alert */}
         {errors.form ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-md border border-destructive/40 bg-destructive/10 p-3.5 text-xs text-destructive"
+            className="flex items-start gap-2.5 rounded-2xl border border-destructive/35 bg-destructive/8 p-3.5 text-xs text-destructive"
           >
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>{errors.form}</span>
           </div>
         ) : null}
 
-        {/* 1. Service Selection (11 Options) */}
-        <fieldset className="space-y-3" aria-describedby={errors.services ? "services-error" : undefined}>
-          <legend className="text-sm font-semibold text-foreground">
-            Service Selection <span className="text-destructive">*</span>
-          </legend>
-          <p className="text-xs text-muted-foreground">
-            Select one or more areas relevant to your project or consultation.
-          </p>
-
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {contactServiceOptions.map((option) => {
-              const checked = values.services.includes(option);
-              const inputId = `service-${option.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-
-              return (
-                <label
-                  key={option}
-                  htmlFor={inputId}
-                  className={cn(
-                    "flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2.5 text-xs font-medium transition-enterprise",
-                    checked
-                      ? "border-brand bg-brand-tint text-foreground"
-                      : "border-border bg-card text-foreground/85 hover:border-brand/40 hover:bg-surface-subtle",
-                  )}
-                >
-                  <input
-                    id={inputId}
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleService(option)}
-                    className="size-4 rounded-xs border-border text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  />
-                  <span>{option}</span>
-                </label>
-              );
-            })}
-          </div>
-
-          {errors.services ? (
-            <p
-              id="services-error"
-              role="alert"
-              className="text-xs font-medium text-destructive"
-            >
-              {errors.services}
-            </p>
-          ) : null}
-        </fieldset>
-
-        {/* 2. Contact Person Details */}
-        <div className="grid gap-5 sm:grid-cols-2">
-          {/* Name Field */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-name"
-              className="block text-sm font-medium text-foreground"
-            >
-              Full Name <span className="text-destructive">*</span>
-            </label>
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              required
-              maxLength={100}
-              value={values.name}
-              onChange={(event) => {
-                setValues((prev) => ({ ...prev, name: event.target.value }));
-                setErrors((prev) => ({ ...prev, name: undefined }));
-              }}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "contact-name-error" : undefined}
-              placeholder="Your full name"
-              className={cn(
-                "h-10 w-full rounded-md border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                errors.name ? "border-destructive" : "border-border",
-              )}
-            />
-            {errors.name ? (
+        {/* Row 1: First Name & Last Name */}
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <div>
+            <div className="contact-float-group">
+              <input
+                id="contact-first-name"
+                name="firstName"
+                type="text"
+                autoComplete="given-name"
+                required
+                maxLength={60}
+                placeholder=" "
+                value={values.firstName}
+                onChange={(event) => {
+                  setValues((prev) => ({
+                    ...prev,
+                    firstName: event.target.value,
+                  }));
+                  setErrors((prev) => ({ ...prev, firstName: undefined }));
+                }}
+                aria-invalid={Boolean(errors.firstName)}
+                aria-describedby={
+                  errors.firstName ? "contact-first-name-error" : undefined
+                }
+                className="contact-float-input"
+              />
+              <label htmlFor="contact-first-name" className="contact-float-label">
+                First Name *
+              </label>
+            </div>
+            {errors.firstName ? (
               <p
-                id="contact-name-error"
+                id="contact-first-name-error"
                 role="alert"
-                className="text-xs text-destructive"
+                className="mt-1.5 pl-4 text-xs text-destructive"
               >
-                {errors.name}
+                {errors.firstName}
               </p>
             ) : null}
           </div>
 
-          {/* Business Email Field */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-email"
-              className="block text-sm font-medium text-foreground"
-            >
-              Business Email <span className="text-destructive">*</span>
+          <div className="contact-float-group">
+            <input
+              id="contact-last-name"
+              name="lastName"
+              type="text"
+              autoComplete="family-name"
+              maxLength={60}
+              placeholder=" "
+              value={values.lastName}
+              onChange={(event) =>
+                setValues((prev) => ({ ...prev, lastName: event.target.value }))
+              }
+              className="contact-float-input"
+            />
+            <label htmlFor="contact-last-name" className="contact-float-label">
+              Last Name
             </label>
+          </div>
+        </div>
+
+        {/* Row 2: Company & Phone Number */}
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <div className="contact-float-group">
+            <input
+              id="contact-company"
+              name="company"
+              type="text"
+              autoComplete="organization"
+              maxLength={140}
+              placeholder=" "
+              value={values.company}
+              onChange={(event) =>
+                setValues((prev) => ({ ...prev, company: event.target.value }))
+              }
+              className="contact-float-input"
+            />
+            <label htmlFor="contact-company" className="contact-float-label">
+              Company / Organization
+            </label>
+          </div>
+
+          <div>
+            <div className="contact-float-group">
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={40}
+                placeholder=" "
+                value={values.phone}
+                onChange={(event) => {
+                  setValues((prev) => ({ ...prev, phone: event.target.value }));
+                  setErrors((prev) => ({ ...prev, phone: undefined }));
+                }}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={
+                  errors.phone ? "contact-phone-error" : undefined
+                }
+                className="contact-float-input"
+              />
+              <label htmlFor="contact-phone" className="contact-float-label">
+                Phone Number
+              </label>
+            </div>
+            {errors.phone ? (
+              <p
+                id="contact-phone-error"
+                role="alert"
+                className="mt-1.5 pl-4 text-xs text-destructive"
+              >
+                {errors.phone}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Row 3: Email Address */}
+        <div>
+          <div className="contact-float-group">
             <input
               id="contact-email"
               name="email"
@@ -482,6 +443,7 @@ export function ProjectInquiryForm({
               autoComplete="email"
               required
               maxLength={160}
+              placeholder=" "
               value={values.email}
               onChange={(event) => {
                 setValues((prev) => ({ ...prev, email: event.target.value }));
@@ -491,227 +453,123 @@ export function ProjectInquiryForm({
               aria-describedby={
                 errors.email ? "contact-email-error" : undefined
               }
-              placeholder="name@company.com"
-              className={cn(
-                "h-10 w-full rounded-md border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                errors.email ? "border-destructive" : "border-border",
-              )}
+              className="contact-float-input"
             />
-            {errors.email ? (
-              <p
-                id="contact-email-error"
-                role="alert"
-                className="text-xs text-destructive"
-              >
-                {errors.email}
-              </p>
-            ) : null}
-          </div>
-
-          {/* Company Name Field */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-company"
-              className="block text-sm font-medium text-foreground"
-            >
-              Company / Organization Name
+            <label htmlFor="contact-email" className="contact-float-label">
+              Email Address *
             </label>
-            <input
-              id="contact-company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              maxLength={140}
-              value={values.company}
-              onChange={(event) =>
-                setValues((prev) => ({ ...prev, company: event.target.value }))
-              }
-              placeholder="Organization or startup name"
-              className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
           </div>
-
-          {/* Phone Number Field */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-phone"
-              className="block text-sm font-medium text-foreground"
+          {errors.email ? (
+            <p
+              id="contact-email-error"
+              role="alert"
+              className="mt-1.5 pl-4 text-xs text-destructive"
             >
-              Phone Number{" "}
-              {values.preferredContact === "phone" ? (
-                <span className="text-destructive">*</span>
-              ) : (
-                <span className="text-xs font-normal text-muted-foreground">
-                  (Optional)
-                </span>
-              )}
-            </label>
-            <input
-              id="contact-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              required={values.preferredContact === "phone"}
-              maxLength={40}
-              value={values.phone}
-              onChange={(event) => {
-                setValues((prev) => ({ ...prev, phone: event.target.value }));
-                setErrors((prev) => ({ ...prev, phone: undefined }));
-              }}
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={
-                errors.phone ? "contact-phone-error" : undefined
-              }
-              placeholder="+880 / international phone number"
-              className={cn(
-                "h-10 w-full rounded-md border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                errors.phone ? "border-destructive" : "border-border",
-              )}
-            />
-            {errors.phone ? (
-              <p
-                id="contact-phone-error"
-                role="alert"
-                className="text-xs text-destructive"
-              >
-                {errors.phone}
-              </p>
-            ) : null}
-          </div>
+              {errors.email}
+            </p>
+          ) : null}
         </div>
 
-        {/* 3. Preferred Contact Method */}
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-semibold text-foreground">
-            Preferred Contact Method <span className="text-destructive">*</span>
+        {/* Type of Inquiry — Selective Pill Buttons with Animated Label */}
+        <fieldset
+          className="space-y-2.5 pt-2"
+          aria-describedby={errors.services ? "services-error" : undefined}
+        >
+          <legend className="text-xs font-medium text-[#526071]">
+            Type of Inquiry *
           </legend>
 
-          <div className="grid gap-3 sm:grid-cols-3">
-            {preferredContactMethods.map((method) => {
-              const selected = values.preferredContact === method.id;
+          <div className="flex flex-wrap gap-2">
+            {contactServiceOptions.map((option) => {
+              const checked = values.services.includes(option);
+
               return (
-                <label
-                  key={method.id}
-                  htmlFor={`contact-method-${method.id}`}
-                  className={cn(
-                    "flex cursor-pointer items-start gap-2.5 rounded-md border p-3.5 transition-enterprise",
-                    selected
-                      ? "border-brand bg-brand-tint"
-                      : "border-border bg-card hover:border-brand/40",
-                  )}
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={checked}
+                  data-selected={checked ? "true" : "false"}
+                  onClick={() => toggleService(option)}
+                  className="contact-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <input
-                    id={`contact-method-${method.id}`}
-                    name="preferredContact"
-                    type="radio"
-                    value={method.id}
-                    checked={selected}
-                    onChange={() => {
-                      setValues((prev) => ({
-                        ...prev,
-                        preferredContact: method.id,
-                      }));
-                      setErrors((prev) => ({ ...prev, phone: undefined }));
-                    }}
-                    className="mt-0.5 size-4 border-border text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  />
-                  <span className="space-y-0.5">
-                    <span className="block text-xs font-semibold text-foreground">
-                      {method.label}
-                    </span>
-                    <span className="block text-[11px] leading-snug text-muted-foreground">
-                      {method.description}
-                    </span>
-                  </span>
-                </label>
+                  <span className="contact-pill-label">{option}</span>
+                </button>
               );
             })}
           </div>
+
+          {errors.services ? (
+            <p
+              id="services-error"
+              role="alert"
+              className="text-xs text-destructive"
+            >
+              {errors.services}
+            </p>
+          ) : null}
         </fieldset>
 
-        {/* 4. Project Description Field */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
+        {/* Message Textarea with Floating Animated Label */}
+        <div className="pt-1">
+          <div className="contact-float-group">
+            <textarea
+              id="contact-description"
+              name="description"
+              rows={4}
+              required
+              maxLength={2500}
+              placeholder=" "
+              value={values.description}
+              onChange={(event) => {
+                setValues((prev) => ({
+                  ...prev,
+                  description: event.target.value,
+                }));
+                setErrors((prev) => ({ ...prev, description: undefined }));
+              }}
+              aria-invalid={Boolean(errors.description)}
+              aria-describedby={
+                errors.description ? "contact-description-error" : undefined
+              }
+              className="contact-float-textarea"
+            />
             <label
               htmlFor="contact-description"
-              className="block text-sm font-medium text-foreground"
+              className="contact-float-label contact-float-label-textarea"
             >
-              Project Description <span className="text-destructive">*</span>
+              Message *
             </label>
-            <span className="font-mono text-[11px] text-muted-foreground">
-              {values.description.length} / 2500
-            </span>
           </div>
-          <textarea
-            id="contact-description"
-            name="description"
-            rows={5}
-            required
-            maxLength={2500}
-            value={values.description}
-            onChange={(event) => {
-              setValues((prev) => ({
-                ...prev,
-                description: event.target.value,
-              }));
-              setErrors((prev) => ({ ...prev, description: undefined }));
-            }}
-            aria-invalid={Boolean(errors.description)}
-            aria-describedby={
-              errors.description
-                ? "contact-description-error"
-                : "contact-description-hint"
-            }
-            placeholder="Briefly describe your operational goals, number of sites/users, existing software or infrastructure to integrate, and desired timeline..."
-            className={cn(
-              "w-full rounded-md border bg-card px-3 py-2.5 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              errors.description ? "border-destructive" : "border-border",
-            )}
-          />
           {errors.description ? (
             <p
               id="contact-description-error"
               role="alert"
-              className="text-xs text-destructive"
+              className="mt-1.5 pl-4 text-xs text-destructive"
             >
               {errors.description}
             </p>
-          ) : (
-            <p
-              id="contact-description-hint"
-              className="text-xs text-muted-foreground"
-            >
-              Avoid pasting passwords, private API keys, or sensitive personal
-              identifiers in initial inquiry forms.
-            </p>
-          )}
+          ) : null}
         </div>
 
-        {/* Submit Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-          <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck
-              className="size-4 shrink-0 text-accent-emerald"
-              aria-hidden="true"
-            />
-            <span>Client-side validated • Zero third-party ad trackers</span>
-          </p>
-
-          <Button
+        {/* Full-Width Pill Submit Button */}
+        <div className="pt-2">
+          <button
             type="submit"
-            size="lg"
             disabled={outcome.kind === "submitting"}
+            className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#1668B8] px-8 text-sm font-semibold text-white shadow-enterprise-sm transition-enterprise hover:bg-[#0F2547] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Send className="size-4" aria-hidden="true" />
             {submitLabel}
-          </Button>
+          </button>
         </div>
       </form>
 
       {/* Honest Outcome Feedback Region */}
-      <div aria-live="polite" className="space-y-4">
+      <div
+        aria-live="polite"
+        className={cn(outcome.kind !== "idle" && "mt-5 space-y-4")}
+      >
         {outcome.kind === "delivered-external" ? (
-          <div className="rounded-lg border border-status-success/35 bg-status-success-subtle/40 p-5 space-y-3">
+          <div className="space-y-3 rounded-2xl border border-status-success/35 bg-status-success-subtle/40 p-4">
             <div className="flex items-start gap-2.5">
               <CheckCircle2
                 className="mt-0.5 size-5 shrink-0 text-status-success"
@@ -719,12 +577,11 @@ export function ProjectInquiryForm({
               />
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-foreground">
-                  Inquiry Delivered to Configured Contact Service
+                  Message Sent Successfully
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/85">
-                  Your project inquiry was accepted by GENZ DIGITAL&apos;s
-                  configured form endpoint. You can also copy a record of your
-                  submitted brief below.
+                  Your inquiry has been submitted to GENZ DIGITAL. You can also
+                  copy a record of your message below.
                 </p>
               </div>
             </div>
@@ -732,17 +589,21 @@ export function ProjectInquiryForm({
               type="button"
               variant="outline"
               size="sm"
+              className="rounded-full px-5"
               onClick={() => handleCopyBrief(outcome.summary)}
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-accent-emerald" aria-hidden="true" />
-                  Copied Brief
+                  <Check
+                    className="size-3.5 text-accent-emerald"
+                    aria-hidden="true"
+                  />
+                  Copied
                 </>
               ) : (
                 <>
                   <Copy className="size-3.5" aria-hidden="true" />
-                  Copy Copy of Brief
+                  Copy Message
                 </>
               )}
             </Button>
@@ -750,7 +611,7 @@ export function ProjectInquiryForm({
         ) : null}
 
         {outcome.kind === "ready-mailto" ? (
-          <div className="rounded-lg border border-status-info/35 bg-status-info-subtle/40 p-5 space-y-4">
+          <div className="space-y-3.5 rounded-2xl border border-status-info/35 bg-status-info-subtle/60 p-4">
             <div className="flex items-start gap-2.5">
               <Mail
                 className="mt-0.5 size-5 shrink-0 text-status-info"
@@ -758,39 +619,41 @@ export function ProjectInquiryForm({
               />
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-foreground">
-                  Email Draft Ready — Send via Your Email Client
+                  Email Draft Ready
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/85">
-                  Because this website operates without a backend database, your
-                  inquiry has not been stored on our server. Click below to open
-                  your default email client with your pre-filled brief, or copy
-                  the formatted text for webmail.
+                  Click below to open your email app with your message
+                  pre-filled, or copy the formatted text to send from webmail.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="rounded-full px-5">
                 <a href={outcome.mailtoHref}>
                   <Mail className="size-3.5" aria-hidden="true" />
-                  Open in Email Client
+                  Open Email App
                 </a>
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
+                className="rounded-full px-5"
                 onClick={() => handleCopyBrief(outcome.summary)}
               >
                 {copied ? (
                   <>
-                    <Check className="size-3.5 text-accent-emerald" aria-hidden="true" />
-                    Copied Brief
+                    <Check
+                      className="size-3.5 text-accent-emerald"
+                      aria-hidden="true"
+                    />
+                    Copied
                   </>
                 ) : (
                   <>
                     <Copy className="size-3.5" aria-hidden="true" />
-                    Copy Formatted Brief
+                    Copy Message
                   </>
                 )}
               </Button>
@@ -799,7 +662,7 @@ export function ProjectInquiryForm({
         ) : null}
 
         {outcome.kind === "validated-draft" ? (
-          <div className="rounded-lg border border-status-warning/40 bg-status-warning-subtle/40 p-5 space-y-4">
+          <div className="space-y-3.5 rounded-2xl border border-status-warning/40 bg-status-warning-subtle/40 p-4">
             <div className="flex items-start gap-2.5">
               <Info
                 className="mt-0.5 size-5 shrink-0 text-status-warning"
@@ -807,19 +670,16 @@ export function ProjectInquiryForm({
               />
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-foreground">
-                  Inquiry Brief Validated — Not Yet Sent or Stored
+                  Message Ready to Copy
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/90">
-                  No external form endpoint or corporate email address is
-                  currently configured on this site, so{" "}
-                  <strong>nothing has been transmitted or saved</strong>. Copy
-                  your formatted project brief below to send directly once
-                  official GENZ DIGITAL contact channels are published.
+                  Copy your formatted message below and send it via our direct
+                  email or WhatsApp.
                 </p>
               </div>
             </div>
 
-            <pre className="max-h-56 overflow-auto rounded-md border border-border bg-card p-3.5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-56 overflow-auto rounded-xl border border-border bg-white p-3.5 font-mono text-xs leading-relaxed text-foreground">
               {outcome.summary}
             </pre>
 
@@ -827,17 +687,21 @@ export function ProjectInquiryForm({
               type="button"
               variant="outline"
               size="sm"
+              className="rounded-full px-5"
               onClick={() => handleCopyBrief(outcome.summary)}
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-accent-emerald" aria-hidden="true" />
-                  Copied Formatted Brief
+                  <Check
+                    className="size-3.5 text-accent-emerald"
+                    aria-hidden="true"
+                  />
+                  Copied
                 </>
               ) : (
                 <>
                   <Copy className="size-3.5" aria-hidden="true" />
-                  Copy Formatted Inquiry Brief
+                  Copy Message
                 </>
               )}
             </Button>
@@ -847,7 +711,7 @@ export function ProjectInquiryForm({
         {outcome.kind === "delivery-error" ? (
           <div
             role="alert"
-            className="rounded-lg border border-destructive/40 bg-destructive/10 p-5 space-y-3"
+            className="space-y-3 rounded-2xl border border-destructive/40 bg-destructive/10 p-4"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle
@@ -856,7 +720,7 @@ export function ProjectInquiryForm({
               />
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-foreground">
-                  Submission Could Not Be Delivered
+                  Could Not Send Message
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/85">
                   {outcome.message}
@@ -867,23 +731,27 @@ export function ProjectInquiryForm({
               type="button"
               variant="outline"
               size="sm"
+              className="rounded-full px-5"
               onClick={() => handleCopyBrief(outcome.summary)}
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-accent-emerald" aria-hidden="true" />
-                  Copied Brief
+                  <Check
+                    className="size-3.5 text-accent-emerald"
+                    aria-hidden="true"
+                  />
+                  Copied
                 </>
               ) : (
                 <>
                   <Copy className="size-3.5" aria-hidden="true" />
-                  Copy Formatted Brief
+                  Copy Message
                 </>
               )}
             </Button>
           </div>
         ) : null}
       </div>
-    </Panel>
+    </div>
   );
 }

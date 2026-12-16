@@ -1,106 +1,51 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import { Badge, Button, Section, ServiceIcon } from "@/components/ui";
-import {
-  getAllDivisionsCatalog,
-  servicesPageContent,
-} from "@/content/services";
+import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/ui";
+import { servicesPageContent } from "@/content/services";
 
 export function ServicesHero() {
   const { hero } = servicesPageContent;
-  const divisions = getAllDivisionsCatalog();
 
   return (
-    <Section
-      surface="dark"
-      spacing="spacious"
-      pattern="grid-radial"
-      bordered="bottom"
+    <section
       aria-labelledby="services-hero-heading"
+      className="services-hero-compact"
     >
-      <div className="space-y-8">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-xs text-surface-dark-muted">
-            <li>
-              <Link
-                href="/"
-                className="transition-enterprise hover:text-surface-dark-foreground"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight className="size-3.5" />
-            </li>
-            <li
-              aria-current="page"
-              className="font-medium text-surface-dark-foreground"
-            >
-              Services
-            </li>
-          </ol>
-        </nav>
+      <Container>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+            Our Services
+          </p>
 
-        <div className="max-w-4xl space-y-5">
-          <Badge variant="dark-tech">{hero.eyebrow}</Badge>
           <h1
             id="services-hero-heading"
-            className="text-display-2xl text-surface-dark-foreground"
+            className="services-hero-title mt-3 text-balance"
           >
-            {hero.title}
+            Five engineering divisions built for systems your business depends on
           </h1>
-          <p className="text-body-lg max-w-3xl text-surface-dark-muted">
+
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg">
             {hero.description}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <Button asChild variant="brand" size="xl">
-              <Link href={hero.primaryCta.href}>
-                {hero.primaryCta.label}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline-dark" size="xl">
-              <Link href={hero.secondaryCta.href}>
-                {hero.secondaryCta.label}
-              </Link>
-            </Button>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href={hero.primaryCta.href}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-[#0F2547] shadow-enterprise-md transition-enterprise hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
+            >
+              <span>{hero.primaryCta.label}</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+
+            <a
+              href="#service-catalog"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-white/65 px-7 text-sm font-medium text-white transition-enterprise hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
+            >
+              Explore All 34 Services
+            </a>
           </div>
         </div>
-
-        {/* Crawlable Division Jump Navigation */}
-        <nav
-          aria-label="Service divisions directory"
-          className="border-t border-surface-dark-border pt-7"
-        >
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-surface-dark-muted">
-            Jump Directly to a Business Division
-          </p>
-          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {divisions.map((division) => (
-              <li key={division.slug}>
-                <Link
-                  href={`#${division.slug}`}
-                  className="group flex items-center justify-between gap-3 rounded-lg border border-surface-dark-border bg-surface-dark-elevated/80 px-4 py-3 text-sm transition-enterprise hover:border-accent-cyan-bright/50 hover:bg-surface-dark-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <ServiceIcon
-                      name={division.icon}
-                      className="size-4 shrink-0 text-accent-cyan-bright"
-                    />
-                    <span className="truncate font-medium text-surface-dark-foreground">
-                      {division.divisionNumber}. {division.title}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] text-surface-dark-muted">
-                    {division.services.length}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

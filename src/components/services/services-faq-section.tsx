@@ -1,38 +1,35 @@
 import { FaqAccordion } from "@/components/sections/home/faq-accordion";
 import { JsonLd } from "@/components/seo";
-import { ActionLink, Section, SectionHeader } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { servicesPageContent } from "@/content/services";
 import { buildFaqSchema } from "@/lib/structured-data";
 
 export function ServicesFaqSection() {
   return (
-    <Section
-      surface="subtle"
-      spacing="default"
-      bordered="bottom"
+    <section
       aria-labelledby="services-faq-heading"
+      className="border-b border-border bg-white py-20 sm:py-24 lg:py-28"
     >
       <JsonLd data={buildFaqSchema(servicesPageContent.faqs)} />
 
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-4">
-          <SectionHeader
-            eyebrow="Service Engagement FAQ"
-            title="Common Questions About Our Services"
-            description="Answers on scoping individual services, site assessments, existing hardware integration, and international remote delivery."
-            titleId="services-faq-heading"
-          />
-          <div className="pt-2">
-            <ActionLink href="/contact" withArrow>
-              Ask our engineering team directly
-            </ActionLink>
-          </div>
+      <Container>
+        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+          <h2
+            id="services-faq-heading"
+            className="text-section-display text-balance text-foreground"
+          >
+            Frequently Asked <span className="text-brand">Questions</span>
+          </h2>
+          <p className="text-capability-desc mt-4 text-muted-foreground">
+            Clear answers on individual service scopes, on-site engineering
+            assessments, legacy integration, and remote global delivery.
+          </p>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="mx-auto max-w-4xl">
           <FaqAccordion items={servicesPageContent.faqs} />
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

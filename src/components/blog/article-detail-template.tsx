@@ -16,6 +16,7 @@ import {
   ActionLink,
   Badge,
   Button,
+  Container,
   Panel,
   Section,
   SectionHeader,
@@ -93,101 +94,100 @@ export function ArticleDetailTemplate({
     <>
       <JsonLd data={structuredData} />
 
-      {/* 1. Article Hero */}
-      <Section
-        surface="dark"
-        pattern="grid-radial"
-        spacing="default"
-        bordered="bottom"
+      {/* 1. Article Hero Consistent with Site Blue Hero System */}
+      <section
         aria-labelledby="article-title-heading"
+        className="services-hero-compact"
       >
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex flex-wrap items-center gap-1.5 text-xs text-surface-dark-muted"
-        >
-          <Link
-            href="/"
-            className="transition-enterprise hover:text-surface-dark-foreground"
+        <Container>
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-white/75"
           >
-            Home
-          </Link>
-          <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
-          <Link
-            href="/blog"
-            className="transition-enterprise hover:text-surface-dark-foreground"
-          >
-            Blog
-          </Link>
-          <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
-          <Link
-            href={`/blog/category/${post.categorySlug}`}
-            className="transition-enterprise hover:text-surface-dark-foreground"
-          >
-            {post.category}
-          </Link>
-          <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
-          <span
-            className="line-clamp-1 max-w-xs text-surface-dark-foreground"
-            aria-current="page"
-          >
-            {post.title}
-          </span>
-        </nav>
-
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <Link href={`/blog/category/${post.categorySlug}`}>
-              <Badge variant="dark-tech">{post.category}</Badge>
+            <Link
+              href="/"
+              className="transition-enterprise hover:text-white"
+            >
+              Home
             </Link>
-            <Badge variant="dark">
-              <Clock className="size-3" aria-hidden="true" />
-              {post.readingTimeMinutes} min read
-            </Badge>
-          </div>
+            <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
+            <Link
+              href="/blog"
+              className="transition-enterprise hover:text-white"
+            >
+              Blog
+            </Link>
+            <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
+            <Link
+              href={`/blog/category/${post.categorySlug}`}
+              className="transition-enterprise hover:text-white"
+            >
+              {post.category}
+            </Link>
+            <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
+            <span
+              className="line-clamp-1 max-w-xs text-white"
+              aria-current="page"
+            >
+              {post.title}
+            </span>
+          </nav>
 
-          <h1
-            id="article-title-heading"
-            className="text-balance text-3xl font-semibold tracking-tight text-surface-dark-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
-          >
-            {post.title}
-          </h1>
-
-          <p className="mt-5 text-base leading-relaxed text-surface-dark-muted sm:text-lg">
-            {post.excerpt}
-          </p>
-
-          {/* Author + Dates + Share Metadata Row */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-surface-dark-border/80 pt-6">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-surface-dark-muted">
-              <span className="inline-flex items-center gap-1.5 font-medium text-surface-dark-foreground">
-                <UserRound
-                  className="size-3.5 text-accent-cyan-bright"
-                  aria-hidden="true"
-                />
-                {post.author.name}
+          <div className="mx-auto max-w-4xl">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5">
+              <Link
+                href={`/blog/category/${post.categorySlug}`}
+                className="inline-flex items-center rounded-full border border-white/25 bg-white/12 px-3 py-1 text-xs font-medium text-white transition-enterprise hover:bg-white/20"
+              >
+                {post.category}
+              </Link>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/85">
+                <Clock className="size-3.5" aria-hidden="true" />
+                {post.readingTimeMinutes} min read
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-3.5" aria-hidden="true" />
-                Published{" "}
-                <time dateTime={post.publishedAt}>
-                  {formatArticleDate(post.publishedAt)}
-                </time>
-              </span>
-              {post.updatedAt ? (
-                <span className="inline-flex items-center gap-1.5 text-accent-cyan-bright">
-                  <RefreshCw className="size-3" aria-hidden="true" />
-                  Updated{" "}
-                  <time dateTime={post.updatedAt}>
-                    {formatArticleDate(post.updatedAt)}
-                  </time>
-                </span>
-              ) : null}
             </div>
 
-            <SocialShareBar url={absoluteUrl} title={post.title} inverted />
+            <h1
+              id="article-title-heading"
+              className="services-hero-title text-balance"
+            >
+              {post.title}
+            </h1>
+
+            <p className="mt-4 text-base leading-relaxed text-white/88 sm:text-lg">
+              {post.excerpt}
+            </p>
+
+            {/* Author + Dates + Share Metadata Row */}
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/82">
+                <span className="inline-flex items-center gap-1.5 font-medium text-white">
+                  <UserRound className="size-3.5" aria-hidden="true" />
+                  {post.author.name}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="size-3.5" aria-hidden="true" />
+                  Published{" "}
+                  <time dateTime={post.publishedAt}>
+                    {formatArticleDate(post.publishedAt)}
+                  </time>
+                </span>
+                {post.updatedAt ? (
+                  <span className="inline-flex items-center gap-1.5 text-white">
+                    <RefreshCw className="size-3" aria-hidden="true" />
+                    Updated{" "}
+                    <time dateTime={post.updatedAt}>
+                      {formatArticleDate(post.updatedAt)}
+                    </time>
+                  </span>
+                ) : null}
+              </div>
+
+              <SocialShareBar url={absoluteUrl} title={post.title} inverted />
+            </div>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
       {/* 2. Featured Image + Editorial Body & Sticky Table of Contents */}
       <Section
@@ -416,7 +416,7 @@ export function ArticleDetailTemplate({
           </h2>
           <p className="mt-4 text-base leading-relaxed text-surface-dark-muted sm:text-lg">
             Speak directly with GENZ DIGITAL&apos;s multidisciplinary team across
-            software, AI, infrastructure, security, IoT, and cybersecurity.
+            software, AI, infrastructure, physical security, and IoT.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

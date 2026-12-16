@@ -40,7 +40,7 @@ export function ServiceCard({
 
           <CardTitle className="text-base leading-snug">
             <Link
-              href={service.href}
+              href={`/services#service-${service.slug}`}
               className="transition-enterprise hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {service.title}
@@ -71,7 +71,11 @@ export function ServiceCard({
       </div>
 
       <CardFooter className="border-t border-border/70 pt-4">
-        <ActionLink href={service.href} withArrow size="sm">
+        <ActionLink
+          href={`/services#service-${service.slug}`}
+          withArrow
+          size="sm"
+        >
           Explore {service.title}
         </ActionLink>
       </CardFooter>

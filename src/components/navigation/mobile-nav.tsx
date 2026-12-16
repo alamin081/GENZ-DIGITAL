@@ -165,7 +165,7 @@ export function MobileNav() {
                               <li key={service.slug}>
                                 <div className="flex items-center justify-between rounded-md hover:bg-surface-subtle">
                                   <Link
-                                    href={`/services/${service.slug}`}
+                                    href={`/services#${service.slug}`}
                                     onClick={() => closeDrawer(false)}
                                     className="flex flex-1 items-center gap-2.5 px-2.5 py-2 text-sm font-medium text-foreground"
                                   >
