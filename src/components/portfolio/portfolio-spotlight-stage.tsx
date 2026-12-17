@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -57,18 +57,23 @@ interface ProjectRowCardProps {
   readonly index: number;
 }
 
+const subscribeNoop = () => () => {};
+const getIntersectionObserverSupport = () =>
+  typeof IntersectionObserver !== "undefined";
+const getServerIntersectionObserverSupport = () => true;
+
 function ProjectRowCard({ project, index }: ProjectRowCardProps) {
   const rowRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const supportsIntersectionObserver = useSyncExternalStore(
+    subscribeNoop,
+    getIntersectionObserverSupport,
+    getServerIntersectionObserverSupport,
+  );
 
   useEffect(() => {
     const node = rowRef.current;
-    if (!node) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
-      return;
-    }
+    if (!node || !supportsIntersectionObserver) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -85,8 +90,9 @@ function ProjectRowCard({ project, index }: ProjectRowCardProps) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [supportsIntersectionObserver]);
 
+  const isRevealed = isVisible || !supportsIntersectionObserver;
   const shortTitle = getShortTitle(project);
   const isReversed = index % 2 === 1;
   const side = isReversed ? "right" : "left";
@@ -96,7 +102,7 @@ function ProjectRowCard({ project, index }: ProjectRowCardProps) {
     <article
       ref={rowRef}
       data-side={side}
-      data-revealed={isVisible ? "true" : "false"}
+      data-revealed={isRevealed ? "true" : "false"}
       className="portfolio-row-card group overflow-hidden rounded-[24px] border border-white/80 bg-white p-5 shadow-[0_18px_46px_-22px_rgba(15,37,71,0.18)] transition-[border-color,box-shadow] duration-300 hover:border-brand/50 hover:shadow-[0_26px_60px_-24px_rgba(15,37,71,0.24)] sm:p-7 lg:p-9"
     >
       <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">

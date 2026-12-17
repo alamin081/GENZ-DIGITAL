@@ -50,8 +50,8 @@ export const siteConfig: SiteConfig = {
     formatted: "Kuril Moishan Bari Road, Home 01, Bangladesh",
   },
   contact: {
-    email: "agent48081@gmail.com",
-    emailHref: "mailto:agent48081@gmail.com",
+    email: "genzdigital081@gmail.com",
+    emailHref: "mailto:genzdigital081@gmail.com",
     phoneDisplay: "01755081727",
     phoneE164: "+8801755081727",
     phoneHref: "tel:+8801755081727",

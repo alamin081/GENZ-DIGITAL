@@ -88,7 +88,7 @@ All official business details below are centralized in `src/config/site.ts` and 
 | **Founding Year** | `2027` *(future year relative to current date `2026-12-09` — kept as Pending Verification and not published as completed past history)* | `PENDING` |
 | **Total Team Members** | `5` | `VERIFIED` |
 | **Official Business Address** | Kuril Moishan Bari Road, Home 01, Bangladesh | `VERIFIED` |
-| **Official Email** | [agent48081@gmail.com](mailto:agent48081@gmail.com) | `VERIFIED` |
+| **Official Email** | [genzdigital081@gmail.com](mailto:genzdigital081@gmail.com) | `VERIFIED` |
 | **Official Phone** | [01755081727](tel:+8801755081727) (`+8801755081727`) | `VERIFIED` |
 | **Official WhatsApp** | [01755081727](https://wa.me/8801755081727) (`https://wa.me/8801755081727`) | `VERIFIED` |
 | **Business Hours** | `9:00 AM – 7:00 PM` (Bangladesh Standard Time, UTC+6) *(operating days of week not specified)* | `VERIFIED` |
@@ -207,7 +207,7 @@ Every item below is verified directly against `src/config/site.ts`, `src/styles/
   - 8 dedicated industry blueprints (`/industries/[slug]`)
   - Filterable 11-category Portfolio (`DEMO`) and 8-archetype Technical Case Studies (`DEMO`)
   - Local MDX Engineering Blog (`/blog`, `6` original `.mdx` articles, `12` category archives, search/filter, automatic reading time, sticky Table of Contents, zero-tracker share bar)
-  - Accessible Contact Page (`/contact`) with verified direct channels (Address, Click-to-Email, Click-to-Call, WhatsApp, Business Hours, Facebook) and honest static form delivery (`mailto` client handoff by default to `agent48081@gmail.com` or optional external HTTPS endpoint)
+  - Accessible Contact Page (`/contact`) with verified direct channels (Address, Click-to-Email, Click-to-Call, WhatsApp, Business Hours, Facebook) and honest static form delivery (`mailto` client handoff by default to `genzdigital081@gmail.com` or optional external HTTPS endpoint)
 - **User Experience & Responsive Design (`EXISTING`):** Alternating light porcelain and deep obsidian dark showcase bands; verified `0` horizontal overflows across `360px`, `390px`, `768px`, `1280px`, `1440px`, and `1920px` viewports.
 
 ---
@@ -354,8 +354,8 @@ Verified via `next build` (`106` prerendered static/SSG routes; `99` canonical U
 | **Portfolio** | `/portfolio`, `/portfolio/[slug]` | `12` | `DEMO` — Hub + 11 clearly labeled **Reference Demonstration** projects (no fabricated clients). |
 | **Case Studies** | `/case-studies`, `/case-studies/[slug]` | `9` | `DEMO` — Hub + 8 clearly labeled **Hypothetical Demonstration** studies (`publicationStatus: "hypothetical-demonstration"`). |
 | **Blog & Insights** | `/blog`, `/blog/[slug]`, `/blog/category/[category]` | `19` | `EXISTING` — Hub + 6 original `.mdx` articles + 12 category archive pages. |
-| **Contact** | `/contact` | `1` | `EXISTING` — Inquiry form (`mailto` handoff to `agent48081@gmail.com` or optional external endpoint) + verified clickable Address, Email, Phone, WhatsApp, Business Hours, Facebook + FAQs + `LocalBusiness` JSON-LD. |
-| **Legal Pages** | `/privacy-policy`, `/terms` | `2` | `REQUIRES APPROVAL` — Static drafts with verified privacy contact email (`agent48081@gmail.com`) and explicit `Pending Verification` / not-yet-legally-reviewed notices. |
+| **Contact** | `/contact` | `1` | `EXISTING` — Inquiry form (`mailto` handoff to `genzdigital081@gmail.com` or optional external endpoint) + verified clickable Address, Email, Phone, WhatsApp, Business Hours, Facebook + FAQs + `LocalBusiness` JSON-LD. |
+| **Legal Pages** | `/privacy-policy`, `/terms` | `2` | `REQUIRES APPROVAL` — Static drafts with verified privacy contact email (`genzdigital081@gmail.com`) and explicit `Pending Verification` / not-yet-legally-reviewed notices. |
 | **Design System** | `/design-system` | `1` | `EXISTING` — Internal UI specimen (`robots: noindex, follow`, excluded from sitemap). |
 | **System / Meta** | `/robots.txt`, `/sitemap.xml`, `/_not-found`, `/icon.png`, `/apple-icon.png` | `6` | `EXISTING` — Standard crawl directives, XML sitemap, 404 recovery, and app icons. |
 
@@ -509,8 +509,8 @@ npm run start
 2. Attach custom production domain **`genzdigital.me`** (`https://genzdigital.me`) and enable automatic HTTPS redirect.
 3. Set Environment Variables in Vercel Project Settings:
    - `NEXT_PUBLIC_SITE_URL=https://genzdigital.me`
-   - Optional: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=<https-provider-url>` (for automatic backend-less form delivery; otherwise `/contact` cleanly uses `mailto:` handoff to `agent48081@gmail.com`).
-4. Post-deploy verification: Check `https://genzdigital.me/robots.txt`, `https://genzdigital.me/sitemap.xml`, click-to-call (`01755081727`), WhatsApp (`https://wa.me/8801755081727`), email (`agent48081@gmail.com`), and submit sitemap to Google Search Console.
+   - Optional: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=<https-provider-url>` (for automatic backend-less form delivery; otherwise `/contact` cleanly uses `mailto:` handoff to `genzdigital081@gmail.com`).
+4. Post-deploy verification: Check `https://genzdigital.me/robots.txt`, `https://genzdigital.me/sitemap.xml`, click-to-call (`01755081727`), WhatsApp (`https://wa.me/8801755081727`), email (`genzdigital081@gmail.com`), and submit sitemap to Google Search Console.
 
 ---
 
@@ -522,7 +522,7 @@ Defined in `.env.example` (zero secrets or private keys are stored in code):
 | --- | :---: | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | `https://genzdigital.me` (`src/config/site.ts`) | Canonical domain (no trailing slash) for `metadataBase`, canonicals, OG/Twitter URLs, JSON-LD `@id`s, `robots.txt`, and `sitemap.xml`. |
 | `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` | Optional | Unset (falls back to `mailto:` handoff) | External HTTPS endpoint (e.g., Formspree / Web3Forms) to enable automatic JSON `POST` form submission on `/contact`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | `agent48081@gmail.com` (`src/config/site.ts`) | Overrides the recipient email used by the `/contact` `mailto:` handoff mode when no external endpoint is configured. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | `genzdigital081@gmail.com` (`src/config/site.ts`) | Overrides the recipient email used by the `/contact` `mailto:` handoff mode when no external endpoint is configured. |
 
 ---
 
@@ -558,7 +558,7 @@ Defined in `.env.example` (zero secrets or private keys are stored in code):
 
 1. **Future Founding Year (`2027` — `PENDING`):** Supplied founding year `2027` is in the future relative to `2026-12-09`; it is marked `Pending Verification` on `/about` and omitted from `Organization.foundingDate` JSON-LD until clarified.
 2. **Company Registration & Legal Review (`PENDING` / `REQUIRES APPROVAL`):** Registration status is `Pending Verification`. Privacy Policy and Terms & Conditions are static drafts pending legal counsel review and official effective dates; Refund Policy and Cookie Policy have not been provided.
-3. **Static Contact Form Without Backend Database (`EXISTING`):** By default, `/contact` performs honest client-side validation and `mailto:` email-client handoff to `agent48081@gmail.com` (plus copy-to-clipboard). No backend server stores submissions unless `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is configured.
+3. **Static Contact Form Without Backend Database (`EXISTING`):** By default, `/contact` performs honest client-side validation and `mailto:` email-client handoff to `genzdigital081@gmail.com` (plus copy-to-clipboard). No backend server stores submissions unless `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is configured.
 4. **Demonstration Portfolio & Case Studies (`DEMO`):** All `11` portfolio projects and `8` case studies are clearly labeled demonstrations; zero real client engagements, testimonials, certifications, or awards have been supplied yet.
 5. **Missing Brand & Business Details (`NOT PROVIDED`):** Remaining 4 team members' profiles/portraits, real office/workspace/engineering photos, vector SVG logo, LinkedIn/Instagram/YouTube/GitHub URLs, operating days of the week, pricing model, payment methods, and customer support policy have not been provided.
 6. **Technical Notes (`EXISTING`):** Static prerendering uses `'unsafe-inline'` in CSP `script-src`/`style-src` for Next.js hydration and JSON-LD; `src/components/layout/page-placeholder.tsx` is an unused scaffolding file not mounted on any route.

@@ -77,7 +77,7 @@ Inspected `src/app/contact/page.tsx`, `src/config/contact.ts`, `src/components/c
 
 ### Actual Implementation & Test Results
 - **Backend Endpoint Present?** **No built-in backend API route or Server Action.** This is an intentional zero-backend SSG static architecture.
-- **Active Delivery Mode (Default):** **Honest `mailto:` client handoff** targeting `siteConfig.contact.email` (`agent48081@gmail.com`). When submitted with valid data, the UI honestly shows **"Email Draft Ready"** with an **"Open Email App"** (`mailto:`) button and a **"Copy Message"** fallback — it does **not** fake a backend confirmation.
+- **Active Delivery Mode (Default):** **Honest `mailto:` client handoff** targeting `siteConfig.contact.email` (`genzdigital081@gmail.com`). When submitted with valid data, the UI honestly shows **"Email Draft Ready"** with an **"Open Email App"** (`mailto:`) button and a **"Copy Message"** fallback — it does **not** fake a backend confirmation.
 - **Optional External Endpoint Mode:** Already supported in code! If `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is configured to a valid `https://...` URL, `ProjectInquiryForm` sends a JSON `POST` (`Accept: application/json`, `Content-Type: application/json`) with loading (`Sending...`), success (`Message Sent Successfully`), and error (`Could Not Send Message` + HTTP status + copy fallback) states.
 - **Client-Side Validation (Tested in Chrome — PASS):** Validates `First Name` (`>= 2` chars), `Email` (regex), optional `Phone` (regex), `Type of Inquiry` (`>= 1` pill selected; updated to all 6 official solutions + `Other`, with `"Consultancy"` removed), and `Message` (`>= 15` chars). Empty submission correctly triggered 4 accessible `role="alert"` error messages.
 - **Spam Protection:** Hidden off-screen honeypot input (`#company-website-hp`), `1.8s` minimum dwell check before submit, and `8s` submit cooldown.
@@ -111,10 +111,10 @@ To enable direct server-side email delivery without opening the visitor's local 
 ### Inconsistencies & Items Requiring Owner Confirmation
 1. **Contact Details Present in `src/config/site.ts` (Previously Provided by Owner — Verify Final Production Values):**
    - Office Address: `Kuril Moishan Bari Road, Home 01, Bangladesh` (displayed on Contact, Footer, About, and embedded Google Map)
-   - Email: `agent48081@gmail.com` (displayed on Contact, Footer, Privacy Policy, JSON-LD)
+   - Email: `genzdigital081@gmail.com` (displayed on Contact, Footer, Privacy Policy, JSON-LD)
    - Phone / WhatsApp: `01755081727` (`+8801755081727`)
    - Facebook: `https://www.facebook.com/profile.php?id=100063862760266` (`200 OK`)
-   - *Action:* Confirm whether `agent48081@gmail.com` should remain the public production email or be replaced with a domain email (e.g., `contact@genzdigital.me`) once configured.
+   - *Action:* Confirm whether `genzdigital081@gmail.com` should remain the public production email or be replaced with a domain email (e.g., `contact@genzdigital.me`) once configured.
 2. **Team Size & Headline Metrics Inconsistency:**
    - `src/config/site.ts` & Organization JSON-LD state `teamSize: 5` (displayed on About profile facts).
    - `src/config/metrics.ts` (added in commit `18db6cf`) displays `50+ Happy clients`, `1+ Years in business`, `5+ Enterprise projects`, and `10+ Specialists on the team`.
@@ -208,7 +208,7 @@ Total working-tree changes on `main`: **65 files** (58 modified, 6 deleted, 1 re
 - **Asset & Code Cleanup:** Remove the 4 unreferenced `.mp4` videos in `public/videos/` (~10.7 MB) and unused `Inter` / `Plus_Jakarta_Sans` font imports in `src/app/layout.tsx` if not planned for immediate use.
 
 ### Owner Action Required
-- Confirm final approved values for `src/config/metrics.ts` (`10+` specialists / `50+` clients) vs `src/config/site.ts` (`teamSize: 5`, `foundingYearProvided: 2027`, email `agent48081@gmail.com`).
+- Confirm final approved values for `src/config/metrics.ts` (`10+` specialists / `50+` clients) vs `src/config/site.ts` (`teamSize: 5`, `foundingYearProvided: 2027`, email `genzdigital081@gmail.com`).
 - Confirm Privacy Policy and Terms effective dates / legal review status.
 - Approve GitHub commit & push to `origin main` (and Vercel production deploy).
 
