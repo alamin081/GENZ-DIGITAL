@@ -20,26 +20,26 @@ export const navigationConfig: NavigationConfig = {
   },
   footer: {
     services: [
-      { title: "Software Engineering", href: "/services#software-engineering" },
+      { title: "Software Engineering", href: "/services/software-engineering" },
       {
         title: "AI & Intelligent Automation",
-        href: "/services#ai-intelligent-automation",
+        href: "/services/ai-intelligent-automation",
       },
       {
-        title: "IT Infrastructure & Data Center",
-        href: "/services#it-infrastructure-data-center",
+        title: "IT Infrastructure & Networking",
+        href: "/services/it-infrastructure-networking",
       },
       {
-        title: "Physical Security & Intelligent Surveillance",
-        href: "/services#physical-security-surveillance",
+        title: "Data Center & Infrastructure Solutions",
+        href: "/services/data-center-infrastructure",
       },
       {
-        title: "IoT & Smart Automation",
-        href: "/services#iot-smart-automation",
+        title: "Physical Security & Surveillance",
+        href: "/services/physical-security-surveillance",
       },
       {
-        title: "IT Consultancy",
-        href: "/services#service-it-consultancy",
+        title: "IoT & Smart Systems",
+        href: "/services/iot-smart-automation",
       },
     ],
     company: [

@@ -524,7 +524,7 @@ export const customCctvSolutionsContent: PhysicalSecurityPageContent = {
         serviceSlug: "custom-software-development",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
     ],

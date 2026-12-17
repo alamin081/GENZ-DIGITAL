@@ -8,7 +8,6 @@ export { computerVisionContent } from "./computer-vision";
 export { customCctvSolutionsContent } from "./custom-cctv-solutions";
 export { dataCenterSolutionsContent } from "./data-center-solutions";
 export { iotSolutionsContent } from "./iot-solutions";
-export { itConsultancyContent } from "./it-consultancy";
 export { itInfrastructureContent } from "./it-infrastructure";
 export { mobileAppDevelopmentContent } from "./mobile-app-development";
 export { networkInfrastructureContent } from "./network-infrastructure";

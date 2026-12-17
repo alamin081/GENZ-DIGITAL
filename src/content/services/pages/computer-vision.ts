@@ -201,7 +201,7 @@ export const computerVisionContent: ServiceLandingPageContent = {
         technologies: [
           "Enterprise IT Infrastructure & Data Centers",
           "IoT, MQTT & Hardware Middleware",
-          "Cybersecurity Hardening & Security Assessments",
+          "VLAN Segmentation & Edge Access Governance",
         ],
       },
     ],
@@ -473,7 +473,7 @@ export const computerVisionContent: ServiceLandingPageContent = {
         serviceSlug: "industrial-iot",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
     ],

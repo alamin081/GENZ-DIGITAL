@@ -8,7 +8,20 @@ function resolveSiteUrl(): string {
     return DEFAULT_SITE_URL;
   }
 
-  return configured.replace(/\/+$/, "");
+  try {
+    const parsed = new URL(configured);
+    if (
+      parsed.protocol !== "https:" ||
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1"
+    ) {
+      return DEFAULT_SITE_URL;
+    }
+
+    return parsed.origin.replace(/\/+$/, "");
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
 }
 
 export const siteConfig: SiteConfig = {
@@ -16,7 +29,7 @@ export const siteConfig: SiteConfig = {
   legalName: "GENZ DIGITAL",
   tagline: "Engineering Resilient Digital & Physical Systems",
   description:
-    "GENZ DIGITAL is a digital-focused technology engineering company in Bangladesh delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and IT consultancy.",
+    "GENZ DIGITAL is a digital-focused technology engineering company in Bangladesh delivering custom software, AI automation, IT infrastructure and networking, data centers, physical security and surveillance, and IoT smart systems.",
   url: resolveSiteUrl(),
   locale: "en_US",
   language: "en",
@@ -25,10 +38,10 @@ export const siteConfig: SiteConfig = {
     "technology engineering Bangladesh",
     "software engineering Bangladesh",
     "AI and intelligent automation Bangladesh",
-    "IT infrastructure and data center solutions",
+    "IT infrastructure and networking Bangladesh",
+    "data center and infrastructure solutions",
     "physical security and intelligent surveillance",
-    "IoT and smart automation",
-    "IT consultancy Bangladesh",
+    "IoT and smart systems Bangladesh",
   ],
   address: {
     streetAddress: "Kuril Moishan Bari Road, Home 01",
@@ -37,8 +50,8 @@ export const siteConfig: SiteConfig = {
     formatted: "Kuril Moishan Bari Road, Home 01, Bangladesh",
   },
   contact: {
-    email: "agent48081@gmail.com",
-    emailHref: "mailto:agent48081@gmail.com",
+    email: "genzdigital081@gmail.com",
+    emailHref: "mailto:genzdigital081@gmail.com",
     phoneDisplay: "01755081727",
     phoneE164: "+8801755081727",
     phoneHref: "tel:+8801755081727",

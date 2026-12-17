@@ -21,16 +21,16 @@ export const metadata: Metadata = {
   ...createPageMetadata({
     title: "Software, AI, Infrastructure & Physical Security Engineering in Bangladesh",
     description:
-      "GENZ DIGITAL is a Bangladesh-based technology engineering company delivering custom software, AI automation, IT infrastructure, data centers, intelligent surveillance, IoT, and IT consultancy.",
+      "GENZ DIGITAL is a Bangladesh-based technology engineering company delivering custom software, AI automation, IT infrastructure and networking, data center solutions, physical security and surveillance, and IoT smart systems.",
     path: "/",
     keywords: [
       "GENZ DIGITAL",
       "software engineering company Bangladesh",
       "AI automation Bangladesh",
+      "IT infrastructure and networking Bangladesh",
       "data center solutions Bangladesh",
       "intelligent CCTV and access control",
-      "IoT smart automation",
-      "IT consultancy Bangladesh",
+      "IoT smart systems",
     ],
   }),
   title: {

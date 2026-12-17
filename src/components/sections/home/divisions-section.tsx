@@ -12,21 +12,25 @@ type CheckerboardCell =
   | { readonly kind: "photo"; readonly service: ServiceDefinition };
 
 export function DivisionsSection() {
-  // Exact 3x3 checkerboard (5 capability cards + 4 crisp photos = 9 cells)
-  // Row 1: [Software] | [Photo: Software]    | [AI & Automation]
-  // Row 2: [Photo: DC] | [IT Infra & DC]     | [Photo: Security]
-  // Row 3: [Security]  | [Photo: IoT]        | [IoT & Automation]
-  const [software, ai, infra, security, iot] = servicesConfig;
+  // Balanced 3x4 alternating checkerboard (6 official capability cards + 6 crisp photos = 12 cells)
+  // Row 1: [Software]     | [Photo: Software] | [AI & Automation]
+  // Row 2: [Photo: Net]   | [IT Infra & Net]  | [Photo: AI]
+  // Row 3: [Data Center]  | [Photo: DC]       | [Physical Security]
+  // Row 4: [Photo: Sec]   | [IoT & Smart]     | [Photo: IoT]
+  const [software, ai, networking, datacenter, security, iot] = servicesConfig;
   const cells: CheckerboardCell[] = [
     ...(software ? [{ kind: "text" as const, service: software }] : []),
     ...(software ? [{ kind: "photo" as const, service: software }] : []),
     ...(ai ? [{ kind: "text" as const, service: ai }] : []),
-    ...(infra ? [{ kind: "photo" as const, service: infra }] : []),
-    ...(infra ? [{ kind: "text" as const, service: infra }] : []),
-    ...(security ? [{ kind: "photo" as const, service: security }] : []),
+    ...(networking ? [{ kind: "photo" as const, service: networking }] : []),
+    ...(networking ? [{ kind: "text" as const, service: networking }] : []),
+    ...(ai ? [{ kind: "photo" as const, service: ai }] : []),
+    ...(datacenter ? [{ kind: "text" as const, service: datacenter }] : []),
+    ...(datacenter ? [{ kind: "photo" as const, service: datacenter }] : []),
     ...(security ? [{ kind: "text" as const, service: security }] : []),
-    ...(iot ? [{ kind: "photo" as const, service: iot }] : []),
+    ...(security ? [{ kind: "photo" as const, service: security }] : []),
     ...(iot ? [{ kind: "text" as const, service: iot }] : []),
+    ...(iot ? [{ kind: "photo" as const, service: iot }] : []),
   ];
 
   return (

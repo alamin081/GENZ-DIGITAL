@@ -63,8 +63,8 @@ export const blogCategories: readonly BlogCategory[] = [
       "Enterprise networking, optical fiber backbones, structured Cat6A cabling, high-density wireless, and hybrid cloud readiness.",
     seoDescription:
       "IT infrastructure engineering articles covering enterprise networking, fiber cabling, virtualization, and infrastructure monitoring in Bangladesh.",
-    divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services#service-it-infrastructure-solutions",
+    divisionSlug: "it-infrastructure-networking",
+    primaryServiceHref: "/services/it-infrastructure",
     primaryServiceLabel: "IT Infrastructure Solutions",
   },
   {
@@ -74,8 +74,8 @@ export const blogCategories: readonly BlogCategory[] = [
       "On-premise server room planning, rack elevations, dual-path UPS power, thermal management, RAID/SAN storage, and tested backup recovery.",
     seoDescription:
       "Practical data center technology insights covering server room design, airflow, power continuity, storage redundancy, and environmental monitoring.",
-    divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services#service-data-center-design-implementation",
+    divisionSlug: "data-center-infrastructure",
+    primaryServiceHref: "/services/data-center-solutions",
     primaryServiceLabel: "Data Center Solutions",
   },
   {
@@ -118,9 +118,9 @@ export const blogCategories: readonly BlogCategory[] = [
       "Grounded architectural perspectives on enterprise modernization, edge compute, digital-physical convergence, and open-standards adoption.",
     seoDescription:
       "Grounded enterprise technology trend analyses from GENZ DIGITAL examining software-infrastructure convergence, edge AI, and digital transformation.",
-    divisionSlug: "it-infrastructure-data-center",
-    primaryServiceHref: "/services#service-it-consultancy",
-    primaryServiceLabel: "IT Consultancy",
+    divisionSlug: "it-infrastructure-networking",
+    primaryServiceHref: "/services/it-infrastructure",
+    primaryServiceLabel: "IT Infrastructure & Networking",
   },
 ] as const;
 

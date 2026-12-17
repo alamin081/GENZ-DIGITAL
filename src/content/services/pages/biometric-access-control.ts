@@ -511,7 +511,7 @@ export const biometricAccessControlContent: PhysicalSecurityPageContent = {
         serviceSlug: "api-system-integration",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
     ],

@@ -213,7 +213,7 @@ export const smartAutomationContent: IotServicePageContent = {
       },
       {
         category: "Safety & Network Governance",
-        role: "Operational continuity and IT consultancy across smart building networks",
+        role: "Operational continuity and network isolation across smart building systems",
         items: [
           ...approvedCompanyCapabilities.iotAndSmartAutomation
             .securityAndSafety,
@@ -410,7 +410,7 @@ export const smartAutomationContent: IotServicePageContent = {
         serviceSlug: "ai-automation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
           ],

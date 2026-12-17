@@ -52,20 +52,20 @@ export const portfolioHubContent = {
     title:
       "Engineering Portfolio & Reference Architecture Demos | Software, AI, Infrastructure & Security",
     description:
-      "Explore GENZ DIGITAL's demonstration architecture portfolio spanning software engineering, web development, AI automation, computer vision, video analytics, IT infrastructure, data centers, CCTV, access control, IoT, and cybersecurity.",
+      "Explore GENZ DIGITAL's engineering portfolio spanning software engineering, web development, AI automation, computer vision, video analytics, IT infrastructure and networking, data centers, physical security and CCTV, access control, and IoT smart systems.",
     keywords: [
       "GENZ DIGITAL portfolio",
       "software engineering reference projects Bangladesh",
       "AI computer vision video analytics portfolio",
       "data center and IT infrastructure architecture demos",
-      "CCTV access control IoT cybersecurity portfolio",
+      "CCTV access control IoT smart systems portfolio",
     ],
   },
   hero: {
     eyebrow: "Portfolio • Reference Architecture Demonstrations",
-    h1: "Reference Architecture Demonstrations Across Eleven Engineering Domains.",
+    h1: "Reference Architecture Demonstrations Across Ten Engineering Domains.",
     description:
-      "Inspect how GENZ DIGITAL structures real-world software platforms, AI and vision pipelines, enterprise networks, data centers, intelligent surveillance, access control, IoT telemetry, and cybersecurity hardening.",
+      "Inspect how GENZ DIGITAL structures real-world software platforms, AI and vision pipelines, enterprise networks, data centers, intelligent surveillance, access control, and IoT telemetry systems.",
     primaryCta: {
       label: "Get a Free Consultation",
       href: "/contact",
@@ -86,7 +86,7 @@ export const portfolioHubContent = {
       "Share your operational objectives, facility constraints, or software roadmap with GENZ DIGITAL's engineers for a focused, vendor-neutral technical consultation.",
     primaryLabel: "Get a Free Consultation",
     primaryHref: "/contact",
-    secondaryLabel: "Explore All 38 Services",
+    secondaryLabel: "Explore All Services",
     secondaryHref: "/services",
   },
 } as const;

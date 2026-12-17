@@ -18,7 +18,7 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
     summary:
       "Reference enterprise networking architecture uniting single-mode optical fiber rings, structured Cat6A floor distribution, high-density enterprise Wi-Fi, and strict VLAN segmentation.",
     services: [
-      "it-infrastructure-data-center",
+      "it-infrastructure-networking",
     ],
     year: "Reference Demo",
     thumbnail: {
@@ -96,20 +96,16 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
     ],
     relatedServices: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "it-infrastructure-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "infrastructure-monitoring",
-      },
-      {
-        divisionSlug: "it-infrastructure-data-center",
-        serviceSlug: "it-consultancy",
       },
     ],
   },
@@ -128,7 +124,7 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
     relatedIndustrySlug: "banking-finance",
     summary:
       "Reference data center architecture combining organized server/storage racks, redundant virtualization clusters, UPS and cooling coordination, environmental rack telemetry, and immutable backup design.",
-    services: ["it-infrastructure-data-center", "iot-smart-automation"],
+    services: ["data-center-infrastructure", "iot-smart-automation"],
     year: "Reference Demo",
     featured: true,
     thumbnail: {
@@ -207,15 +203,15 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
     ],
     relatedServices: [
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "data-center-design-implementation",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "data-center-infrastructure",
         serviceSlug: "server-storage-solutions",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "infrastructure-monitoring",
       },
       {
@@ -242,7 +238,7 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
       "Reference ONVIF IP surveillance architecture uniting perimeter, loading-bay, and gatehouse cameras over dedicated fiber/PoE links into RAID-backed NVR/VMS storage and an ergonomic control room.",
     services: [
       "physical-security-surveillance",
-      "it-infrastructure-data-center",
+      "it-infrastructure-networking",
     ],
     year: "Reference Demo",
     featured: true,
@@ -333,7 +329,7 @@ export const infraAndSecurityDemoProjects: readonly PortfolioProject[] = [
         serviceSlug: "integrated-security-management",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
+        divisionSlug: "it-infrastructure-networking",
         serviceSlug: "network-infrastructure",
       },
     ],

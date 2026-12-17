@@ -188,8 +188,8 @@ export function SolutionIllustratedIcon({
         </svg>
       );
 
-    /* IT Consultancy — strategy board with analytics + consultant presenting */
-    case "it-consultancy":
+    /* Enterprise Network Infrastructure — analytics & structured topology board */
+    case "network-infrastructure":
     default:
       return (
         <svg {...common}>

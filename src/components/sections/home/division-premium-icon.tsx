@@ -12,7 +12,7 @@ const BRAND_DEEP = "#1668B8";
 const BRAND_TINT = "#DBEAFE";
 
 /**
- * Bespoke enterprise SVG iconography for GENZ DIGITAL's five core engineering
+ * Bespoke enterprise SVG iconography for GENZ DIGITAL's six core engineering
  * divisions. Supports both brand-coloured mode (homepage capabilities) and
  * crisp monochrome mode (navigation mega menu).
  */
@@ -107,7 +107,56 @@ export function DivisionPremiumIcon({
         </svg>
       );
 
-    case "it-infrastructure-data-center":
+    case "it-infrastructure-networking":
+      return (
+        <svg
+          viewBox="0 0 28 28"
+          fill="none"
+          aria-hidden="true"
+          className={className}
+        >
+          <rect
+            x="10.25"
+            y="3.5"
+            width="7.5"
+            height="5.5"
+            rx="1.75"
+            fill={tint}
+            stroke={ink}
+            strokeWidth={sw}
+          />
+          <rect
+            x="3.25"
+            y="18.75"
+            width="7.5"
+            height="5.5"
+            rx="1.75"
+            fill={surface}
+            stroke={ink}
+            strokeWidth={sw}
+          />
+          <rect
+            x="17.25"
+            y="18.75"
+            width="7.5"
+            height="5.5"
+            rx="1.75"
+            fill={surface}
+            stroke={ink}
+            strokeWidth={sw}
+          />
+          <path
+            d="M14 9V14M7 18.75V14H21V18.75"
+            stroke={primary}
+            strokeWidth={swAccent}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="14" cy="14" r="1.65" fill={deep} />
+        </svg>
+      );
+
+    case "data-center-infrastructure":
       return (
         <svg
           viewBox="0 0 28 28"

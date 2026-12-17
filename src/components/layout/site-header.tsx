@@ -8,13 +8,13 @@ const RESPONSIVE_ITEM_VISIBILITY: Record<string, string> = {
   "/about": "hidden xl:inline-flex",
   "/portfolio": "hidden lg:inline-flex",
   "/blog": "hidden lg:inline-flex",
-  "/contact": "hidden md:inline-flex",
+  "/contact": "hidden lg:inline-flex",
 };
 
 export function SiteHeader() {
   return (
     <header className="site-header-glass sticky top-0 z-40">
-      <Container className="flex h-[88px] items-center justify-between gap-5 lg:h-[96px]">
+      <Container className="flex h-[88px] items-center justify-between gap-3 lg:h-[96px] xl:gap-5">
         <Link
           href="/"
           aria-label="GENZ DIGITAL — Home"
@@ -45,7 +45,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden md:block">
             <Button
               asChild

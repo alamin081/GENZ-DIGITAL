@@ -15,7 +15,7 @@ export const softwareAndAiDemoProjects: readonly PortfolioProject[] = [
     relatedIndustrySlug: "corporate-business",
     summary:
       "Reference enterprise software architecture unifying procurement approvals, asset registries, branch requests, and auditable role-based workflows across distributed corporate teams.",
-    services: ["software-engineering", "it-infrastructure-data-center"],
+    services: ["software-engineering", "it-infrastructure-networking"],
     year: "Reference Demo",
     featured: true,
     thumbnail: {
@@ -107,8 +107,8 @@ export const softwareAndAiDemoProjects: readonly PortfolioProject[] = [
         serviceSlug: "api-system-integration",
       },
       {
-        divisionSlug: "it-infrastructure-data-center",
-        serviceSlug: "it-consultancy",
+        divisionSlug: "it-infrastructure-networking",
+        serviceSlug: "it-infrastructure-solutions",
       },
     ],
   },
