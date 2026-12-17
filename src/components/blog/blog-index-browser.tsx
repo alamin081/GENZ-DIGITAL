@@ -277,17 +277,19 @@ export function BlogIndexBrowser({ categories, posts }: BlogIndexBrowserProps) {
                           ) : null}
 
                           {/* 4. Action Row */}
-                          <div className="blog-expand-stagger blog-expand-stagger-4 mt-4 border-t border-slate-100 pt-3.5">
+                          <div className="blog-expand-stagger blog-expand-stagger-4 mt-4 pt-1">
                             <Link
                               href={post.canonicalPath}
-                              className="flex items-center justify-between text-sm font-medium text-[#0f2547] transition-colors duration-200 hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              className="blog-read-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                             >
-                              <span>Read Full Article</span>
-                              <span className="service-catalog-arrow">
-                                <ArrowRight
-                                  className="size-4"
-                                  aria-hidden="true"
-                                />
+                              <span className="blog-read-btn-label">
+                                Read Full Article
+                              </span>
+                              <span
+                                className="blog-read-btn-icon"
+                                aria-hidden="true"
+                              >
+                                <ArrowRight className="size-4" />
                               </span>
                             </Link>
                           </div>
